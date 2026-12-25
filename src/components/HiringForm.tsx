@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2, Send, AlertCircle } from "lucide-react";
+import { CheckCircle2, Loader2, ArrowUpRight, AlertCircle } from "lucide-react";
 import { hiringSchema, type HiringFormValues } from "@/lib/validations";
 import { PROFILE } from "@/data/profile";
 
@@ -29,7 +29,6 @@ export function HiringForm() {
   const onSubmit = async (values: HiringFormValues) => {
     setStatus("idle");
     setFeedback("");
-
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -37,7 +36,6 @@ export function HiringForm() {
         body: JSON.stringify(values),
       });
       const data = await res.json();
-
       if (!res.ok) {
         setStatus("error");
         setFeedback(
@@ -46,11 +44,8 @@ export function HiringForm() {
         );
         return;
       }
-
       setStatus("success");
-      setFeedback(
-        "Opportunity details sent to Swechchha. Expect a prompt response."
-      );
+      setFeedback("Opportunity details sent to Swechchha. Expect a prompt reply.");
       reset({
         type: "hiring",
         employmentType: "Full-Time",
@@ -65,170 +60,97 @@ export function HiringForm() {
       });
     } catch {
       setStatus("error");
-      setFeedback(
-        `Network error while sending. You can also reach out at ${PROFILE.email}.`
-      );
+      setFeedback(`Network error. Reach out directly at ${PROFILE.email}.`);
     }
   };
 
-  const fieldClass =
-    "w-full rounded-lg border border-white/12 bg-bg px-3.5 py-2.5 text-sm text-cream placeholder:text-text-muted/65 transition-colors focus:border-ember focus:outline-none focus:ring-1 focus:ring-ember";
+  const inputClass =
+    "w-full border-0 border-b border-white/20 bg-transparent px-0 py-3 text-sm text-white placeholder:text-white/30 transition-colors focus:border-blue-accent focus:outline-none";
   const labelClass =
-    "mb-1.5 block font-mono text-[10.5px] uppercase tracking-[0.12em] text-text-secondary";
+    "block font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted";
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center justify-center rounded-xl border border-ember/30 bg-bg p-8 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ember/35 bg-ember/15 text-ember-bright">
-          <CheckCircle2 className="h-6 w-6" />
-        </span>
-        <h4 className="mt-4 font-display text-2xl font-semibold text-cream">
-          Opportunity Received
+      <div className="py-10">
+        <CheckCircle2 className="h-8 w-8 text-green-accent" />
+        <h4 className="mt-4 font-display text-3xl font-bold text-white">
+          Opportunity received.
         </h4>
-        <p className="mt-2 max-w-sm text-sm text-text-secondary">{feedback}</p>
+        <p className="mt-2 text-sm text-ink-secondary">{feedback}</p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 rounded-lg border border-white/15 px-5 py-2 font-mono text-xs text-cream hover:border-ember"
+          className="mt-6 border-b border-green-accent pb-1 font-mono text-xs uppercase tracking-[0.16em] text-green-accent"
         >
-          Send Another Inquiry
+          Send another inquiry
         </button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-7">
       <input type="hidden" {...register("type")} />
-      <input
-        type="text"
-        tabIndex={-1}
-        autoComplete="off"
-        className="hidden"
-        aria-hidden="true"
-        {...register("website")}
-      />
+      <input type="text" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" {...register("website")} />
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-7 sm:grid-cols-2">
         <div>
-          <label htmlFor="recruiterName" className={labelClass}>
-            Recruiter Name *
-          </label>
-          <input
-            id="recruiterName"
-            type="text"
-            placeholder="Alex Sharma"
-            className={fieldClass}
-            {...register("recruiterName")}
-          />
-          {errors.recruiterName && (
-            <p className="mt-1 text-xs text-ember-bright">{errors.recruiterName.message}</p>
-          )}
+          <label htmlFor="recruiterName" className={labelClass}>Recruiter Name *</label>
+          <input id="recruiterName" placeholder="Alex Sharma" className={inputClass} {...register("recruiterName")} />
+          {errors.recruiterName && <p className="mt-1 text-xs text-red-accent">{errors.recruiterName.message}</p>}
         </div>
         <div>
-          <label htmlFor="companyName" className={labelClass}>
-            Company Name *
-          </label>
-          <input
-            id="companyName"
-            type="text"
-            placeholder="Acme Technologies"
-            className={fieldClass}
-            {...register("companyName")}
-          />
-          {errors.companyName && (
-            <p className="mt-1 text-xs text-ember-bright">{errors.companyName.message}</p>
-          )}
+          <label htmlFor="companyName" className={labelClass}>Company Name *</label>
+          <input id="companyName" placeholder="Acme Technologies" className={inputClass} {...register("companyName")} />
+          {errors.companyName && <p className="mt-1 text-xs text-red-accent">{errors.companyName.message}</p>}
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-7 sm:grid-cols-2">
         <div>
-          <label htmlFor="workEmail" className={labelClass}>
-            Work Email *
-          </label>
-          <input
-            id="workEmail"
-            type="email"
-            placeholder="alex@company.com"
-            className={fieldClass}
-            {...register("workEmail")}
-          />
-          {errors.workEmail && (
-            <p className="mt-1 text-xs text-ember-bright">{errors.workEmail.message}</p>
-          )}
+          <label htmlFor="workEmail" className={labelClass}>Work Email *</label>
+          <input id="workEmail" type="email" placeholder="alex@company.com" className={inputClass} {...register("workEmail")} />
+          {errors.workEmail && <p className="mt-1 text-xs text-red-accent">{errors.workEmail.message}</p>}
         </div>
         <div>
-          <label htmlFor="jobTitle" className={labelClass}>
-            Job Title *
-          </label>
-          <input
-            id="jobTitle"
-            type="text"
-            placeholder="Full-Stack Software Engineer"
-            className={fieldClass}
-            {...register("jobTitle")}
-          />
-          {errors.jobTitle && (
-            <p className="mt-1 text-xs text-ember-bright">{errors.jobTitle.message}</p>
-          )}
+          <label htmlFor="jobTitle" className={labelClass}>Job Title *</label>
+          <input id="jobTitle" placeholder="Full-Stack Software Engineer" className={inputClass} {...register("jobTitle")} />
+          {errors.jobTitle && <p className="mt-1 text-xs text-red-accent">{errors.jobTitle.message}</p>}
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-7 sm:grid-cols-3">
         <div>
-          <label htmlFor="employmentType" className={labelClass}>
-            Type *
-          </label>
-          <select id="employmentType" className={fieldClass} {...register("employmentType")}>
+          <label htmlFor="employmentType" className={labelClass}>Employment Type *</label>
+          <select id="employmentType" className={`${inputClass} bg-[#050505]`} {...register("employmentType")}>
             <option value="Full-Time">Full-Time</option>
             <option value="Contract-to-Hire">Contract-to-Hire</option>
             <option value="Internship / Graduate">Internship / Graduate</option>
           </select>
         </div>
         <div>
-          <label htmlFor="workArrangement" className={labelClass}>
-            Arrangement *
-          </label>
-          <select id="workArrangement" className={fieldClass} {...register("workArrangement")}>
+          <label htmlFor="workArrangement" className={labelClass}>Arrangement *</label>
+          <select id="workArrangement" className={`${inputClass} bg-[#050505]`} {...register("workArrangement")}>
             <option value="Remote">Remote</option>
             <option value="Hybrid">Hybrid</option>
             <option value="On-site">On-site</option>
           </select>
         </div>
         <div>
-          <label htmlFor="hiringLocation" className={labelClass}>
-            Location *
-          </label>
-          <input
-            id="hiringLocation"
-            type="text"
-            placeholder="Bengaluru / Remote"
-            className={fieldClass}
-            {...register("location")}
-          />
-          {errors.location && (
-            <p className="mt-1 text-xs text-ember-bright">{errors.location.message}</p>
-          )}
+          <label htmlFor="hiringLocation" className={labelClass}>Location *</label>
+          <input id="hiringLocation" placeholder="Bengaluru / Remote" className={inputClass} {...register("location")} />
+          {errors.location && <p className="mt-1 text-xs text-red-accent">{errors.location.message}</p>}
         </div>
       </div>
 
       <div>
-        <label htmlFor="additionalInfo" className={labelClass}>
-          Additional Information
-        </label>
-        <textarea
-          id="additionalInfo"
-          rows={3}
-          placeholder="Team focus, tech stack, or interview notes..."
-          className={fieldClass}
-          {...register("additionalInfo")}
-        />
+        <label htmlFor="additionalInfo" className={labelClass}>Additional Information</label>
+        <textarea id="additionalInfo" rows={2} placeholder="Team focus, stack, or interview notes..." className={inputClass} {...register("additionalInfo")} />
       </div>
 
       {status === "error" && (
-        <div className="flex items-start gap-2 rounded-lg border border-ember/35 bg-ember/10 p-3 text-xs text-cream">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-ember-bright" />
+        <div className="flex items-start gap-2 text-xs text-red-accent">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{feedback}</span>
         </div>
       )}
@@ -236,19 +158,11 @@ export function HiringForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cream px-6 py-3.5 text-sm font-semibold text-bg transition-all hover:bg-white disabled:opacity-60"
+        className="group inline-flex items-center gap-2 border-b-2 border-blue-accent pb-2 font-display text-lg font-bold tracking-tight text-white transition-colors hover:text-blue-accent disabled:opacity-50"
       >
-        {isSubmitting ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" />
-            Sending...
-          </>
-        ) : (
-          <>
-            <Send className="h-4 w-4" />
-            Discuss an Opportunity
-          </>
-        )}
+        {isSubmitting ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
+        <span>Discuss an Opportunity</span>
+        <ArrowUpRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </button>
     </form>
   );

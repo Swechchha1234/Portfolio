@@ -1,33 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0a0909;
-  --surface: #121010;
-  --surface-elevated: #181413;
-  --surface-soft: #1f1a18;
-  --ember: #e25b38;
-  --ember-bright: #ff7a45;
-  --terracotta: #b75c43;
-  --peach: #f2c5ae;
-  --cream: #f7f1ea;
-  --text-secondary: #b7aba3;
-  --text-muted: #84776f;
-  --border-subtle: rgba(247, 241, 234, 0.08);
-  --border-strong: rgba(247, 241, 234, 0.16);
+  --bg: #050505;
+  --surface: #0b0b0c;
+  --surface-elevated: #111113;
+  --ink: #f5f5f7;
+  --ink-secondary: #a8a8b3;
+  --ink-muted: #6e6e78;
+  --red: #ff2e43;
+  --green: #00e59b;
+  --blue: #3b82f6;
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
-  --color-surface-soft: var(--surface-soft);
-  --color-ember: var(--ember);
-  --color-ember-bright: var(--ember-bright);
-  --color-terracotta: var(--terracotta);
-  --color-peach: var(--peach);
-  --color-cream: var(--cream);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-red-accent: var(--red);
+  --color-green-accent: var(--green);
+  --color-blue-accent: var(--blue);
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-space-grotesk), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -35,15 +29,15 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg);
-  color: var(--cream);
+  background-color: #050505;
+  color: #f5f5f7;
   overflow-x: clip;
   color-scheme: dark;
 }
 
 body {
-  background-color: var(--bg);
-  color: var(--cream);
+  background-color: #050505;
+  color: #f5f5f7;
   font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -51,335 +45,46 @@ body {
 }
 
 ::selection {
-  background-color: rgba(226, 91, 56, 0.35);
+  background-color: rgba(255, 46, 67, 0.35);
   color: #ffffff;
 }
 
-/* Precision architectural background grid */
-.cyber-grid {
-  background-image: linear-gradient(
-      to right,
-      rgba(247, 241, 234, 0.032) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      rgba(247, 241, 234, 0.032) 1px,
-      transparent 1px
-    );
-  background-size: 72px 72px;
+/* Bold editorial gradient text accents */
+.text-spectrum {
+  background: linear-gradient(95deg, #ff2e43 0%, #3b82f6 52%, #00e59b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Subtle cinema vignette mask for portrait edges */
-.portrait-mask {
-  mask-image: radial-gradient(
-    ellipse 86% 88% at 50% 46%,
-    black 55%,
-    rgba(0, 0, 0, 0.65) 74%,
-    transparent 100%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 86% 88% at 50% 46%,
-    black 55%,
-    rgba(0, 0, 0, 0.65) 74%,
-    transparent 100%
-  );
+.text-red-blue {
+  background: linear-gradient(95deg, #ff2e43 0%, #3b82f6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Subtle custom dark scrollbar */
+.text-blue-green {
+  background: linear-gradient(95deg, #3b82f6 0%, #00e59b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Minimal scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
 }
-
 ::-webkit-scrollbar-track {
-  background: #0a0909;
+  background: #050505;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: #2f2624;
+  background: linear-gradient(180deg, #ff2e43, #3b82f6, #00e59b);
   border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #e25b38;
-}
-
-/* Cinematic ambient animations */
-@keyframes emberPulse {
-  0%,
-  100% {
-    opacity: 0.45;
-  }
-  50% {
-    opacity: 0.95;
-  }
-}
-
-@keyframes scanSweep {
-  0% {
-    transform: translateY(-100%);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.35;
-  }
-  80% {
-    opacity: 0.35;
-  }
-  100% {
-    transform: translateY(280%);
-    opacity: 0;
-  }
-}
-
-@keyframes orbitSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes circuitTrace {
-  0% {
-    stroke-dashoffset: 260;
-    opacity: 0.25;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0.25;
-  }
-}
-
-@keyframes subtleBreathe {
-  0%,
-  100% {
-    transform: scale(1.01);
-  }
-  50% {
-    transform: scale(1.035);
-  }
-}
-
-.anim-ember-pulse {
-  animation: emberPulse 3.2s ease-in-out infinite;
-}
-
-.anim-scan-sweep {
-  animation: scanSweep 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-.anim-orbit {
-  animation: orbitSpin 28s linear infinite;
-}
-
-.anim-circuit-trace {
-  stroke-dasharray: 260;
-  animation: circuitTrace 4.8s ease-in-out infinite;
-}
-
-.anim-portrait-breathe {
-  animation: subtleBreathe 9s ease-in-out infinite;
-}
-
-.hud-paused * {
-  animation-play-state: paused !important;
-}
-
-@keyframes droidBreathe {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-4px);
-  }
-}
-
-@keyframes droidHairSway {
-  0%,
-  100% {
-    transform: rotate(0deg) translateX(0px);
-  }
-  50% {
-    transform: rotate(1.8deg) translateX(2px);
-  }
-}
-
-@keyframes droidBlink {
-  0%,
-  93%,
-  100% {
-    transform: scaleY(1);
-  }
-  96% {
-    transform: scaleY(0.08);
-  }
-}
-
-@keyframes droidWave {
-  0%,
-  100% {
-    transform: rotate(-14deg);
-  }
-  50% {
-    transform: rotate(12deg);
-  }
-}
-
-@keyframes droidWalkBob {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  25%,
-  75% {
-    transform: translateY(-3.5px);
-  }
-  50% {
-    transform: translateY(0px);
-  }
-}
-
-@keyframes droidLegA {
-  0%,
-  100% {
-    transform: rotate(-14deg);
-  }
-  50% {
-    transform: rotate(14deg);
-  }
-}
-
-@keyframes droidLegB {
-  0%,
-  100% {
-    transform: rotate(14deg);
-  }
-  50% {
-    transform: rotate(-14deg);
-  }
-}
-
-@keyframes droidArmA {
-  0%,
-  100% {
-    transform: rotate(12deg);
-  }
-  50% {
-    transform: rotate(-12deg);
-  }
-}
-
-@keyframes droidArmB {
-  0%,
-  100% {
-    transform: rotate(-12deg);
-  }
-  50% {
-    transform: rotate(12deg);
-  }
-}
-
-@keyframes droidCoffee {
-  0%,
-  100% {
-    transform: rotate(6deg);
-  }
-  45%,
-  65% {
-    transform: rotate(-16deg) translateY(-3px);
-  }
-}
-
-@keyframes droidTypeL {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-2.5px);
-  }
-}
-
-@keyframes droidTypeR {
-  0%,
-  100% {
-    transform: translateY(-2px);
-  }
-  50% {
-    transform: translateY(1px);
-  }
-}
-
-.droid-breathe {
-  animation: droidBreathe 4.2s ease-in-out infinite;
-}
-.droid-hair-back {
-  animation: droidHairSway 4.8s ease-in-out infinite;
-}
-.droid-hair-front {
-  animation: droidHairSway 5.4s ease-in-out infinite reverse;
-}
-.droid-blink {
-  transform-box: fill-box;
-  animation: droidBlink 5.2s ease-in-out infinite;
-}
-.droid-wave-arm {
-  animation: droidWave 1.15s ease-in-out infinite;
-}
-.droid-walk-bob {
-  animation: droidWalkBob 0.78s ease-in-out infinite;
-}
-.droid-leg-a {
-  animation: droidLegA 0.78s ease-in-out infinite;
-}
-.droid-leg-b {
-  animation: droidLegB 0.78s ease-in-out infinite;
-}
-.droid-arm-a {
-  animation: droidArmA 0.78s ease-in-out infinite;
-}
-.droid-arm-b {
-  animation: droidArmB 0.78s ease-in-out infinite;
-}
-.droid-coffee-arm {
-  animation: droidCoffee 3.2s ease-in-out infinite;
-}
-.droid-type-l {
-  animation: droidTypeL 0.6s ease-in-out infinite;
-}
-.droid-type-r {
-  animation: droidTypeR 0.68s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .anim-ember-pulse,
-  .anim-scan-sweep,
-  .anim-orbit,
-  .anim-circuit-trace,
-  .anim-portrait-breathe,
-  .droid-breathe,
-  .droid-hair-back,
-  .droid-hair-front,
-  .droid-blink,
-  .droid-wave-arm,
-  .droid-walk-bob,
-  .droid-leg-a,
-  .droid-leg-b,
-  .droid-arm-a,
-  .droid-arm-b,
-  .droid-coffee-arm,
-  .droid-type-l,
-  .droid-type-r {
-    animation: none !important;
   }
 }

@@ -1,65 +1,48 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GraduationCap } from "lucide-react";
 import { EDUCATION } from "@/data/education";
 
 export function Education() {
-  return (
-    <section
-      id="education"
-      className="relative border-t border-white/[0.06] bg-surface py-24 sm:py-28"
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pr-60">
-        <div>
-          <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-ember-bright">
-            05 // Education
-          </p>
-          <h2 className="mt-4 font-display text-3xl font-semibold tracking-[-0.03em] text-cream sm:text-5xl">
-            Academic foundation.
-          </h2>
-        </div>
+  const colors = ["text-blue-accent", "text-red-accent", "text-green-accent"];
 
-        <div className="mt-10 space-y-3">
+  return (
+    <section id="education" className="relative z-20 px-6 py-28 sm:px-10 sm:py-32">
+      <div className="mx-auto max-w-6xl">
+        <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-blue-accent">
+          05 — Education
+        </p>
+
+        <div className="mt-12 divide-y divide-white/12 border-y border-white/12">
           {EDUCATION.map((edu, idx) => (
             <motion.div
               key={edu.id}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.4, delay: idx * 0.07 }}
-              className="flex flex-col justify-between gap-4 rounded-xl border border-white/[0.08] bg-surface-elevated p-6 sm:flex-row sm:items-center"
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              className="grid gap-4 py-8 md:grid-cols-12 md:items-baseline"
             >
-              <div className="flex items-start gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-ember/30 bg-ember/10 font-mono text-xs font-semibold text-ember-bright">
-                  {idx === 0 ? <GraduationCap className="h-5 w-5" /> : edu.level}
-                </span>
-                <div>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <h3 className="font-display text-xl font-semibold text-cream">
-                      {edu.degree}
-                    </h3>
-                    {edu.period && (
-                      <span className="rounded border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-text-secondary">
-                        {edu.period}
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-sm text-text-secondary">
-                    {edu.institution}
-                  </p>
-                  {edu.note && (
-                    <p className="mt-1 text-xs text-text-muted">{edu.note}</p>
-                  )}
-                </div>
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted md:col-span-2">
+                {edu.level}
+                {edu.period ? ` · ${edu.period}` : ""}
+              </span>
+              <div className="md:col-span-7">
+                <h3 className="font-display text-2xl font-bold text-white sm:text-3xl">
+                  {edu.degree}
+                </h3>
+                <p className="mt-1 text-sm text-ink-secondary">{edu.institution}</p>
               </div>
-
-              <div className="shrink-0 rounded-lg border border-white/10 bg-bg/80 px-5 py-2.5 text-left sm:text-right">
-                <p className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-text-muted">
-                  {edu.scoreLabel}
-                </p>
-                <p className="font-display text-2xl font-semibold text-ember-bright">
+              <div className="md:col-span-3 md:text-right">
+                <p
+                  className={`font-display text-3xl font-bold ${
+                    colors[idx % colors.length]
+                  }`}
+                >
                   {edu.score}
+                </p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-muted">
+                  {edu.scoreLabel}
                 </p>
               </div>
             </motion.div>

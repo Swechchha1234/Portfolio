@@ -30,48 +30,23 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Swechchha Sahu — Software Engineer & Full-Stack Developer",
   description:
-    "Portfolio of Swechchha Sahu, Software Engineer with 2+ years of experience building scalable React, Next.js, Node.js, fintech platforms, SaaS products, and AI workflows.",
-  keywords: [
-    "Swechchha Sahu",
-    "Software Engineer",
-    "Full Stack Developer",
-    "React.js",
-    "Next.js",
-    "TypeScript",
-    "Node.js",
-    "Express.js",
-    "Python",
-    "FastAPI",
-    "LLM",
-    "RAG",
-    "Indore",
-    "Freelance Developer",
-  ],
+    "Interactive 3D portfolio of Swechchha Sahu, Software Engineer with 2+ years of experience building React, Next.js, Node.js, fintech platforms, SaaS products, and AI workflows.",
   authors: [{ name: "Swechchha Sahu" }],
   creator: "Swechchha Sahu",
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: siteUrl,
-    title: "Swechchha Sahu — Software Engineer | Full-Stack Developer | AI Enthusiast",
+    title: "Swechchha Sahu — Software Engineer | Full-Stack | AI",
     description:
       "I build scalable web applications, seamless digital experiences, and intelligent solutions that solve real-world problems.",
-    siteName: "Swechchha Sahu Portfolio",
+    siteName: "Swechchha Sahu",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Swechchha Sahu — Software Engineer & Full-Stack Developer",
-    description:
-      "Production full-stack engineering across fintech, SaaS, CMS, and modern AI workflows.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0909",
+  themeColor: "#050505",
   width: "device-width",
   initialScale: 1,
 };
@@ -86,9 +61,7 @@ export default function RootLayout({
       lang="en"
       className={`${dmSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-bg text-cream font-sans antialiased">
-        {children}
-      </body>
+      <body className="bg-bg text-ink font-sans antialiased">{children}</body>
     </html>
   );
 }
