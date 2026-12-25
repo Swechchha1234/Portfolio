@@ -15,7 +15,7 @@ export const hiringSchema = z.object({
     .max(2000, "Please keep details under 2000 characters")
     .optional()
     .or(z.literal("")),
-  website: z.string().max(500).optional(), // honeypot (silently dropped server-side)
+  website: z.string().max(500).optional(),
 });
 
 export const PROJECT_TYPES = [
@@ -27,6 +27,15 @@ export const PROJECT_TYPES = [
   "RAG Application",
   "API Integration",
   "Other",
+] as const;
+
+export const CURRENCIES = [
+  { code: "INR", symbol: "₹", label: "INR (₹)" },
+  { code: "USD", symbol: "$", label: "USD ($)" },
+  { code: "EUR", symbol: "€", label: "EUR (€)" },
+  { code: "GBP", symbol: "£", label: "GBP (£)" },
+  { code: "AUD", symbol: "A$", label: "AUD (A$)" },
+  { code: "OTHER", symbol: "", label: "Other Currency" },
 ] as const;
 
 export const freelanceSchema = z.object({
@@ -45,10 +54,16 @@ export const freelanceSchema = z.object({
     .trim()
     .min(15, "Please share a brief overview (at least 15 characters)")
     .max(3000),
-  estimatedBudget: z.string().trim().min(1, "Please select an estimated budget").max(80),
+  budgetCurrency: z.enum(["INR", "USD", "EUR", "GBP", "AUD", "OTHER"]),
+  customCurrency: z.string().trim().max(24).optional().or(z.literal("")),
+  estimatedBudget: z
+    .string()
+    .trim()
+    .min(1, "Please enter your estimated budget")
+    .max(80),
   expectedTimeline: z.string().trim().min(1, "Please select an expected timeline").max(80),
   additionalRequirements: z.string().trim().max(2000).optional().or(z.literal("")),
-  website: z.string().max(500).optional(), // honeypot (silently dropped server-side)
+  website: z.string().max(500).optional(),
 });
 
 export const contactPayloadSchema = z.discriminatedUnion("type", [

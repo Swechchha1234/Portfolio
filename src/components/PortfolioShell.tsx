@@ -38,7 +38,7 @@ export function PortfolioShell() {
       {/* Pure 3D procedural working robotic girl (ZERO static images!):
           visor eyes track cursor -> pulls back to reveal neck pistons, spinning gyro reactor,
           working robotic hand + holographic terminal, and full-body skating stride! */}
-      <CyberRobot3D dimmed={Boolean(drawerContent)} />
+      <CyberRobot3D activeSection={activeSection} dimmed={Boolean(drawerContent)} />
 
       <Navbar activeSection={activeSection} scrollProgress={scrollProgress} />
 

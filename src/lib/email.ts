@@ -59,6 +59,11 @@ export function buildInquiryEmail(payload: ContactPayload): {
     };
   }
 
+  const currencyLabel =
+    payload.budgetCurrency === "OTHER"
+      ? payload.customCurrency || "Other"
+      : payload.budgetCurrency;
+  const formattedBudget = `${currencyLabel} ${payload.estimatedBudget}`.trim();
   const subject = `Freelance Inquiry: ${payload.projectType} from ${payload.clientName}`;
   const rows = [
     renderRow("Inquiry Type", "Freelance Project Inquiry"),
@@ -67,7 +72,7 @@ export function buildInquiryEmail(payload: ContactPayload): {
     renderRow("Business / Company", payload.businessName),
     renderRow("Project Type", payload.projectType),
     renderRow("Required Services", payload.requiredServices),
-    renderRow("Estimated Budget", payload.estimatedBudget),
+    renderRow("Estimated Budget", formattedBudget),
     renderRow("Expected Timeline", payload.expectedTimeline),
     renderRow("Project Description", payload.projectDescription),
     renderRow("Additional Notes", payload.additionalRequirements),
@@ -78,7 +83,7 @@ export function buildInquiryEmail(payload: ContactPayload): {
     `Client: ${payload.clientName}${payload.businessName ? ` (${payload.businessName})` : ""}`,
     `Email: ${payload.email}`,
     `Services: ${payload.requiredServices}`,
-    `Budget: ${payload.estimatedBudget}`,
+    `Budget: ${formattedBudget}`,
     `Timeline: ${payload.expectedTimeline}`,
     `Description:\n${payload.projectDescription}`,
     payload.additionalRequirements ? `Notes:\n${payload.additionalRequirements}` : "",

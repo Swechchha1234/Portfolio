@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, ArrowUpRight, AlertCircle } from "lucide-react";
 import {
+  CURRENCIES,
   PROJECT_TYPES,
   freelanceSchema,
   type FreelanceFormValues,
@@ -19,15 +20,30 @@ export function FreelanceForm() {
     register,
     handleSubmit,
     reset,
+    watch,
+    setValue,
     formState: { errors, isSubmitting },
   } = useForm<FreelanceFormValues>({
     resolver: zodResolver(freelanceSchema),
     defaultValues: {
       type: "freelance",
       projectType: "Full-Stack Application",
+      budgetCurrency: "INR",
+      customCurrency: "",
+      estimatedBudget: "",
       website: "",
     },
   });
+
+  const selectedCurrency = watch("budgetCurrency");
+  const placeholderByCurrency: Record<FreelanceFormValues["budgetCurrency"], string> = {
+    INR: "e.g., 40,000 – 1,20,000",
+    USD: "e.g., 1,000 – 3,500",
+    EUR: "e.g., 900 – 3,000",
+    GBP: "e.g., 800 – 2,500",
+    AUD: "e.g., 1,500 – 4,500",
+    OTHER: "e.g., 2,000 CAD or flexible",
+  };
 
   const onSubmit = async (values: FreelanceFormValues) => {
     setStatus("idle");
@@ -41,7 +57,9 @@ export function FreelanceForm() {
       const data = await res.json();
       if (!res.ok) {
         setStatus("error");
-        setFeedback(data?.error || `Could not send right now. Please email ${PROFILE.email}.`);
+        setFeedback(
+          data?.error || `Could not send right now. Please email ${PROFILE.email}.`
+        );
         return;
       }
       setStatus("success");
@@ -54,6 +72,8 @@ export function FreelanceForm() {
         businessName: "",
         requiredServices: "",
         projectDescription: "",
+        budgetCurrency: "INR",
+        customCurrency: "",
         estimatedBudget: "",
         expectedTimeline: "",
         additionalRequirements: "",
@@ -74,7 +94,9 @@ export function FreelanceForm() {
     return (
       <div className="py-10">
         <CheckCircle2 className="h-8 w-8 text-cyber-green" />
-        <h4 className="mt-4 font-display text-3xl font-bold text-white">Project inquiry sent.</h4>
+        <h4 className="mt-4 font-display text-3xl font-bold text-white">
+          Project inquiry sent.
+        </h4>
         <p className="mt-2 text-base text-ink-secondary">{feedback}</p>
         <button
           type="button"
@@ -90,77 +112,211 @@ export function FreelanceForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-7">
       <input type="hidden" {...register("type")} />
-      <input type="text" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" {...register("website")} />
+      <input type="hidden" {...register("budgetCurrency")} />
+      <input
+        type="text"
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden="true"
+        {...register("website")}
+      />
 
       <div className="grid gap-7 sm:grid-cols-2">
         <div>
-          <label htmlFor="clientName" className={labelClass}>Your Name *</label>
-          <input id="clientName" placeholder="Priya Mehta" className={inputClass} {...register("clientName")} />
-          {errors.clientName && <p className="mt-1 text-xs text-cyber-yellow">{errors.clientName.message}</p>}
+          <label htmlFor="clientName" className={labelClass}>
+            Your Name *
+          </label>
+          <input
+            id="clientName"
+            placeholder="Priya Mehta"
+            className={inputClass}
+            {...register("clientName")}
+          />
+          {errors.clientName && (
+            <p className="mt-1 text-xs text-cyber-yellow">{errors.clientName.message}</p>
+          )}
         </div>
         <div>
-          <label htmlFor="clientEmail" className={labelClass}>Email *</label>
-          <input id="clientEmail" type="email" placeholder="priya@brand.com" className={inputClass} {...register("email")} />
-          {errors.email && <p className="mt-1 text-xs text-cyber-yellow">{errors.email.message}</p>}
+          <label htmlFor="clientEmail" className={labelClass}>
+            Email *
+          </label>
+          <input
+            id="clientEmail"
+            type="email"
+            placeholder="priya@brand.com"
+            className={inputClass}
+            {...register("email")}
+          />
+          {errors.email && (
+            <p className="mt-1 text-xs text-cyber-yellow">{errors.email.message}</p>
+          )}
         </div>
       </div>
 
       <div className="grid gap-7 sm:grid-cols-2">
         <div>
-          <label htmlFor="businessName" className={labelClass}>Company (Optional)</label>
-          <input id="businessName" placeholder="Startup / business" className={inputClass} {...register("businessName")} />
+          <label htmlFor="businessName" className={labelClass}>
+            Company (Optional)
+          </label>
+          <input
+            id="businessName"
+            placeholder="Startup / business"
+            className={inputClass}
+            {...register("businessName")}
+          />
         </div>
         <div>
-          <label htmlFor="projectType" className={labelClass}>Project Type *</label>
-          <select id="projectType" className={`${inputClass} bg-[#060907]`} {...register("projectType")}>
+          <label htmlFor="projectType" className={labelClass}>
+            Project Type *
+          </label>
+          <select
+            id="projectType"
+            className={`${inputClass} bg-[#060907]`}
+            {...register("projectType")}
+          >
             {PROJECT_TYPES.map((t) => (
-              <option key={t} value={t}>{t}</option>
+              <option key={t} value={t}>
+                {t}
+              </option>
             ))}
           </select>
         </div>
       </div>
 
       <div>
-        <label htmlFor="requiredServices" className={labelClass}>Required Services *</label>
-        <input id="requiredServices" placeholder="Next.js frontend, REST APIs, AI chatbot, RAG..." className={inputClass} {...register("requiredServices")} />
-        {errors.requiredServices && <p className="mt-1 text-xs text-cyber-yellow">{errors.requiredServices.message}</p>}
+        <label htmlFor="requiredServices" className={labelClass}>
+          Required Services *
+        </label>
+        <input
+          id="requiredServices"
+          placeholder="Next.js frontend, REST APIs, AI chatbot, RAG..."
+          className={inputClass}
+          {...register("requiredServices")}
+        />
+        {errors.requiredServices && (
+          <p className="mt-1 text-xs text-cyber-yellow">
+            {errors.requiredServices.message}
+          </p>
+        )}
       </div>
 
       <div>
-        <label htmlFor="projectDescription" className={labelClass}>Project Description *</label>
-        <textarea id="projectDescription" rows={2} placeholder="Goals, scope, and core features..." className={inputClass} {...register("projectDescription")} />
-        {errors.projectDescription && <p className="mt-1 text-xs text-cyber-yellow">{errors.projectDescription.message}</p>}
+        <label htmlFor="projectDescription" className={labelClass}>
+          Project Description *
+        </label>
+        <textarea
+          id="projectDescription"
+          rows={2}
+          placeholder="Goals, scope, and core features..."
+          className={inputClass}
+          {...register("projectDescription")}
+        />
+        {errors.projectDescription && (
+          <p className="mt-1 text-xs text-cyber-yellow">
+            {errors.projectDescription.message}
+          </p>
+        )}
+      </div>
+
+      {/* Flexible Currency Selector + Free-Text Estimate Placeholder (No budget dropdown!) */}
+      <div className="space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <label htmlFor="estimatedBudget" className={labelClass}>
+            Estimated Budget *
+          </label>
+          <div
+            role="radiogroup"
+            aria-label="Select currency"
+            className="flex flex-wrap gap-2"
+          >
+            {CURRENCIES.map((cur) => {
+              const active = selectedCurrency === cur.code;
+              return (
+                <button
+                  key={cur.code}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => setValue("budgetCurrency", cur.code)}
+                  className={`rounded-full px-3 py-1 text-xs font-bold transition-colors ${
+                    active
+                      ? "bg-cyber-yellow text-[#060907]"
+                      : "bg-white/[0.06] text-ink-secondary hover:bg-white/[0.14] hover:text-white"
+                  }`}
+                >
+                  {cur.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2">
+          {selectedCurrency === "OTHER" && (
+            <div>
+              <input
+                aria-label="Specify currency"
+                placeholder="Specify currency (e.g., CAD, SGD, AED)"
+                className={inputClass}
+                {...register("customCurrency")}
+              />
+            </div>
+          )}
+
+          <div className={selectedCurrency === "OTHER" ? "" : "sm:col-span-2"}>
+            <div className="flex items-center gap-2 border-b border-white/25 transition-colors focus-within:border-cyber-green">
+              {selectedCurrency !== "OTHER" && (
+                <span className="font-display text-base font-bold text-cyber-yellow">
+                  {CURRENCIES.find((c) => c.code === selectedCurrency)?.symbol}
+                </span>
+              )}
+              <input
+                id="estimatedBudget"
+                type="text"
+                placeholder={placeholderByCurrency[selectedCurrency]}
+                className="w-full border-0 bg-transparent px-0 py-3 text-base text-white placeholder:text-white/40 focus:outline-none"
+                {...register("estimatedBudget")}
+              />
+            </div>
+            {errors.estimatedBudget && (
+              <p className="mt-1 text-xs text-cyber-yellow">
+                {errors.estimatedBudget.message}
+              </p>
+            )}
+          </div>
+        </div>
       </div>
 
       <div className="grid gap-7 sm:grid-cols-2">
         <div>
-          <label htmlFor="estimatedBudget" className={labelClass}>Estimated Budget *</label>
-          <select id="estimatedBudget" className={`${inputClass} bg-[#060907]`} {...register("estimatedBudget")}>
-            <option value="">Select range</option>
-            <option value="Under $1,000 / ₹80k">Under $1,000 / ₹80k</option>
-            <option value="$1,000 – $3,000 / ₹80k – ₹2.5L">$1,000 – $3,000 / ₹80k – ₹2.5L</option>
-            <option value="$3,000 – $7,000 / ₹2.5L – ₹6L">$3,000 – $7,000 / ₹2.5L – ₹6L</option>
-            <option value="$7,000+ / ₹6L+">$7,000+ / ₹6L+</option>
-            <option value="Let's discuss">Let&apos;s discuss</option>
-          </select>
-          {errors.estimatedBudget && <p className="mt-1 text-xs text-cyber-yellow">{errors.estimatedBudget.message}</p>}
+          <label htmlFor="expectedTimeline" className={labelClass}>
+            Expected Timeline *
+          </label>
+          <input
+            id="expectedTimeline"
+            type="text"
+            placeholder="e.g., 4–6 weeks, 2 months, or flexible"
+            className={inputClass}
+            {...register("expectedTimeline")}
+          />
+          {errors.expectedTimeline && (
+            <p className="mt-1 text-xs text-cyber-yellow">
+              {errors.expectedTimeline.message}
+            </p>
+          )}
         </div>
         <div>
-          <label htmlFor="expectedTimeline" className={labelClass}>Expected Timeline *</label>
-          <select id="expectedTimeline" className={`${inputClass} bg-[#060907]`} {...register("expectedTimeline")}>
-            <option value="">Select timeline</option>
-            <option value="ASAP (2–4 weeks)">ASAP (2–4 weeks)</option>
-            <option value="1–2 months">1–2 months</option>
-            <option value="2–3 months">2–3 months</option>
-            <option value="Flexible">Flexible</option>
-          </select>
-          {errors.expectedTimeline && <p className="mt-1 text-xs text-cyber-yellow">{errors.expectedTimeline.message}</p>}
+          <label htmlFor="additionalRequirements" className={labelClass}>
+            Additional Notes
+          </label>
+          <input
+            id="additionalRequirements"
+            placeholder="Reference links or requirements..."
+            className={inputClass}
+            {...register("additionalRequirements")}
+          />
         </div>
-      </div>
-
-      <div>
-        <label htmlFor="additionalRequirements" className={labelClass}>Additional Notes</label>
-        <input id="additionalRequirements" placeholder="Reference links or requirements..." className={inputClass} {...register("additionalRequirements")} />
       </div>
 
       {status === "error" && (
