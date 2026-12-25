@@ -11,13 +11,13 @@ interface CyberRobot3DProps {
 }
 
 /**
- * Software Developer Girl 3D Head & Face Bust (`Michelle.glb`):
- * - Real sculpted human face framed cleanly (clipped neatly below collarbone)
- * - Attached procedural developer accessories scaled dynamically to her actual `Head` -> `HeadTop_End` bone height:
- *   1. Sleek minimalist dark titanium glasses with subtle anti-reflective lenses
- *   2. Modern matte-obsidian studio over-ear headphones with subtle yellow/green LED rings
- * - Responsive cursor tracking: rotates both the bust AND `mixamorig:Neck` / `mixamorig:Head` bones
- *   smoothly so her face clearly follows your cursor left, right, up, and down!
+ * Software Developer Girl 3D FACE & HEAD ONLY (`Michelle.glb`):
+ * Bulletproof world-space framing:
+ * - Shifts model so the exact center of her FACE (`Head` -> `HeadTop_End` midpoint) sits at WORLD (0, 0, 0)
+ * - World-space horizontal clip plane cleanly removes EVERYTHING below her neck/collar (no torso, legs, or feet!)
+ * - Minimalist dark titanium glasses + matte over-ear developer headphones (yellow/green LED rings)
+ *   mounted right around face-center (0, 0, 0)
+ * - Responsive cursor tracking: entire head + glasses + headphones smoothly turn left/right/up/down!
  */
 export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -51,56 +51,60 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.18;
     renderer.localClippingEnabled = true;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
-      30,
+      32,
       window.innerWidth / window.innerHeight,
       0.05,
       50
     );
-    camera.position.set(0, 1.6, 1.0);
+    // World origin (0, 0, 0) IS her face center!
+    camera.position.set(-0.22, 0.02, 0.88);
+    camera.lookAt(-0.14, 0.0, 0);
 
-    // === CLEAN YELLOW / GREEN / WHITE STUDIO LIGHTING ===
-    scene.add(new THREE.AmbientLight(0xf3f7f4, 0.62));
+    // === YELLOW / GREEN / WHITE STUDIO LIGHTING (centered around origin 0,0,0) ===
+    scene.add(new THREE.AmbientLight(0xf3f7f4, 0.72));
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.75);
-    keyLight.position.set(1.5, 2.5, 3.0);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.85);
+    keyLight.position.set(1.2, 1.4, 2.6);
     scene.add(keyLight);
 
-    const yellowRim = new THREE.PointLight(0xe8ff3b, 6.8, 6, 1.6);
-    yellowRim.position.set(1.0, 1.9, 0.5);
+    const yellowRim = new THREE.PointLight(0xe8ff3b, 6.0, 5, 1.6);
+    yellowRim.position.set(0.85, 0.25, 0.45);
     scene.add(yellowRim);
 
-    const greenRim = new THREE.PointLight(0x10e88a, 6.8, 6, 1.6);
-    greenRim.position.set(-1.0, 1.75, 0.55);
+    const greenRim = new THREE.PointLight(0x10e88a, 6.0, 5, 1.6);
+    greenRim.position.set(-0.85, 0.15, 0.5);
     scene.add(greenRim);
 
-    // Subtle rotating optic rings behind her head
+    // Rotating subtle optic halo rings right behind her head at (0, 0, -0.18)
     const halo = new THREE.Mesh(
-      new THREE.TorusGeometry(0.26, 0.0028, 10, 72),
+      new THREE.TorusGeometry(0.24, 0.0028, 10, 72),
       new THREE.MeshBasicMaterial({
         color: 0xe8ff3b,
         transparent: true,
-        opacity: 0.45,
+        opacity: 0.48,
       })
     );
+    halo.position.set(0, 0.01, -0.16);
     scene.add(halo);
 
     const haloInner = new THREE.Mesh(
-      new THREE.TorusGeometry(0.3, 0.002, 8, 72),
+      new THREE.TorusGeometry(0.285, 0.002, 8, 72),
       new THREE.MeshBasicMaterial({
         color: 0x10e88a,
         transparent: true,
-        opacity: 0.3,
+        opacity: 0.34,
       })
     );
+    haloInner.position.set(0, 0.01, -0.2);
     scene.add(haloInner);
 
-    // Subtle floating code-bracket sprite marks (clean developer vibe!)
+    // Subtle floating code-glyph sprites around her face
     const makeCodeSprite = (label: string, color: string) => {
       const canvas = document.createElement("canvas");
       canvas.width = 128;
@@ -114,13 +118,14 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
         ctx.fillText(label, 64, 32);
       }
       const tex = new THREE.CanvasTexture(canvas);
-      const mat = new THREE.SpriteMaterial({
-        map: tex,
-        transparent: true,
-        opacity: 0.55,
-        depthWrite: false,
-      });
-      const sprite = new THREE.Sprite(mat);
+      const sprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: tex,
+          transparent: true,
+          opacity: 0.58,
+          depthWrite: false,
+        })
+      );
       sprite.scale.set(0.11, 0.055, 1);
       return sprite;
     };
@@ -130,8 +135,8 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
     const codeC = makeCodeSprite("AI", "#FFFFFF");
     scene.add(codeA, codeB, codeC);
 
-    // Ambient micro-sparks
-    const pCount = 55;
+    // Micro ambient sparks around origin
+    const pCount = 50;
     const pPos = new Float32Array(pCount * 3);
     const pCol = new Float32Array(pCount * 3);
     const cols = [
@@ -140,9 +145,9 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
       new THREE.Color(0xffffff),
     ];
     for (let i = 0; i < pCount; i++) {
-      pPos[i * 3] = (Math.random() - 0.5) * 3.0;
-      pPos[i * 3 + 1] = 1.15 + Math.random() * 1.1;
-      pPos[i * 3 + 2] = (Math.random() - 0.5) * 1.6 - 0.3;
+      pPos[i * 3] = (Math.random() - 0.5) * 2.2;
+      pPos[i * 3 + 1] = (Math.random() - 0.5) * 1.4;
+      pPos[i * 3 + 2] = (Math.random() - 0.5) * 1.2 - 0.35;
       const c = cols[i % cols.length];
       pCol[i * 3] = c.r;
       pCol[i * 3 + 1] = c.g;
@@ -154,22 +159,22 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
     const particles = new THREE.Points(
       pGeo,
       new THREE.PointsMaterial({
-        size: 0.012,
+        size: 0.011,
         vertexColors: true,
         transparent: true,
-        opacity: 0.52,
+        opacity: 0.55,
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       })
     );
     scene.add(particles);
 
-    // === HELPER: DEVELOPER GLASSES & OVER-EAR HEADPHONES ===
-    const buildDeveloperAccessories = (unit: number) => {
+    // === DEVELOPER ACCESSORIES (relative to face center 0, 0, 0!) ===
+    const buildAccessories = (h: number) => {
       const acc = new THREE.Group();
 
       const frameMat = new THREE.MeshStandardMaterial({
-        color: 0x0d1210,
+        color: 0x0b100e,
         roughness: 0.22,
         metalness: 0.85,
       });
@@ -177,9 +182,9 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
       const lensMat = new THREE.MeshPhysicalMaterial({
         color: 0xdfffea,
         transparent: true,
-        opacity: 0.22,
-        roughness: 0.04,
-        metalness: 0.15,
+        opacity: 0.18,
+        roughness: 0.05,
+        metalness: 0.12,
         clearcoat: 1.0,
       });
 
@@ -195,166 +200,157 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
         emissiveIntensity: 1.8,
       });
 
-      // 1) Minimalist developer glasses right across eye level
+      // Sleek minimalist glasses aligned across eye line (slightly above face midpoint)
       const glasses = new THREE.Group();
-      glasses.position.set(0, unit * 0.44, unit * 0.49);
+      glasses.position.set(0, h * 0.06, h * 0.44);
 
-      const eyeSpan = unit * 0.185;
-      const lensR = unit * 0.125;
+      const eyeSpan = h * 0.165;
+      const lensR = h * 0.115;
 
       [-1, 1].forEach((side) => {
         const rim = new THREE.Mesh(
-          new THREE.TorusGeometry(lensR, unit * 0.012, 10, 32),
+          new THREE.TorusGeometry(lensR, h * 0.011, 10, 32),
           frameMat
         );
-        rim.scale.set(1.12, 0.84, 1);
+        rim.scale.set(1.14, 0.82, 1);
         rim.position.set(side * eyeSpan, 0, 0);
         glasses.add(rim);
 
         const glass = new THREE.Mesh(
-          new THREE.CircleGeometry(lensR * 0.96, 28),
+          new THREE.CircleGeometry(lensR * 0.95, 28),
           lensMat
         );
-        glass.scale.set(1.12, 0.84, 1);
-        glass.position.set(side * eyeSpan, 0, -unit * 0.004);
+        glass.scale.set(1.14, 0.82, 1);
+        glass.position.set(side * eyeSpan, 0, -h * 0.003);
         glasses.add(glass);
 
-        // Temple arms going cleanly back over ears
         const arm = new THREE.Mesh(
-          new THREE.BoxGeometry(unit * 0.014, unit * 0.016, unit * 0.48),
+          new THREE.BoxGeometry(h * 0.012, h * 0.014, h * 0.46),
           frameMat
         );
-        arm.position.set(side * (eyeSpan + lensR * 1.08), unit * 0.012, -unit * 0.24);
+        arm.position.set(side * (eyeSpan + lensR * 1.1), h * 0.01, -h * 0.23);
         glasses.add(arm);
       });
 
-      // Nose bridge bar
       const bridge = new THREE.Mesh(
-        new THREE.BoxGeometry(eyeSpan * 0.92, unit * 0.015, unit * 0.015),
+        new THREE.BoxGeometry(eyeSpan * 0.9, h * 0.013, h * 0.013),
         frameMat
       );
-      bridge.position.set(0, unit * 0.016, unit * 0.006);
+      bridge.position.set(0, h * 0.014, h * 0.004);
       glasses.add(bridge);
-
       acc.add(glasses);
 
-      // 2) Modern studio over-ear developer headphones
+      // Sleek matte studio over-ear developer headphones hugging temples & crown
       const phones = new THREE.Group();
-      phones.position.set(0, unit * 0.5, -unit * 0.02);
+      phones.position.set(0, h * 0.08, -h * 0.04);
 
       const band = new THREE.Mesh(
-        new THREE.TorusGeometry(unit * 0.46, unit * 0.032, 14, 48, Math.PI),
+        new THREE.TorusGeometry(h * 0.45, h * 0.028, 14, 48, Math.PI),
         frameMat
       );
-      band.position.set(0, unit * 0.02, 0);
-      band.scale.set(1.0, 1.12, 1.0);
+      band.position.set(0, h * 0.02, 0);
+      band.scale.set(1.0, 1.08, 1.0);
       phones.add(band);
 
       [-1, 1].forEach((side) => {
         const cup = new THREE.Mesh(
-          new THREE.CylinderGeometry(unit * 0.165, unit * 0.175, unit * 0.11, 28),
+          new THREE.CylinderGeometry(h * 0.155, h * 0.165, h * 0.1, 28),
           frameMat
         );
         cup.rotation.z = Math.PI / 2;
-        cup.position.set(side * unit * 0.45, -unit * 0.04, 0);
+        cup.position.set(side * h * 0.44, -h * 0.05, 0);
         phones.add(cup);
 
-        // Subtle glowing yellow/green developer accent ring on outer earcups
         const led = new THREE.Mesh(
-          new THREE.TorusGeometry(unit * 0.125, unit * 0.011, 10, 32),
+          new THREE.TorusGeometry(h * 0.115, h * 0.01, 10, 32),
           side === -1 ? greenLed : yellowLed
         );
         led.rotation.y = Math.PI / 2;
-        led.position.set(side * unit * 0.51, -unit * 0.04, 0);
+        led.position.set(side * h * 0.495, -h * 0.05, 0);
         phones.add(led);
       });
 
       acc.add(phones);
-
       return acc;
     };
 
-    // === LOAD REAL HUMAN FEMALE HEAD & FACE ===
-    // Wrap the model in a pivot centered directly on her head so rotation is 100% crisp left/right/up/down!
-    const bustPivot = new THREE.Group();
-    scene.add(bustPivot);
+    // === PIVOT LOCKED AT EXACT WORLD ORIGIN (0, 0, 0) ===
+    const headPivot = new THREE.Group();
+    headPivot.position.set(0, 0, 0);
+    scene.add(headPivot);
 
-    let headBone: THREE.Object3D | null = null;
-    let neckBone: THREE.Object3D | null = null;
-    let headCenter = new THREE.Vector3(0, 1.56, 0);
-    let headBaseQuat = new THREE.Quaternion();
-    let neckBaseQuat = new THREE.Quaternion();
-
-    const bustClipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -1.32);
+    // World-space horizontal clip plane: keeps ONLY y >= -0.22 (pure head, face, neck & upper collar!)
+    const clipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.22);
 
     const loader = new GLTFLoader();
     loader.load(
       "/character/human-head.glb",
       (gltf) => {
         const modelRoot = gltf.scene;
-        bustPivot.add(modelRoot);
+        // Temporarily add to scene to measure true world coordinates accurately!
+        scene.add(modelRoot);
         modelRoot.updateMatrixWorld(true);
 
+        let headBone: THREE.Object3D | null = null;
         let headTopBone: THREE.Object3D | null = null;
 
         modelRoot.traverse((obj) => {
-          if (obj.name === "mixamorig:Head") {
-            headBone = obj;
-            headBaseQuat.copy(obj.quaternion);
-          } else if (obj.name === "mixamorig:HeadTop_End") {
-            headTopBone = obj;
-          } else if (obj.name === "mixamorig:Neck") {
-            neckBone = obj;
-            neckBaseQuat.copy(obj.quaternion);
-          }
+          if (obj.name === "mixamorig:Head") headBone = obj;
+          if (obj.name === "mixamorig:HeadTop_End") headTopBone = obj;
 
           if ((obj as THREE.Mesh).isMesh) {
             const mesh = obj as THREE.Mesh;
             mesh.frustumCulled = false;
             const mat = mesh.material as THREE.MeshStandardMaterial;
             if (mat) {
-              mat.clippingPlanes = [bustClipPlane];
+              mat.clippingPlanes = [clipPlane];
               mat.clipShadows = true;
-              mat.roughness = 0.52;
+              mat.roughness = 0.5;
               mat.metalness = 0.08;
               mat.needsUpdate = true;
             }
           }
         });
 
+        // Compute true face center & true head height from skeleton bones!
+        const box = new THREE.Box3().setFromObject(modelRoot);
+        const boxCenter = new THREE.Vector3();
+        box.getCenter(boxCenter);
+        const boxSize = new THREE.Vector3();
+        box.getSize(boxSize);
+
+        let faceX = boxCenter.x;
+        let faceY = box.max.y - boxSize.y * 0.1;
+        let faceZ = boxCenter.z;
+        let headHeight = boxSize.y * 0.14;
+
         if (headBone) {
-          const wp = new THREE.Vector3();
-          (headBone as THREE.Object3D).getWorldPosition(wp);
+          const hp = new THREE.Vector3();
+          (headBone as THREE.Object3D).getWorldPosition(hp);
+          faceX = hp.x;
+          faceZ = hp.z;
 
-          // Center bustPivot directly at her head position so turning left/right/up/down pivots naturally around her face!
-          bustPivot.position.set(wp.x, wp.y, wp.z);
-          modelRoot.position.set(-wp.x, -wp.y, -wp.z);
-          modelRoot.updateMatrixWorld(true);
-
-          headCenter.copy(wp);
-          bustClipPlane.constant = -(wp.y - 0.16);
-
-          // Dynamically size glasses & headphones from actual Head -> HeadTop_End distance!
-          let headHeight = 0.24;
           if (headTopBone) {
-            const topWp = new THREE.Vector3();
-            (headTopBone as THREE.Object3D).getWorldPosition(topWp);
-            const dist = topWp.distanceTo(wp);
-            if (dist > 0.08 && dist < 0.6) headHeight = dist;
+            const tp = new THREE.Vector3();
+            (headTopBone as THREE.Object3D).getWorldPosition(tp);
+            headHeight = Math.max(0.16, tp.distanceTo(hp));
+            // Exact vertical midpoint of her face (between neck/chin pivot and crown!)
+            faceY = (hp.y + tp.y) * 0.5;
+          } else {
+            faceY = hp.y + headHeight * 0.42;
           }
-
-          // Attach developer glasses & headphones straight to the bustPivot right at head scale!
-          const acc = buildDeveloperAccessories(headHeight);
-          // Account for headBone offset inside local space of headBone
-          const localTop = headHeight * 0.02;
-          acc.position.set(0, localTop, 0);
-          bustPivot.add(acc);
-
-          halo.position.set(wp.x, wp.y + 0.09, wp.z - 0.15);
-          haloInner.position.set(wp.x, wp.y + 0.09, wp.z - 0.19);
-          yellowRim.position.set(wp.x + 0.85, wp.y + 0.28, wp.z + 0.42);
-          greenRim.position.set(wp.x - 0.85, wp.y + 0.15, wp.z + 0.46);
         }
+
+        // Re-parent modelRoot inside headPivot shifted so HER FACE is at EXACT WORLD (0, 0, 0)!
+        scene.remove(modelRoot);
+        modelRoot.position.set(-faceX, -faceY, -faceZ);
+        headPivot.add(modelRoot);
+
+        // Clip cleanly right under her chin/collar so torso, legs & feet are 100% invisible!
+        clipPlane.constant = headHeight * 0.92;
+
+        // Add sleek developer glasses & headphones around exact face center (0, 0, 0)
+        headPivot.add(buildAccessories(headHeight));
       },
       undefined,
       () => setWebglFailed(true)
@@ -365,12 +361,10 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
     const clock = new THREE.Clock();
     let rafId = 0;
 
-    const camPos = new THREE.Vector3(-0.22, 1.62, 0.92);
-    const camLook = new THREE.Vector3(-0.14, 1.58, 0);
+    const camPos = new THREE.Vector3(-0.22, 0.02, 0.88);
+    const camLook = new THREE.Vector3(-0.14, 0.0, 0);
     const wantPos = new THREE.Vector3();
     const wantLook = new THREE.Vector3();
-    const qHead = new THREE.Quaternion();
-    const eHead = new THREE.Euler();
 
     const onMouse = (e: MouseEvent) => {
       targetMouse.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -394,82 +388,69 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
       const mobile = window.innerWidth < 1024;
       const sec = sectionRef.current;
 
-      // Fast, super responsive cursor following!
-      mouse.x = THREE.MathUtils.lerp(mouse.x, targetMouse.x, 0.12);
-      mouse.y = THREE.MathUtils.lerp(mouse.y, targetMouse.y, 0.12);
+      mouse.x = THREE.MathUtils.lerp(mouse.x, targetMouse.x, 0.13);
+      mouse.y = THREE.MathUtils.lerp(mouse.y, targetMouse.y, 0.13);
 
-      const faceXOffset = mobile ? 0 : sec === "hero" ? -0.19 : -0.27;
-      const dist = mobile ? 1.08 : sec === "hero" ? 0.92 : sec === "contact" ? 0.96 : 1.06;
+      // Frame right on (0, 0, 0) — offset left slightly so her face rests cleanly on the RIGHT side of screen!
+      const xOff = mobile ? 0 : sec === "hero" ? -0.2 : -0.26;
+      const dist = mobile ? 0.96 : sec === "hero" ? 0.82 : sec === "contact" ? 0.86 : 0.96;
 
-      wantPos.set(
-        headCenter.x + faceXOffset,
-        headCenter.y + 0.08 + Math.sin(t * 1.1) * 0.006,
-        headCenter.z + dist
-      );
-      wantLook.set(
-        headCenter.x + (mobile ? 0 : faceXOffset * 0.72),
-        headCenter.y + 0.06,
-        headCenter.z
-      );
+      wantPos.set(xOff, 0.02 + Math.sin(t * 1.1) * 0.005, dist);
+      wantLook.set(mobile ? 0 : xOff * 0.72, 0.0, 0);
 
       camPos.lerp(wantPos, 0.06);
       camLook.lerp(wantLook, 0.06);
       camera.position.copy(camPos);
       camera.lookAt(camLook);
 
-      // === STRONG, UNMISTAKABLE CURSOR-FOLLOWING FACE MOVEMENT ===
-      // Rotating `bustPivot` moves the ENTIRE face + glasses + headphones smoothly left/right/up/down!
+      // Strong, unmistakable cursor-following movement around (0, 0, 0)!
       if (!prefersReduced) {
-        const targetYaw = THREE.MathUtils.clamp(mouse.x * 0.58, -0.68, 0.68);
-        const targetPitch = THREE.MathUtils.clamp(-mouse.y * 0.38, -0.44, 0.34);
-        const targetRoll = THREE.MathUtils.clamp(-mouse.x * 0.08, -0.12, 0.12);
-
-        bustPivot.rotation.y = THREE.MathUtils.lerp(bustPivot.rotation.y, targetYaw, 0.14);
-        bustPivot.rotation.x = THREE.MathUtils.lerp(bustPivot.rotation.x, targetPitch, 0.14);
-        bustPivot.rotation.z = THREE.MathUtils.lerp(bustPivot.rotation.z, targetRoll, 0.12);
-
-        // Subtle positional lean toward cursor for natural living presence!
-        bustPivot.position.x = THREE.MathUtils.lerp(
-          bustPivot.position.x,
-          headCenter.x + mouse.x * 0.045,
+        headPivot.rotation.y = THREE.MathUtils.lerp(
+          headPivot.rotation.y,
+          THREE.MathUtils.clamp(mouse.x * 0.56, -0.65, 0.65),
+          0.14
+        );
+        headPivot.rotation.x = THREE.MathUtils.lerp(
+          headPivot.rotation.x,
+          THREE.MathUtils.clamp(-mouse.y * 0.36, -0.42, 0.34),
+          0.14
+        );
+        headPivot.rotation.z = THREE.MathUtils.lerp(
+          headPivot.rotation.z,
+          THREE.MathUtils.clamp(-mouse.x * 0.08, -0.12, 0.12),
+          0.12
+        );
+        headPivot.position.x = THREE.MathUtils.lerp(
+          headPivot.position.x,
+          mouse.x * 0.04,
           0.1
         );
-        bustPivot.position.y = THREE.MathUtils.lerp(
-          bustPivot.position.y,
-          headCenter.y + mouse.y * 0.025 + Math.sin(t * 1.4) * 0.006,
+        headPivot.position.y = THREE.MathUtils.lerp(
+          headPivot.position.y,
+          mouse.y * 0.025 + Math.sin(t * 1.4) * 0.005,
           0.1
         );
-
-        // Keep slight secondary bone expression on head/neck
-        if (headBone) {
-          eHead.set(0, mouse.x * 0.08, 0);
-          qHead.setFromEuler(eHead);
-          (headBone as THREE.Object3D).quaternion.copy(headBaseQuat).multiply(qHead);
-        }
-        if (neckBone) {
-          (neckBone as THREE.Object3D).quaternion.copy(neckBaseQuat);
-        }
       }
 
-      // Orbit subtle developer glyphs around her halo
+      // Orbit developer code glyphs right around her face halo at (0, 0, -0.1)
       codeA.position.set(
-        headCenter.x + Math.cos(t * 0.55) * 0.32,
-        headCenter.y + 0.12 + Math.sin(t * 0.55) * 0.12,
-        headCenter.z - 0.08
+        Math.cos(t * 0.55) * 0.3,
+        0.08 + Math.sin(t * 0.55) * 0.11,
+        -0.08
       );
       codeB.position.set(
-        headCenter.x + Math.cos(t * 0.55 + 2.1) * 0.34,
-        headCenter.y + 0.06 + Math.sin(t * 0.55 + 2.1) * 0.14,
-        headCenter.z - 0.1
+        Math.cos(t * 0.55 + 2.1) * 0.32,
+        0.02 + Math.sin(t * 0.55 + 2.1) * 0.12,
+        -0.1
       );
       codeC.position.set(
-        headCenter.x + Math.cos(t * 0.55 + 4.2) * 0.28,
-        headCenter.y + 0.22 + Math.sin(t * 0.55 + 4.2) * 0.1,
-        headCenter.z - 0.12
+        Math.cos(t * 0.55 + 4.2) * 0.27,
+        0.16 + Math.sin(t * 0.55 + 4.2) * 0.09,
+        -0.12
       );
 
-      halo.rotation.z = t * 0.32;
-      haloInner.rotation.z = -t * 0.2;
+      halo.rotation.z = t * 0.3;
+      haloInner.rotation.z = -t * 0.18;
       particles.rotation.y = t * 0.04;
 
       renderer.render(scene, camera);
