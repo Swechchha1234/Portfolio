@@ -34,7 +34,7 @@ export function PortfolioShell() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#050505] text-ink">
+    <div className="relative min-h-screen bg-[#060607] text-ink">
       {/* Real-time Three.js 3D animated cybernetic girl:
           centered in Hero tracking cursor gaze, then runs & skates down the page on scroll! */}
       <CyberGirl3D dimmed={Boolean(drawerContent)} />
@@ -64,7 +64,7 @@ export function PortfolioShell() {
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white transition-colors hover:text-green-accent"
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-ink transition-colors hover:text-accent"
           >
             Back to top <ArrowUp className="h-3.5 w-3.5" />
           </button>

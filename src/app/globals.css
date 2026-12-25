@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #050505;
-  --surface: #0b0b0c;
-  --surface-elevated: #111113;
-  --ink: #f5f5f7;
-  --ink-secondary: #a8a8b3;
-  --ink-muted: #6e6e78;
-  --red: #ff2e43;
-  --green: #00e59b;
-  --blue: #3b82f6;
+  --bg: #060607;
+  --surface: #0c0c0e;
+  --surface-elevated: #121215;
+  --ink: #f4f4f5;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #686872;
+  --accent: #d94a38;
+  --accent-soft: #e66a58;
+  --steel: #8fa8c8;
 }
 
 @theme inline {
@@ -19,9 +19,9 @@
   --color-ink: var(--ink);
   --color-ink-secondary: var(--ink-secondary);
   --color-ink-muted: var(--ink-muted);
-  --color-red-accent: var(--red);
-  --color-green-accent: var(--green);
-  --color-blue-accent: var(--blue);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-steel: var(--steel);
   --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-space-grotesk), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -29,15 +29,15 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #050505;
-  color: #f5f5f7;
+  background-color: #060607;
+  color: #f4f4f5;
   overflow-x: clip;
   color-scheme: dark;
 }
 
 body {
-  background-color: #050505;
-  color: #f5f5f7;
+  background-color: #060607;
+  color: #f4f4f5;
   font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -45,42 +45,22 @@ body {
 }
 
 ::selection {
-  background-color: rgba(255, 46, 67, 0.35);
+  background-color: rgba(217, 74, 56, 0.32);
   color: #ffffff;
 }
 
-/* Bold editorial gradient text accents */
-.text-spectrum {
-  background: linear-gradient(95deg, #ff2e43 0%, #3b82f6 52%, #00e59b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.text-red-blue {
-  background: linear-gradient(95deg, #ff2e43 0%, #3b82f6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.text-blue-green {
-  background: linear-gradient(95deg, #3b82f6 0%, #00e59b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: #060607;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #ff2e43, #3b82f6, #00e59b);
+  background: #27272c;
   border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d94a38;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -95,9 +95,8 @@ export function ProjectPreviewDrawer({
               expanded ? "max-w-[100vw]" : "max-w-full sm:max-w-[680px] lg:max-w-[780px]"
             }`}
           >
-            {/* Top bar */}
             <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-6 py-5 sm:px-9">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-green-accent">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-accent">
                 {content.kind === "project"
                   ? `${content.item.index} // ${content.item.category}`
                   : `Certificate // ${content.item.issuer}`}
@@ -109,7 +108,7 @@ export function ProjectPreviewDrawer({
                     type="button"
                     onClick={() => setExpanded((v) => !v)}
                     aria-label={expanded ? "Exit fullscreen" : "Expand fullscreen"}
-                    className="hidden text-ink-secondary transition-colors hover:text-white sm:inline"
+                    className="hidden text-ink-secondary transition-colors hover:text-ink sm:inline"
                   >
                     {expanded ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
                   </button>
@@ -118,7 +117,7 @@ export function ProjectPreviewDrawer({
                   type="button"
                   onClick={onClose}
                   aria-label="Close drawer"
-                  className="text-white transition-colors hover:text-red-accent"
+                  className="text-ink transition-colors hover:text-accent"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -129,12 +128,12 @@ export function ProjectPreviewDrawer({
               {content.kind === "project" ? (
                 <div className="space-y-8">
                   {content.item.allowIframe && content.item.liveUrl && (
-                    <div className="flex items-center gap-6 border-b border-white/10 pb-3 font-mono text-xs uppercase tracking-[0.16em]">
+                    <div className="flex items-center gap-6 border-b border-white/10 pb-3 font-mono text-[11px] uppercase tracking-[0.16em]">
                       <button
                         type="button"
                         onClick={() => setViewMode("showcase")}
                         className={`inline-flex items-center gap-1.5 ${
-                          viewMode === "showcase" ? "text-white" : "text-ink-muted hover:text-white"
+                          viewMode === "showcase" ? "text-ink" : "text-ink-muted hover:text-ink"
                         }`}
                       >
                         <ImageIcon className="h-3.5 w-3.5" />
@@ -144,7 +143,7 @@ export function ProjectPreviewDrawer({
                         type="button"
                         onClick={() => setViewMode("live")}
                         className={`inline-flex items-center gap-1.5 ${
-                          viewMode === "live" ? "text-green-accent" : "text-ink-muted hover:text-white"
+                          viewMode === "live" ? "text-accent" : "text-ink-muted hover:text-ink"
                         }`}
                       >
                         <Globe className="h-3.5 w-3.5" />
@@ -153,11 +152,7 @@ export function ProjectPreviewDrawer({
                     </div>
                   )}
 
-                  <div
-                    className={`overflow-hidden ${
-                      expanded ? "h-[58vh] min-h-[380px]" : "h-64 sm:h-72"
-                    }`}
-                  >
+                  <div className={`overflow-hidden ${expanded ? "h-[58vh] min-h-[380px]" : "h-64 sm:h-72"}`}>
                     {viewMode === "live" && content.item.allowIframe && content.item.liveUrl ? (
                       <iframe
                         src={content.item.liveUrl}
@@ -172,7 +167,7 @@ export function ProjectPreviewDrawer({
 
                   {content.item.iframeNote && (
                     <p className="flex items-start gap-2.5 text-xs leading-relaxed text-ink-muted">
-                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-accent" />
+                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-steel" />
                       <span>{content.item.iframeNote}</span>
                     </p>
                   )}
@@ -183,7 +178,7 @@ export function ProjectPreviewDrawer({
                         href={content.item.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 border-b-2 border-red-accent pb-1 font-mono text-xs uppercase tracking-[0.14em] text-white hover:text-red-accent"
+                        className="inline-flex items-center gap-1.5 border-b border-accent pb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ink hover:text-accent"
                       >
                         Open Live Website
                         <ExternalLink className="h-3.5 w-3.5" />
@@ -194,7 +189,7 @@ export function ProjectPreviewDrawer({
                         href={content.item.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 border-b-2 border-blue-accent pb-1 font-mono text-xs uppercase tracking-[0.14em] text-white hover:text-blue-accent"
+                        className="inline-flex items-center gap-1.5 border-b border-white/25 pb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ink hover:border-accent hover:text-accent"
                       >
                         Source Code
                         <Github className="h-3.5 w-3.5" />
@@ -204,7 +199,7 @@ export function ProjectPreviewDrawer({
 
                   <div className="grid gap-8 border-t border-white/10 pt-8 sm:grid-cols-2">
                     <div>
-                      <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-red-accent">
+                      <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
                         Business Problem
                       </h4>
                       <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
@@ -212,7 +207,7 @@ export function ProjectPreviewDrawer({
                       </p>
                     </div>
                     <div>
-                      <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-blue-accent">
+                      <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-steel">
                         Context
                       </h4>
                       <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
@@ -222,13 +217,13 @@ export function ProjectPreviewDrawer({
                   </div>
 
                   <div>
-                    <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-green-accent">
+                    <h4 className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
                       My Contributions
                     </h4>
-                    <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-white/85">
+                    <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink/90">
                       {content.item.contribution.map((line) => (
                         <li key={line} className="flex gap-3">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-green-accent" />
+                          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
                           <span>{line}</span>
                         </li>
                       ))}
@@ -237,16 +232,16 @@ export function ProjectPreviewDrawer({
                 </div>
               ) : (
                 <div className="space-y-6 py-10">
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-accent">
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
                     {content.item.issuer} · {content.item.platform}
                   </p>
-                  <h4 className="font-display text-4xl font-bold text-white">
+                  <h4 className="font-display text-4xl font-medium text-ink">
                     {content.item.title}
                   </h4>
                   <p className="text-base leading-relaxed text-ink-secondary">
                     {content.item.summary}
                   </p>
-                  <p className="font-mono text-xs text-green-accent">
+                  <p className="font-mono text-xs text-steel">
                     {content.item.skills.join("  ·  ")}
                   </p>
                 </div>
@@ -258,7 +253,7 @@ export function ProjectPreviewDrawer({
                 <button
                   type="button"
                   onClick={() => nav(-1)}
-                  className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.14em] text-ink-secondary hover:text-white"
+                  className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-secondary hover:text-ink"
                 >
                   <ChevronLeft className="h-4 w-4" /> Prev
                 </button>
@@ -268,7 +263,7 @@ export function ProjectPreviewDrawer({
                 <button
                   type="button"
                   onClick={() => nav(1)}
-                  className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-[0.14em] text-ink-secondary hover:text-white"
+                  className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-secondary hover:text-ink"
                 >
                   Next <ChevronRight className="h-4 w-4" />
                 </button>

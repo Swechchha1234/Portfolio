@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Swechchha Sahu — Software Engineer & Full-Stack Developer",
   description:
-    "Interactive 3D portfolio of Swechchha Sahu, Software Engineer with 2+ years of experience building React, Next.js, Node.js, fintech platforms, SaaS products, and AI workflows.",
+    "Portfolio of Swechchha Sahu — Software Engineer with 2+ years of experience building scalable React, Next.js, Node.js, fintech platforms, SaaS products, and AI workflows.",
   authors: [{ name: "Swechchha Sahu" }],
   creator: "Swechchha Sahu",
   openGraph: {
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#060607",
   width: "device-width",
   initialScale: 1,
 };
