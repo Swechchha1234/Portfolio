@@ -49,7 +49,7 @@ export function HiringForm() {
 
       setStatus("success");
       setFeedback(
-        "Thank you! Your opportunity details have been sent to Swechchha. Expect a reply soon."
+        "Opportunity details sent to Swechchha. Expect a prompt response."
       );
       reset({
         type: "hiring",
@@ -66,32 +66,30 @@ export function HiringForm() {
     } catch {
       setStatus("error");
       setFeedback(
-        `Network error while sending. You can also reach out directly at ${PROFILE.email}.`
+        `Network error while sending. You can also reach out at ${PROFILE.email}.`
       );
     }
   };
 
   const fieldClass =
-    "w-full rounded-xl border border-charcoal/15 bg-cream px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-muted/70 transition-colors focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/20";
+    "w-full rounded-lg border border-white/12 bg-bg px-3.5 py-2.5 text-sm text-cream placeholder:text-text-muted/65 transition-colors focus:border-ember focus:outline-none focus:ring-1 focus:ring-ember";
   const labelClass =
-    "mb-1.5 block text-xs font-semibold tracking-wide text-charcoal-soft";
+    "mb-1.5 block font-mono text-[10.5px] uppercase tracking-[0.12em] text-text-secondary";
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-terracotta/25 bg-cream p-8 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-terracotta/15 text-terracotta">
+      <div className="flex flex-col items-center justify-center rounded-xl border border-ember/30 bg-bg p-8 text-center">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ember/35 bg-ember/15 text-ember-bright">
           <CheckCircle2 className="h-6 w-6" />
         </span>
-        <h4 className="mt-4 font-serif text-2xl font-semibold text-charcoal">
+        <h4 className="mt-4 font-display text-2xl font-semibold text-cream">
           Opportunity Received
         </h4>
-        <p className="mt-2 max-w-sm text-sm leading-relaxed text-charcoal-soft">
-          {feedback}
-        </p>
+        <p className="mt-2 max-w-sm text-sm text-text-secondary">{feedback}</p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 rounded-full border border-charcoal/20 px-5 py-2 text-xs font-semibold text-charcoal transition-colors hover:border-terracotta hover:text-terracotta"
+          className="mt-6 rounded-lg border border-white/15 px-5 py-2 font-mono text-xs text-cream hover:border-ember"
         >
           Send Another Inquiry
         </button>
@@ -102,7 +100,6 @@ export function HiringForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
       <input type="hidden" {...register("type")} />
-      {/* Anti-spam honeypot */}
       <input
         type="text"
         tabIndex={-1}
@@ -125,7 +122,7 @@ export function HiringForm() {
             {...register("recruiterName")}
           />
           {errors.recruiterName && (
-            <p className="mt-1 text-xs text-terracotta">{errors.recruiterName.message}</p>
+            <p className="mt-1 text-xs text-ember-bright">{errors.recruiterName.message}</p>
           )}
         </div>
         <div>
@@ -140,7 +137,7 @@ export function HiringForm() {
             {...register("companyName")}
           />
           {errors.companyName && (
-            <p className="mt-1 text-xs text-terracotta">{errors.companyName.message}</p>
+            <p className="mt-1 text-xs text-ember-bright">{errors.companyName.message}</p>
           )}
         </div>
       </div>
@@ -158,7 +155,7 @@ export function HiringForm() {
             {...register("workEmail")}
           />
           {errors.workEmail && (
-            <p className="mt-1 text-xs text-terracotta">{errors.workEmail.message}</p>
+            <p className="mt-1 text-xs text-ember-bright">{errors.workEmail.message}</p>
           )}
         </div>
         <div>
@@ -173,7 +170,7 @@ export function HiringForm() {
             {...register("jobTitle")}
           />
           {errors.jobTitle && (
-            <p className="mt-1 text-xs text-terracotta">{errors.jobTitle.message}</p>
+            <p className="mt-1 text-xs text-ember-bright">{errors.jobTitle.message}</p>
           )}
         </div>
       </div>
@@ -181,7 +178,7 @@ export function HiringForm() {
       <div className="grid gap-4 sm:grid-cols-3">
         <div>
           <label htmlFor="employmentType" className={labelClass}>
-            Employment Type *
+            Type *
           </label>
           <select id="employmentType" className={fieldClass} {...register("employmentType")}>
             <option value="Full-Time">Full-Time</option>
@@ -211,7 +208,7 @@ export function HiringForm() {
             {...register("location")}
           />
           {errors.location && (
-            <p className="mt-1 text-xs text-terracotta">{errors.location.message}</p>
+            <p className="mt-1 text-xs text-ember-bright">{errors.location.message}</p>
           )}
         </div>
       </div>
@@ -223,18 +220,15 @@ export function HiringForm() {
         <textarea
           id="additionalInfo"
           rows={3}
-          placeholder="Team focus, tech stack, or interview process notes..."
+          placeholder="Team focus, tech stack, or interview notes..."
           className={fieldClass}
           {...register("additionalInfo")}
         />
-        {errors.additionalInfo && (
-          <p className="mt-1 text-xs text-terracotta">{errors.additionalInfo.message}</p>
-        )}
       </div>
 
       {status === "error" && (
-        <div className="flex items-start gap-2 rounded-xl border border-terracotta/30 bg-peach/35 p-3 text-xs text-charcoal">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" />
+        <div className="flex items-start gap-2 rounded-lg border border-ember/35 bg-ember/10 p-3 text-xs text-cream">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-ember-bright" />
           <span>{feedback}</span>
         </div>
       )}
@@ -242,7 +236,7 @@ export function HiringForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-6 py-3.5 text-sm font-semibold text-cream transition-all hover:bg-[#241D1B] disabled:cursor-not-allowed disabled:opacity-65"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-cream px-6 py-3.5 text-sm font-semibold text-bg transition-all hover:bg-white disabled:opacity-60"
       >
         {isSubmitting ? (
           <>
@@ -251,7 +245,7 @@ export function HiringForm() {
           </>
         ) : (
           <>
-            <Send className="h-4 w-4 text-peach" />
+            <Send className="h-4 w-4" />
             Discuss an Opportunity
           </>
         )}

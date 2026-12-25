@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Fraunces, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -9,9 +9,9 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
-const fraunces = Fraunces({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-fraunces",
+  variable: "--font-space-grotesk",
   display: "swap",
   weight: ["400", "500", "600", "700"],
 });
@@ -30,11 +30,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Swechchha Sahu — Software Engineer & Full-Stack Developer",
   description:
-    "Interactive developer portfolio of Swechchha Sahu, Software Engineer with 2+ years of experience building React, Next.js, Node.js, fintech platforms, SaaS products, and modern AI workflows.",
+    "Portfolio of Swechchha Sahu, Software Engineer with 2+ years of experience building scalable React, Next.js, Node.js, fintech platforms, SaaS products, and AI workflows.",
   keywords: [
     "Swechchha Sahu",
-    "Full Stack Developer",
     "Software Engineer",
+    "Full Stack Developer",
     "React.js",
     "Next.js",
     "TypeScript",
@@ -42,10 +42,10 @@ export const metadata: Metadata = {
     "Express.js",
     "Python",
     "FastAPI",
-    "AI Chatbot",
+    "LLM",
     "RAG",
     "Indore",
-    "Freelance Web Developer",
+    "Freelance Developer",
   ],
   authors: [{ name: "Swechchha Sahu" }],
   creator: "Swechchha Sahu",
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Swechchha Sahu — Software Engineer & Full-Stack Developer",
     description:
-      "Interactive character-guided portfolio featuring fintech, SaaS, CMS, and freelance builds.",
+      "Production full-stack engineering across fintech, SaaS, CMS, and modern AI workflows.",
   },
   robots: {
     index: true,
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#FFF8EF",
+  themeColor: "#0A0909",
   width: "device-width",
   initialScale: 1,
 };
@@ -84,9 +84,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
+      className={`${dmSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-cream text-charcoal font-sans antialiased">
+      <body className="bg-bg text-cream font-sans antialiased">
         {children}
       </body>
     </html>

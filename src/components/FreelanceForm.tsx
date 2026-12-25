@@ -51,9 +51,7 @@ export function FreelanceForm() {
       }
 
       setStatus("success");
-      setFeedback(
-        "Project inquiry received! Swechchha will review your scope and get back to you shortly."
-      );
+      setFeedback("Project inquiry received. Swechchha will reply shortly.");
       reset({
         type: "freelance",
         projectType: "Full-Stack Application",
@@ -70,32 +68,30 @@ export function FreelanceForm() {
     } catch {
       setStatus("error");
       setFeedback(
-        `Network error while sending. You can also reach out directly at ${PROFILE.email}.`
+        `Network error while sending. You can also reach out at ${PROFILE.email}.`
       );
     }
   };
 
   const fieldClass =
-    "w-full rounded-xl border border-charcoal/15 bg-cream px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-muted/70 transition-colors focus:border-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/20";
+    "w-full rounded-lg border border-white/12 bg-bg px-3.5 py-2.5 text-sm text-cream placeholder:text-text-muted/65 transition-colors focus:border-ember focus:outline-none focus:ring-1 focus:ring-ember";
   const labelClass =
-    "mb-1.5 block text-xs font-semibold tracking-wide text-charcoal-soft";
+    "mb-1.5 block font-mono text-[10.5px] uppercase tracking-[0.12em] text-text-secondary";
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-terracotta/25 bg-cream p-8 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-terracotta/15 text-terracotta">
+      <div className="flex flex-col items-center justify-center rounded-xl border border-ember/30 bg-bg p-8 text-center">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-ember/35 bg-ember/15 text-ember-bright">
           <CheckCircle2 className="h-6 w-6" />
         </span>
-        <h4 className="mt-4 font-serif text-2xl font-semibold text-charcoal">
+        <h4 className="mt-4 font-display text-2xl font-semibold text-cream">
           Project Inquiry Sent
         </h4>
-        <p className="mt-2 max-w-sm text-sm leading-relaxed text-charcoal-soft">
-          {feedback}
-        </p>
+        <p className="mt-2 max-w-sm text-sm text-text-secondary">{feedback}</p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-6 rounded-full border border-charcoal/20 px-5 py-2 text-xs font-semibold text-charcoal transition-colors hover:border-terracotta hover:text-terracotta"
+          className="mt-6 rounded-lg border border-white/15 px-5 py-2 font-mono text-xs text-cream hover:border-ember"
         >
           Send Another Inquiry
         </button>
@@ -106,7 +102,6 @@ export function FreelanceForm() {
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
       <input type="hidden" {...register("type")} />
-      {/* Anti-spam honeypot */}
       <input
         type="text"
         tabIndex={-1}
@@ -129,7 +124,7 @@ export function FreelanceForm() {
             {...register("clientName")}
           />
           {errors.clientName && (
-            <p className="mt-1 text-xs text-terracotta">{errors.clientName.message}</p>
+            <p className="mt-1 text-xs text-ember-bright">{errors.clientName.message}</p>
           )}
         </div>
         <div>
@@ -144,7 +139,7 @@ export function FreelanceForm() {
             {...register("email")}
           />
           {errors.email && (
-            <p className="mt-1 text-xs text-terracotta">{errors.email.message}</p>
+            <p className="mt-1 text-xs text-ember-bright">{errors.email.message}</p>
           )}
         </div>
       </div>
@@ -152,12 +147,12 @@ export function FreelanceForm() {
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="businessName" className={labelClass}>
-            Company / Business (Optional)
+            Company (Optional)
           </label>
           <input
             id="businessName"
             type="text"
-            placeholder="Studio / Startup name"
+            placeholder="Startup or studio"
             className={fieldClass}
             {...register("businessName")}
           />
@@ -188,7 +183,7 @@ export function FreelanceForm() {
           {...register("requiredServices")}
         />
         {errors.requiredServices && (
-          <p className="mt-1 text-xs text-terracotta">{errors.requiredServices.message}</p>
+          <p className="mt-1 text-xs text-ember-bright">{errors.requiredServices.message}</p>
         )}
       </div>
 
@@ -199,12 +194,12 @@ export function FreelanceForm() {
         <textarea
           id="projectDescription"
           rows={3}
-          placeholder="Tell me about the goals, target users, and key features you need..."
+          placeholder="Goals, core features, and technical requirements..."
           className={fieldClass}
           {...register("projectDescription")}
         />
         {errors.projectDescription && (
-          <p className="mt-1 text-xs text-terracotta">{errors.projectDescription.message}</p>
+          <p className="mt-1 text-xs text-ember-bright">{errors.projectDescription.message}</p>
         )}
       </div>
 
@@ -222,12 +217,12 @@ export function FreelanceForm() {
             <option value="Let's discuss">Let&apos;s discuss</option>
           </select>
           {errors.estimatedBudget && (
-            <p className="mt-1 text-xs text-terracotta">{errors.estimatedBudget.message}</p>
+            <p className="mt-1 text-xs text-ember-bright">{errors.estimatedBudget.message}</p>
           )}
         </div>
         <div>
           <label htmlFor="expectedTimeline" className={labelClass}>
-            Expected Timeline *
+            Timeline *
           </label>
           <select id="expectedTimeline" className={fieldClass} {...register("expectedTimeline")}>
             <option value="">Select timeline</option>
@@ -237,27 +232,27 @@ export function FreelanceForm() {
             <option value="Flexible">Flexible</option>
           </select>
           {errors.expectedTimeline && (
-            <p className="mt-1 text-xs text-terracotta">{errors.expectedTimeline.message}</p>
+            <p className="mt-1 text-xs text-ember-bright">{errors.expectedTimeline.message}</p>
           )}
         </div>
       </div>
 
       <div>
         <label htmlFor="additionalRequirements" className={labelClass}>
-          Additional Requirements
+          Additional Notes
         </label>
         <input
           id="additionalRequirements"
           type="text"
-          placeholder="Links, design references, hosting preferences..."
+          placeholder="Reference links, hosting preferences..."
           className={fieldClass}
           {...register("additionalRequirements")}
         />
       </div>
 
       {status === "error" && (
-        <div className="flex items-start gap-2 rounded-xl border border-terracotta/30 bg-peach/35 p-3 text-xs text-charcoal">
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-terracotta" />
+        <div className="flex items-start gap-2 rounded-lg border border-ember/35 bg-ember/10 p-3 text-xs text-cream">
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-ember-bright" />
           <span>{feedback}</span>
         </div>
       )}
@@ -265,7 +260,7 @@ export function FreelanceForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-terracotta px-6 py-3.5 text-sm font-semibold text-cream transition-all hover:bg-terracotta-dark disabled:cursor-not-allowed disabled:opacity-65"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-ember px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_28px_-12px_rgba(226,91,56,0.75)] transition-all hover:bg-ember-bright disabled:opacity-60"
       >
         {isSubmitting ? (
           <>

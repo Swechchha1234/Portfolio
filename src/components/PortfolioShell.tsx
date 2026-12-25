@@ -11,7 +11,7 @@ import { Projects } from "@/components/Projects";
 import { Education } from "@/components/Education";
 import { Certifications } from "@/components/Certifications";
 import { Contact } from "@/components/Contact";
-import { Character } from "@/components/Character";
+import { FloatingGuideDock } from "@/components/CharacterCompanion";
 import {
   ProjectPreviewDrawer,
   type DrawerContent,
@@ -21,7 +21,7 @@ import { PROJECTS, type ProjectItem } from "@/data/projects";
 import { PROFILE } from "@/data/profile";
 
 export function PortfolioShell() {
-  const { activeSection, characterState, facing, scrollProgress, isVisibleFloating } =
+  const { activeSection, scrollProgress, isVisibleFloating } =
     useCharacterScroll();
   const [drawerContent, setDrawerContent] = useState<DrawerContent>(null);
 
@@ -35,7 +35,7 @@ export function PortfolioShell() {
   };
 
   return (
-    <div className="relative min-h-screen bg-cream text-charcoal">
+    <div className="relative min-h-screen bg-bg text-cream">
       <Navbar activeSection={activeSection} scrollProgress={scrollProgress} />
 
       <main>
@@ -53,41 +53,26 @@ export function PortfolioShell() {
         <Contact />
       </main>
 
-      {/* Desktop fixed futuristic character guide rail — coordinates with scroll without overlapping text */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none fixed bottom-6 right-5 z-30 hidden transition-all duration-500 ease-out lg:flex lg:flex-col lg:items-center ${
-          isVisibleFloating && !drawerContent
-            ? "translate-y-0 opacity-100"
-            : "translate-y-10 opacity-0"
-        }`}
-      >
-        <div className="rounded-[2rem] border border-charcoal/10 bg-cream/75 px-3 pb-3 pt-2 shadow-[0_20px_50px_-24px_rgba(52,43,41,0.22)] backdrop-blur-sm">
-          <Character
-            state={characterState}
-            facing={facing}
-            size="md"
-            showLabel
-          />
-        </div>
-      </div>
+      <FloatingGuideDock
+        activeSection={activeSection}
+        scrollProgress={scrollProgress}
+        visible={isVisibleFloating && !drawerContent}
+      />
 
-      {/* Footer */}
-      <footer className="border-t border-charcoal/10 bg-ivory/90 py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 sm:flex-row sm:px-8 lg:pr-56">
+      <footer className="border-t border-white/[0.08] bg-surface py-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 sm:flex-row sm:px-8">
           <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-charcoal font-serif text-xs font-semibold text-cream">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-ember/40 bg-ember/12 font-display text-xs font-bold text-cream">
               {PROFILE.initials}
             </span>
-            <p className="text-xs text-charcoal-muted">
-              © {new Date().getFullYear()} {PROFILE.name} · Crafted with Next.js,
-              TypeScript &amp; thoughtful motion.
+            <p className="font-mono text-[11px] text-text-muted">
+              © {new Date().getFullYear()} {PROFILE.name} · Built with Next.js &amp; TypeScript
             </p>
           </div>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-1.5 rounded-full border border-charcoal/15 bg-cream px-4 py-2 text-xs font-semibold text-charcoal transition-colors hover:border-terracotta hover:text-terracotta"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-bg px-3.5 py-2 font-mono text-[11px] text-cream transition-colors hover:border-ember/50 hover:text-ember-bright"
           >
             Back to top
             <ArrowUp className="h-3.5 w-3.5" />
@@ -95,7 +80,6 @@ export function PortfolioShell() {
         </div>
       </footer>
 
-      {/* Reusable Right-Side Preview Drawer (Projects & Certifications) */}
       <ProjectPreviewDrawer
         content={drawerContent}
         projects={PROJECTS}

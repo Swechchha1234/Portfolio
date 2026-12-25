@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ArrowDownRight, ArrowRight, Download, Sparkles } from "lucide-react";
+import { ArrowDownRight, ArrowRight, Download } from "lucide-react";
 import { PROFILE } from "@/data/profile";
-import { Character } from "@/components/Character";
+import { HeroPortrait } from "@/components/CharacterCompanion";
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -17,20 +17,20 @@ export function Hero() {
 
     const ctx = gsap.context(() => {
       gsap.from(".hero-stagger", {
-        y: 26,
+        y: 28,
         opacity: 0,
-        duration: 0.78,
-        stagger: 0.1,
+        duration: 0.72,
+        stagger: 0.08,
         ease: "power3.out",
         clearProps: "transform",
       });
-      gsap.from(".hero-char-wrap", {
-        scale: 0.9,
-        y: 36,
+      gsap.from(".hero-portrait-wrap", {
+        y: 24,
+        scale: 0.96,
         opacity: 0,
-        duration: 0.95,
-        delay: 0.18,
-        ease: "back.out(1.25)",
+        duration: 0.9,
+        delay: 0.14,
+        ease: "power3.out",
         clearProps: "transform",
       });
     }, heroRef);
@@ -47,49 +47,58 @@ export function Hero() {
     <section
       id="hero"
       ref={heroRef}
-      className="paper-grain relative flex min-h-screen items-center overflow-hidden pt-24 pb-16 sm:pt-28"
+      className="relative flex min-h-screen items-center overflow-hidden bg-bg pt-24 pb-16 sm:pt-28"
     >
-      {/* Subtle architectural grid & decorative organic forms */}
-      <div className="editorial-grid-bg pointer-events-none absolute inset-0 opacity-60" />
-      <div className="pointer-events-none absolute -right-24 top-24 h-80 w-80 rounded-full bg-peach/35 blur-3xl" />
-      <div className="pointer-events-none absolute -left-24 bottom-12 h-72 w-72 rounded-full bg-amber/18 blur-3xl" />
+      {/* Architectural grid + restrained ambient ember light */}
+      <div className="cyber-grid pointer-events-none absolute inset-0 opacity-70" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[-8%] top-[10%] h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(226,91,56,0.16),transparent_68%)] blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-[-10%] left-[-5%] h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(183,92,67,0.1),transparent_70%)] blur-3xl"
+      />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
-        {/* Left editorial intro */}
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10">
+        {/* Left editorial typography */}
         <div className="lg:col-span-7">
-          <div className="hero-stagger inline-flex items-center gap-2 rounded-full border border-terracotta/25 bg-cream/85 px-4 py-1.5 text-xs font-semibold text-charcoal shadow-sm backdrop-blur">
-            <span className="h-2 w-2 rounded-full bg-terracotta animate-pulse" />
-            <span>{PROFILE.availability}</span>
+          <div className="hero-stagger inline-flex items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-text-secondary backdrop-blur">
+            <span className="h-1.5 w-1.5 rounded-full bg-ember shadow-[0_0_8px_#e25b38] anim-ember-pulse" />
+            {PROFILE.availability}
           </div>
 
-          <h1 className="hero-stagger mt-6 font-serif text-[2.85rem] font-semibold leading-[1.03] tracking-tight text-charcoal sm:text-6xl lg:text-[4.5rem]">
-            {PROFILE.greeting}
+          <h1 className="hero-stagger mt-7 font-display text-[2.9rem] font-semibold leading-[1.01] tracking-[-0.035em] text-cream sm:text-6xl lg:text-[4.65rem]">
+            Hi, I&apos;m{" "}
+            <span className="bg-gradient-to-r from-cream via-peach to-ember-bright bg-clip-text text-transparent">
+              Swechchha.
+            </span>
           </h1>
 
-          <p className="hero-stagger mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-terracotta sm:text-sm">
+          <p className="hero-stagger mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs font-medium uppercase tracking-[0.16em] text-ember-bright sm:text-[13px]">
             <span>Software Engineer</span>
-            <span className="text-dusty-peach">•</span>
-            <span>Full Stack Developer</span>
-            <span className="text-dusty-peach">•</span>
+            <span className="text-white/25">/</span>
+            <span>Full-Stack Developer</span>
+            <span className="text-white/25">/</span>
             <span>AI Enthusiast</span>
           </p>
 
-          <p className="hero-stagger mt-6 max-w-2xl text-lg leading-relaxed text-charcoal-soft sm:text-xl">
+          <p className="hero-stagger mt-6 max-w-xl text-base leading-relaxed text-text-secondary sm:text-lg">
             {PROFILE.description}
           </p>
 
-          <p className="hero-stagger mt-3 max-w-xl text-sm leading-relaxed text-charcoal-muted">
-            2+ years shipping production React, Next.js, Node.js, and payment
-            platforms for teams in India &amp; Australia — alongside independent
-            client builds.
+          <p className="hero-stagger mt-3 max-w-lg text-sm leading-relaxed text-text-muted">
+            2+ years engineering production React, Next.js, Node.js, and fintech
+            payment platforms across teams in India and Australia — plus select
+            freelance builds.
           </p>
 
           {/* CTA Trio */}
-          <div className="hero-stagger mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="hero-stagger mt-9 flex flex-wrap items-center gap-3.5">
             <button
               type="button"
               onClick={() => scrollTo("projects")}
-              className="group inline-flex items-center gap-2 rounded-full bg-terracotta px-6 py-3.5 text-sm font-semibold text-cream shadow-[0_14px_30px_-14px_rgba(183,101,77,0.7)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-terracotta-dark"
+              className="group inline-flex items-center gap-2 rounded-lg bg-ember px-6 py-3.5 text-sm font-semibold text-white shadow-[0_14px_34px_-12px_rgba(226,91,56,0.75)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-ember-bright"
             >
               Explore My Work
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -98,91 +107,67 @@ export function Hero() {
             <button
               type="button"
               onClick={() => scrollTo("contact")}
-              className="inline-flex items-center gap-2 rounded-full bg-charcoal px-6 py-3.5 text-sm font-semibold text-cream transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#241D1B]"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-cream transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.08]"
             >
               Hire Me
-              <ArrowDownRight className="h-4 w-4 text-peach" />
+              <ArrowDownRight className="h-4 w-4 text-ember-bright" />
             </button>
 
             <a
               href={PROFILE.resumePath}
               download
-              className="inline-flex items-center gap-2 rounded-full border border-charcoal/20 bg-cream/90 px-5 py-3.5 text-sm font-semibold text-charcoal transition-all duration-200 hover:-translate-y-0.5 hover:border-terracotta hover:text-terracotta"
+              className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-5 py-3.5 font-mono text-xs font-medium uppercase tracking-wider text-text-secondary transition-all hover:border-ember/50 hover:text-cream"
             >
-              <Download className="h-4 w-4" />
-              Download Resume
+              <Download className="h-3.5 w-3.5" />
+              Resume
             </a>
           </div>
 
-          {/* Verified quick metrics */}
-          <div className="hero-stagger mt-10 grid max-w-xl grid-cols-3 gap-4 border-t border-charcoal/10 pt-6">
+          {/* Minimal telemetry stats strip */}
+          <div className="hero-stagger mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/[0.08] pt-6">
             <div>
-              <p className="font-serif text-2xl font-semibold text-charcoal sm:text-3xl">
+              <p className="font-display text-2xl font-semibold tracking-tight text-cream sm:text-3xl">
                 2+
               </p>
-              <p className="mt-0.5 text-xs text-charcoal-muted">
-                Years experience
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted">
+                Years Exp
               </p>
             </div>
             <div>
-              <p className="font-serif text-2xl font-semibold text-charcoal sm:text-3xl">
+              <p className="font-display text-2xl font-semibold tracking-tight text-cream sm:text-3xl">
                 7+
               </p>
-              <p className="mt-0.5 text-xs text-charcoal-muted">
-                Products shipped
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted">
+                Products Shipped
               </p>
             </div>
             <div>
-              <p className="font-serif text-2xl font-semibold text-charcoal sm:text-3xl">
+              <p className="font-display text-2xl font-semibold tracking-tight text-cream sm:text-3xl">
                 8.17
               </p>
-              <p className="mt-0.5 text-xs text-charcoal-muted">
-                B.Tech CS (AI &amp; ML)
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-text-muted">
+                CGPA · AI &amp; ML
               </p>
             </div>
           </div>
         </div>
 
-        {/* Right Futuristic Android Companion Stage */}
-        <div className="hero-char-wrap relative flex flex-col items-center justify-center lg:col-span-5">
-          <div className="relative flex w-full max-w-[420px] flex-col items-center rounded-[2.5rem] border border-charcoal/10 bg-gradient-to-b from-ivory/90 via-cream/70 to-peach/35 p-6 shadow-[0_30px_70px_-30px_rgba(52,43,41,0.22)] backdrop-blur-sm sm:p-8">
-            {/* Subtle top frame tag */}
-            <div className="mb-2 flex w-full items-center justify-between text-[11px] font-mono text-charcoal-muted">
-              <span className="inline-flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-terracotta" />
-                INTERACTIVE GUIDE
-              </span>
-              <span>{PROFILE.location.toUpperCase()}</span>
-            </div>
-
-            <Character state="waving" size="hero" showLabel />
-
-            {/* Floating micro-chip */}
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
-              {["React / Next.js", "Node.js", "AI & RAG"].map((chip) => (
-                <span
-                  key={chip}
-                  className="rounded-full border border-charcoal/10 bg-cream/90 px-3 py-1 font-mono text-[10px] font-medium text-charcoal-soft"
-                >
-                  {chip}
-                </span>
-              ))}
-            </div>
-          </div>
+        {/* Right Cinematic Cybernetic Portrait */}
+        <div className="hero-portrait-wrap lg:col-span-5">
+          <HeroPortrait />
         </div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Minimal scroll cue */}
       <button
         type="button"
         onClick={() => scrollTo("about")}
-        aria-label="Scroll down to About section"
-        className="group absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-charcoal-muted transition-colors hover:text-terracotta sm:flex"
+        aria-label="Scroll to About"
+        className="absolute bottom-7 left-1/2 z-10 hidden -translate-x-1/2 items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-text-muted transition-colors hover:text-ember-bright sm:flex"
       >
-        <span>Scroll to explore</span>
-        <span className="flex h-8 w-5 items-start justify-center rounded-full border border-charcoal/25 p-1">
-          <span className="h-2 w-1 animate-bounce rounded-full bg-terracotta" />
-        </span>
+        <span className="h-px w-8 bg-white/20" />
+        <span>Scroll</span>
+        <span className="h-px w-8 bg-white/20" />
       </button>
     </section>
   );
