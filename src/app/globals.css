@@ -1,0 +1,357 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #fff8ef;
+  --ivory: #fdf2e4;
+  --sand: #e8ded1;
+  --peach: #f2c5ae;
+  --dusty-peach: #dfa58d;
+  --terracotta: #b7654d;
+  --terracotta-dark: #9a4f39;
+  --amber: #d4955f;
+  --charcoal: #342b29;
+  --charcoal-soft: #594b47;
+  --charcoal-muted: #786762;
+  --border-warm: rgba(52, 43, 41, 0.11);
+  --shadow-editorial: 0 24px 60px -24px rgba(52, 43, 41, 0.18);
+  --shadow-card: 0 10px 30px -16px rgba(52, 43, 41, 0.14);
+}
+
+@theme inline {
+  --color-cream: var(--cream);
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-peach: var(--peach);
+  --color-dusty-peach: var(--dusty-peach);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-dark: var(--terracotta-dark);
+  --color-amber: var(--amber);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-soft: var(--charcoal-soft);
+  --color-charcoal-muted: var(--charcoal-muted);
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--cream);
+  color: var(--charcoal);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background-color: var(--peach);
+  color: var(--charcoal);
+}
+
+/* Subtle editorial paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(
+      circle at 15% 15%,
+      rgba(242, 197, 174, 0.28),
+      transparent 42%
+    ),
+    radial-gradient(
+      circle at 85% 28%,
+      rgba(212, 149, 95, 0.16),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 50% 80%,
+      rgba(232, 222, 209, 0.4),
+      transparent 48%
+    );
+}
+
+.editorial-grid-bg {
+  background-image: linear-gradient(
+      to right,
+      rgba(52, 43, 41, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(52, 43, 41, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dusty-peach);
+  border-radius: 999px;
+  border: 2px solid var(--ivory);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--terracotta);
+}
+
+/* Character Animation Keyframes */
+@keyframes charFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes charCircuitPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    filter: drop-shadow(0 0 2px rgba(212, 149, 95, 0.4));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 6px rgba(183, 101, 77, 0.85));
+  }
+}
+
+@keyframes charBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes charHairSway {
+  0%,
+  100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  50% {
+    transform: rotate(2.2deg) translateX(1.5px);
+  }
+}
+
+@keyframes charWave {
+  0%,
+  100% {
+    transform: rotate(-18deg);
+  }
+  50% {
+    transform: rotate(18deg);
+  }
+}
+
+@keyframes charWalkLegA {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(16deg);
+  }
+}
+
+@keyframes charWalkLegB {
+  0%,
+  100% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes charWalkArmA {
+  0%,
+  100% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes charWalkArmB {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes charWalkBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  25%,
+  75% {
+    transform: translateY(-4px);
+  }
+  50% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes charEatArm {
+  0%,
+  100% {
+    transform: rotate(8deg) translateY(0px);
+  }
+  38%,
+  62% {
+    transform: rotate(-36deg) translateY(-6px);
+  }
+}
+
+@keyframes charChew {
+  0%,
+  35%,
+  100% {
+    transform: scaleY(1);
+  }
+  48%,
+  62% {
+    transform: scaleY(0.75);
+  }
+  55% {
+    transform: scaleY(1.1);
+  }
+}
+
+@keyframes charTypeL {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-4deg);
+  }
+  50% {
+    transform: translateY(-2.5px) rotate(2deg);
+  }
+}
+
+@keyframes charTypeR {
+  0%,
+  100% {
+    transform: translateY(-2px) rotate(3deg);
+  }
+  50% {
+    transform: translateY(1px) rotate(-3deg);
+  }
+}
+
+@keyframes charPresentPulse {
+  0%,
+  100% {
+    transform: rotate(-2deg) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: rotate(4deg) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.char-pause * {
+  animation-play-state: paused !important;
+}
+
+.char-float {
+  animation: charFloat 3.6s ease-in-out infinite;
+}
+.char-circuit {
+  animation: charCircuitPulse 2.4s ease-in-out infinite;
+}
+.char-eye-lid {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: charBlink 4.8s ease-in-out infinite;
+}
+.char-hair-sway {
+  transform-origin: 110px 60px;
+  animation: charHairSway 4.2s ease-in-out infinite;
+}
+.char-wave-forearm {
+  transform-origin: 145px 128px;
+  animation: charWave 0.9s ease-in-out infinite;
+}
+.char-walk-bob {
+  animation: charWalkBob 0.78s ease-in-out infinite;
+}
+.char-walk-leg-a {
+  transform-origin: 99px 190px;
+  animation: charWalkLegA 0.78s ease-in-out infinite;
+}
+.char-walk-leg-b {
+  transform-origin: 121px 190px;
+  animation: charWalkLegB 0.78s ease-in-out infinite;
+}
+.char-walk-arm-a {
+  transform-origin: 83px 128px;
+  animation: charWalkArmA 0.78s ease-in-out infinite;
+}
+.char-walk-arm-b {
+  transform-origin: 137px 128px;
+  animation: charWalkArmB 0.78s ease-in-out infinite;
+}
+.char-eat-arm {
+  transform-origin: 138px 132px;
+  animation: charEatArm 2.4s ease-in-out infinite;
+}
+.char-chew {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: charChew 2.4s ease-in-out infinite;
+}
+.char-type-l {
+  animation: charTypeL 0.55s ease-in-out infinite;
+}
+.char-type-r {
+  animation: charTypeR 0.62s ease-in-out infinite;
+}
+.char-present-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: charPresentPulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .char-float,
+  .char-circuit,
+  .char-eye-lid,
+  .char-hair-sway,
+  .char-wave-forearm,
+  .char-walk-bob,
+  .char-walk-leg-a,
+  .char-walk-leg-b,
+  .char-walk-arm-a,
+  .char-walk-arm-b,
+  .char-eat-arm,
+  .char-chew,
+  .char-type-l,
+  .char-type-r,
+  .char-present-halo {
+    animation: none !important;
+  }
+}
