@@ -24,7 +24,7 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => setScrolled(window.scrollY > 28);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -37,12 +37,12 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-        scrolled ? "bg-[#060607]/80 backdrop-blur-md" : "bg-transparent"
+      className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+        scrolled ? "bg-[#07070a]/88 shadow-lg shadow-black/40 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
       <div
-        className="h-[1.5px] origin-left bg-accent transition-transform duration-100"
+        className="h-[2px] origin-left bg-gradient-to-r from-amber via-coral to-crimson transition-transform duration-100"
         style={{ transform: `scaleX(${scrollProgress})` }}
         aria-hidden="true"
       />
@@ -51,9 +51,9 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
         <button
           type="button"
           onClick={() => scrollTo("hero")}
-          className="font-display text-sm font-semibold tracking-[0.06em] text-ink transition-opacity hover:opacity-75"
+          className="font-display text-base font-bold tracking-tight text-white transition-opacity hover:opacity-80"
         >
-          Swechchha Sahu<span className="text-accent">.</span>
+          Swechchha<span className="text-coral">.</span>
         </button>
 
         <nav aria-label="Primary Navigation" className="hidden items-center gap-8 md:flex">
@@ -64,11 +64,10 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
                 key={link.id}
                 type="button"
                 onClick={() => scrollTo(link.id)}
-                className={`font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
-                  active ? "text-ink" : "text-ink-muted hover:text-ink"
+                className={`text-sm font-medium transition-colors ${
+                  active ? "text-amber" : "text-ink-secondary hover:text-white"
                 }`}
               >
-                {active && <span className="mr-1.5 inline-block h-1 w-1 rounded-full bg-accent align-middle" />}
                 {link.label}
               </button>
             );
@@ -79,15 +78,15 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
           <a
             href={PROFILE.resumePath}
             download
-            className="hidden font-mono text-[11px] uppercase tracking-[0.16em] text-ink-secondary transition-colors hover:text-accent lg:inline"
+            className="hidden rounded-full bg-coral px-5 py-2 text-xs font-semibold text-white shadow-lg shadow-coral/25 transition-all hover:bg-amber hover:text-[#07070a] lg:inline-flex"
           >
-            Resume ↗
+            Download Resume
           </a>
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="text-ink md:hidden"
+            className="text-white md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -95,14 +94,14 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="bg-[#060607]/96 px-6 pb-8 pt-2 backdrop-blur-xl md:hidden">
+        <div className="bg-[#07070a]/98 px-6 pb-8 pt-3 backdrop-blur-xl md:hidden">
           <nav className="flex flex-col gap-4">
             {NAV_LINKS.map((link) => (
               <button
                 key={link.id}
                 type="button"
                 onClick={() => scrollTo(link.id)}
-                className="text-left font-display text-2xl font-medium text-ink hover:text-accent"
+                className="text-left font-display text-2xl font-semibold text-white hover:text-amber"
               >
                 {link.label}
               </button>
@@ -110,9 +109,9 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
             <a
               href={PROFILE.resumePath}
               download
-              className="mt-2 font-mono text-xs uppercase tracking-[0.16em] text-accent"
+              className="mt-2 w-fit rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-white"
             >
-              Download Resume ↗
+              Download Resume
             </a>
           </nav>
         </div>

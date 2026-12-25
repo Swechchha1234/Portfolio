@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #060607;
-  --surface: #0c0c0e;
-  --surface-elevated: #121215;
-  --ink: #f4f4f5;
-  --ink-secondary: #a1a1aa;
-  --ink-muted: #686872;
-  --accent: #d94a38;
-  --accent-soft: #e66a58;
-  --steel: #8fa8c8;
+  --bg: #07070a;
+  --surface: #0f0e13;
+  --surface-elevated: #16141b;
+  --ink: #ffffff;
+  --ink-secondary: #d4d4dc;
+  --ink-muted: #9896a6;
+  --coral: #ff5a36;
+  --amber: #ffb020;
+  --crimson: #e11d48;
 }
 
 @theme inline {
@@ -19,48 +19,68 @@
   --color-ink: var(--ink);
   --color-ink-secondary: var(--ink-secondary);
   --color-ink-muted: var(--ink-muted);
-  --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
-  --color-steel: var(--steel);
-  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-coral: var(--coral);
+  --color-amber: var(--amber);
+  --color-crimson: var(--crimson);
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-sora), system-ui, sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: #060607;
-  color: #f4f4f5;
+  background-color: #07070a;
+  color: #ffffff;
   overflow-x: clip;
   color-scheme: dark;
 }
 
 body {
-  background-color: #060607;
-  color: #f4f4f5;
-  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  background-color: #07070a;
+  color: #ffffff;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background-color: rgba(217, 74, 56, 0.32);
+  background-color: rgba(255, 90, 54, 0.35);
   color: #ffffff;
+}
+
+.text-ember-gradient {
+  background: linear-gradient(92deg, #ffffff 0%, #ffb020 45%, #ff5a36 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-accent-gradient {
+  background: linear-gradient(95deg, #ffb020 0%, #ff5a36 55%, #e11d48 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Readable section scrim backing over atmospheric 3D scene */
+.section-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(7, 7, 10, 0.9) 0%,
+    rgba(7, 7, 10, 0.78) 58%,
+    rgba(7, 7, 10, 0.42) 100%
+  );
 }
 
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #060607;
+  background: #07070a;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272c;
+  background: linear-gradient(180deg, #ff5a36, #ffb020);
   border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #d94a38;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -9,45 +9,46 @@ export function Contact() {
   const [activeTab, setActiveTab] = useState<"hiring" | "freelance">("hiring");
 
   return (
-    <section id="contact" className="relative z-20 px-6 py-28 sm:px-10 sm:py-36">
+    <section id="contact" className="section-scrim relative z-20 px-6 py-28 sm:px-10 sm:py-36">
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
-          07 — Contact
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber">
+          07 · Contact
         </p>
 
-        <h2 className="mt-5 max-w-3xl font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-ink sm:text-6xl">
-          Let&apos;s build something lasting<span className="text-accent">.</span>
+        <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-6xl">
+          Let&apos;s build something{" "}
+          <span className="text-ember-gradient">remarkable</span>.
         </h2>
 
-        <div className="mt-16 grid gap-14 lg:grid-cols-12">
+        <div className="mt-14 grid gap-14 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-4">
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
-                Email
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                Direct Email
               </p>
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="mt-1.5 block font-display text-lg font-medium text-ink underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-accent hover:text-accent"
+                className="mt-1.5 block font-display text-lg font-semibold text-white underline decoration-coral underline-offset-4 transition-colors hover:text-amber"
               >
                 {PROFILE.email}
               </a>
             </div>
 
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
                 Location
               </p>
-              <p className="mt-1.5 text-sm text-ink-secondary">
-                India · Remote &amp; Global
+              <p className="mt-1.5 text-base text-ink-secondary">
+                India · Remote &amp; Global Friendly
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-6 pt-2 font-mono text-[11px] uppercase tracking-[0.16em]">
+            <div className="flex flex-wrap gap-6 pt-2 text-sm font-semibold">
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-ink-secondary transition-colors hover:text-ink"
+                className="text-white transition-colors hover:text-amber"
               >
                 LinkedIn ↗
               </a>
@@ -55,14 +56,14 @@ export function Contact() {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-ink-secondary transition-colors hover:text-ink"
+                className="text-white transition-colors hover:text-amber"
               >
                 GitHub ↗
               </a>
               <a
                 href={PROFILE.resumePath}
                 download
-                className="text-accent transition-opacity hover:opacity-75"
+                className="text-coral transition-colors hover:text-amber"
               >
                 Resume ↓
               </a>
@@ -73,33 +74,33 @@ export function Contact() {
             <div
               role="tablist"
               aria-label="Contact inquiry path"
-              className="mb-10 flex flex-wrap gap-8 border-b border-white/10 pb-4"
+              className="mb-10 flex flex-wrap gap-8 border-b border-white/15 pb-4"
             >
               <button
                 role="tab"
                 type="button"
                 aria-selected={activeTab === "hiring"}
                 onClick={() => setActiveTab("hiring")}
-                className={`font-display text-2xl font-medium tracking-tight transition-colors ${
+                className={`font-display text-2xl font-bold tracking-tight transition-colors ${
                   activeTab === "hiring"
-                    ? "text-ink"
-                    : "text-white/28 hover:text-white/70"
+                    ? "text-amber"
+                    : "text-white/40 hover:text-white"
                 }`}
               >
-                Looking to Hire?{activeTab === "hiring" && <span className="text-accent">.</span>}
+                Looking to Hire?
               </button>
               <button
                 role="tab"
                 type="button"
                 aria-selected={activeTab === "freelance"}
                 onClick={() => setActiveTab("freelance")}
-                className={`font-display text-2xl font-medium tracking-tight transition-colors ${
+                className={`font-display text-2xl font-bold tracking-tight transition-colors ${
                   activeTab === "freelance"
-                    ? "text-ink"
-                    : "text-white/28 hover:text-white/70"
+                    ? "text-coral"
+                    : "text-white/40 hover:text-white"
                 }`}
               >
-                Have a Project?{activeTab === "freelance" && <span className="text-accent">.</span>}
+                Have a Project?
               </button>
             </div>
 

@@ -17,15 +17,15 @@ export function Projects({ onSelectProject }: ProjectsProps) {
     filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="relative z-20 px-6 py-28 sm:px-10 sm:py-36">
+    <section id="projects" className="section-scrim relative z-20 px-6 py-28 sm:px-10 sm:py-36">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
-              04 — Selected Work
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-coral">
+              04 · Featured Projects
             </p>
-            <h2 className="mt-4 font-display text-3xl font-medium tracking-[-0.03em] text-ink sm:text-5xl">
-              Featured projects.
+            <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-5xl">
+              Selected work.
             </h2>
           </div>
 
@@ -35,10 +35,10 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                 key={cat}
                 type="button"
                 onClick={() => setFilter(cat)}
-                className={`font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                className={`text-sm font-semibold transition-colors ${
                   filter === cat
-                    ? "text-ink underline decoration-accent decoration-1 underline-offset-8"
-                    : "text-ink-muted hover:text-ink"
+                    ? "text-amber underline decoration-coral decoration-2 underline-offset-8"
+                    : "text-ink-muted hover:text-white"
                 }`}
               >
                 {cat}
@@ -47,7 +47,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
           </div>
         </div>
 
-        <div className="mt-14 divide-y divide-white/10 border-y border-white/10">
+        <div className="mt-14 divide-y divide-white/15 border-y border-white/15">
           {visible.map((project, idx) => (
             <motion.article
               key={project.id}
@@ -66,39 +66,37 @@ export function Projects({ onSelectProject }: ProjectsProps) {
               tabIndex={0}
               className="group grid cursor-pointer gap-5 py-9 transition-all duration-300 hover:pl-3 md:grid-cols-12 md:items-center"
             >
-              <span className="font-mono text-sm tracking-[0.16em] text-ink-muted transition-colors group-hover:text-accent md:col-span-2">
+              <span className="font-display text-3xl font-bold text-coral/90 md:col-span-1">
                 {project.index}
               </span>
 
               <div className="md:col-span-5">
-                <h3 className="font-display text-2xl font-medium text-ink transition-colors group-hover:text-accent sm:text-3xl">
+                <h3 className="font-display text-2xl font-bold text-white transition-colors group-hover:text-amber sm:text-3xl">
                   {project.title}
                 </h3>
-                <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.14em] text-ink-muted">
+                <p className="mt-1 text-sm font-medium text-ink-muted">
                   {project.affiliation} · {project.category}
                 </p>
               </div>
 
-              <div className="md:col-span-4">
-                <p className="text-sm leading-relaxed text-ink-secondary">
+              <div className="md:col-span-5">
+                <p className="text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
                   {project.shortDescription}
                 </p>
-                <p className="mt-2 font-mono text-[10.5px] text-ink-muted">
+                <p className="mt-2 text-xs font-medium text-amber/90">
                   {project.technologies.join(" · ")}
                 </p>
               </div>
 
               <div className="flex md:col-span-1 md:justify-end">
-                <ArrowUpRight className="h-5 w-5 text-ink-muted transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent" />
+                <ArrowUpRight className="h-6 w-6 text-white/60 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-coral" />
               </div>
             </motion.article>
           ))}
         </div>
 
-        <p className="mt-8 text-sm text-ink-muted">
-          <span className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-            + {EXTRA_FREELANCE_NOTE.count}
-          </span>{" "}
+        <p className="mt-8 text-sm text-ink-secondary">
+          <span className="font-bold text-amber">+ {EXTRA_FREELANCE_NOTE.count}</span>{" "}
           — {EXTRA_FREELANCE_NOTE.summary}
         </p>
       </div>

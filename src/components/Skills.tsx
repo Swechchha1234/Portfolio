@@ -10,16 +10,16 @@ export function Skills() {
     SKILL_CATEGORIES.find((c) => c.id === activeId) ?? SKILL_CATEGORIES[0];
 
   return (
-    <section id="skills" className="relative z-20 px-6 py-28 sm:px-10 sm:py-36">
+    <section id="skills" className="section-scrim relative z-20 px-6 py-28 sm:px-10 sm:py-36">
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
-          02 — Stack
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-coral">
+          02 · Skills &amp; Technologies
         </p>
 
         <div
           role="tablist"
           aria-label="Skill categories"
-          className="mt-10 flex flex-wrap items-baseline gap-x-9 gap-y-4 border-b border-white/10 pb-6"
+          className="mt-8 flex flex-wrap items-baseline gap-x-9 gap-y-4 border-b border-white/15 pb-5"
         >
           {SKILL_CATEGORIES.map((category) => {
             const active = category.id === activeId;
@@ -30,12 +30,11 @@ export function Skills() {
                 type="button"
                 aria-selected={active}
                 onClick={() => setActiveId(category.id)}
-                className={`font-display text-2xl font-medium tracking-tight transition-colors sm:text-4xl ${
-                  active ? "text-ink" : "text-white/25 hover:text-white/70"
+                className={`font-display text-2xl font-bold tracking-tight transition-colors sm:text-3xl ${
+                  active ? "text-amber" : "text-white/40 hover:text-white"
                 }`}
               >
                 {category.label}
-                {active && <span className="ml-1 text-accent">.</span>}
               </button>
             );
           })}
@@ -47,37 +46,37 @@ export function Skills() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.24 }}
-            className="mt-10"
+            transition={{ duration: 0.22 }}
+            className="mt-8 max-w-4xl"
           >
-            <p className="max-w-xl text-sm leading-relaxed text-ink-secondary sm:text-base">
+            <p className="text-base leading-relaxed text-ink-secondary">
               {current.summary}
             </p>
 
-            <div className="mt-10 grid gap-x-12 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
               {current.items.map((skill) => (
                 <div
                   key={skill.name}
-                  className="border-b border-white/10 pb-4 transition-colors hover:border-white/35"
+                  className="border-b border-white/15 pb-4 transition-colors hover:border-coral"
                 >
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-display text-lg font-medium text-ink">
+                    <span className="font-display text-lg font-semibold text-white">
                       {skill.name}
                     </span>
                     <span
-                      className={`font-mono text-[9.5px] uppercase tracking-[0.16em] ${
+                      className={`text-xs font-semibold ${
                         skill.tag === "Core"
-                          ? "text-accent"
+                          ? "text-coral"
                           : skill.tag === "Production"
-                            ? "text-ink-secondary"
-                            : "text-steel"
+                            ? "text-amber"
+                            : "text-ink-muted"
                       }`}
                     >
                       {skill.tag}
                     </span>
                   </div>
                   {skill.note && (
-                    <p className="mt-1 text-xs text-ink-muted">{skill.note}</p>
+                    <p className="mt-1.5 text-sm text-ink-muted">{skill.note}</p>
                   )}
                 </div>
               ))}

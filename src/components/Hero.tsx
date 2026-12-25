@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { ArrowRight, Download } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 
 export function Hero() {
@@ -13,10 +14,10 @@ export function Hero() {
 
     const ctx = gsap.context(() => {
       gsap.from(".h-reveal", {
-        y: 28,
+        y: 26,
         opacity: 0,
-        duration: 0.9,
-        stagger: 0.1,
+        duration: 0.85,
+        stagger: 0.09,
         ease: "power3.out",
       });
     }, ref);
@@ -32,59 +33,65 @@ export function Hero() {
     <section
       id="hero"
       ref={ref}
-      className="relative flex min-h-screen flex-col justify-between px-6 pb-12 pt-28 sm:px-10 sm:pt-32"
+      className="relative flex min-h-screen items-center overflow-hidden px-6 pb-16 pt-28 sm:px-10"
     >
-      {/* Subtle readability gradient at top and bottom leaving the center completely clear for her close-up face */}
+      {/* Left readability fade so every single word is razor-sharp while her glowing face shines clearly on the right! */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#060607] via-[#060607]/65 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(7,7,10,0.94)_0%,rgba(7,7,10,0.8)_42%,rgba(7,7,10,0.12)_76%,rgba(7,7,10,0.28)_100%)]"
       />
 
-      <div className="relative z-20 mx-auto max-w-5xl text-center">
-        <p className="h-reveal font-mono text-[11px] uppercase tracking-[0.26em] text-ink-secondary">
-          Software Engineer <span className="mx-2 text-accent">/</span> Full-Stack{" "}
-          <span className="mx-2 text-accent">/</span> AI
-        </p>
-        <h1 className="h-reveal mt-3 font-display text-[clamp(2.6rem,7.2vw,6.1rem)] font-semibold leading-[0.96] tracking-[-0.04em] text-ink">
-          Swechchha Sahu<span className="text-accent">.</span>
-        </h1>
-      </div>
+      <div className="relative z-20 mx-auto w-full max-w-7xl">
+        <div className="max-w-2xl">
+          <p className="h-reveal inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-amber">
+            <span className="h-2 w-2 rounded-full bg-coral shadow-[0_0_10px_#ff5a36]" />
+            {PROFILE.availability}
+          </p>
 
-      {/* Unobstructed focal zone for the 3D close-up face */}
-      <div className="min-h-[380px] sm:min-h-[450px]" aria-hidden="true" />
+          <h1 className="h-reveal mt-5 font-display text-[clamp(2.8rem,6.5vw,5.4rem)] font-bold leading-[1.03] tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]">
+            Hi, I&apos;m{" "}
+            <span className="text-ember-gradient">Swechchha.</span>
+          </h1>
 
-      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-6 text-center md:flex-row md:items-end md:text-left">
-        <div className="h-reveal max-w-md">
-          <p className="text-sm leading-relaxed text-ink-secondary sm:text-base">
+          <p className="h-reveal mt-4 font-display text-lg font-medium text-ink-secondary sm:text-2xl">
+            Software Engineer · Full-Stack Developer · AI Enthusiast
+          </p>
+
+          <p className="h-reveal mt-5 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
             {PROFILE.description}
           </p>
-          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ink-muted">
-            Move cursor to guide gaze · Scroll to reveal
-          </p>
-        </div>
 
-        <div className="h-reveal flex flex-wrap items-center justify-center gap-8">
-          <button
-            type="button"
-            onClick={() => scrollTo("projects")}
-            className="border-b border-accent pb-1 font-mono text-xs uppercase tracking-[0.16em] text-ink transition-colors hover:text-accent"
-          >
-            Selected Work ↗
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollTo("contact")}
-            className="border-b border-white/30 pb-1 font-mono text-xs uppercase tracking-[0.16em] text-ink transition-colors hover:border-ink hover:text-ink"
-          >
-            Get in Touch ↗
-          </button>
-          <a
-            href={PROFILE.resumePath}
-            download
-            className="border-b border-white/15 pb-1 font-mono text-xs uppercase tracking-[0.16em] text-ink-secondary transition-colors hover:border-accent hover:text-accent"
-          >
-            Resume ↓
-          </a>
+          <div className="h-reveal mt-9 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => scrollTo("projects")}
+              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber via-coral to-crimson px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_32px_-8px_rgba(255,90,54,0.65)] transition-transform hover:-translate-y-0.5"
+            >
+              Explore My Work
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollTo("contact")}
+              className="rounded-full border border-white/25 bg-white/[0.06] px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-amber hover:text-amber"
+            >
+              Hire Me
+            </button>
+
+            <a
+              href={PROFILE.resumePath}
+              download
+              className="inline-flex items-center gap-2 px-3 py-3.5 text-sm font-semibold text-ink-secondary transition-colors hover:text-white"
+            >
+              <Download className="h-4 w-4 text-amber" />
+              Resume
+            </a>
+          </div>
+
+          <p className="h-reveal mt-10 text-xs font-medium text-ink-muted">
+            Move your cursor around her face to interact · Scroll down to reveal more
+          </p>
         </div>
       </div>
     </section>
