@@ -14,7 +14,7 @@ export function Certifications({ onSelectCertificate }: CertificationsProps) {
       id="certifications"
       className="relative border-b border-white/[0.06] bg-surface pb-24 pt-4 sm:pb-28"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pr-60">
         <div className="border-t border-white/[0.07] pt-16">
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-ember-bright">
             06 // Certifications

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ArrowDownRight, ArrowRight, Download } from "lucide-react";
 import { PROFILE } from "@/data/profile";
-import { HeroPortrait } from "@/components/CharacterCompanion";
+import { CyberAndroid } from "@/components/CyberAndroid";
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -152,9 +152,18 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right Cinematic Cybernetic Portrait */}
-        <div className="hero-portrait-wrap lg:col-span-5">
-          <HeroPortrait />
+        {/* Right Animated Cybernetic Android */}
+        <div className="hero-portrait-wrap flex items-center justify-center lg:col-span-5">
+          <div className="relative flex w-full max-w-[440px] flex-col items-center justify-center rounded-2xl border border-white/[0.08] bg-[radial-gradient(ellipse_at_50%_40%,rgba(226,91,56,0.12),rgba(13,11,11,0.92)_68%)] px-4 pb-6 pt-5 shadow-[0_30px_90px_-28px_rgba(0,0,0,0.85)]">
+            <div className="mb-1 flex w-full items-center justify-between px-2 font-mono text-[10px] uppercase tracking-[0.18em] text-text-muted">
+              <span className="flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-ember shadow-[0_0_8px_#e25b38] anim-ember-pulse" />
+                ANIMATED GUIDE
+              </span>
+              <span>SCROLL TO INTERACT</span>
+            </div>
+            <CyberAndroid state="waving" size="hero" showHud />
+          </div>
         </div>
       </div>
 

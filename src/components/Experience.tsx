@@ -14,7 +14,7 @@ export function Experience({ onOpenProject }: ExperienceProps) {
       id="experience"
       className="relative border-y border-white/[0.06] bg-surface py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pr-60">
         <div>
           <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-ember-bright">
             03 // Experience

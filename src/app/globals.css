@@ -191,6 +191,173 @@ body {
   animation-play-state: paused !important;
 }
 
+@keyframes droidBreathe {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes droidHairSway {
+  0%,
+  100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  50% {
+    transform: rotate(1.8deg) translateX(2px);
+  }
+}
+
+@keyframes droidBlink {
+  0%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes droidWave {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes droidWalkBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  25%,
+  75% {
+    transform: translateY(-3.5px);
+  }
+  50% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes droidLegA {
+  0%,
+  100% {
+    transform: rotate(-14deg);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+
+@keyframes droidLegB {
+  0%,
+  100% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+
+@keyframes droidArmA {
+  0%,
+  100% {
+    transform: rotate(12deg);
+  }
+  50% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes droidArmB {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes droidCoffee {
+  0%,
+  100% {
+    transform: rotate(6deg);
+  }
+  45%,
+  65% {
+    transform: rotate(-16deg) translateY(-3px);
+  }
+}
+
+@keyframes droidTypeL {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes droidTypeR {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(1px);
+  }
+}
+
+.droid-breathe {
+  animation: droidBreathe 4.2s ease-in-out infinite;
+}
+.droid-hair-back {
+  animation: droidHairSway 4.8s ease-in-out infinite;
+}
+.droid-hair-front {
+  animation: droidHairSway 5.4s ease-in-out infinite reverse;
+}
+.droid-blink {
+  transform-box: fill-box;
+  animation: droidBlink 5.2s ease-in-out infinite;
+}
+.droid-wave-arm {
+  animation: droidWave 1.15s ease-in-out infinite;
+}
+.droid-walk-bob {
+  animation: droidWalkBob 0.78s ease-in-out infinite;
+}
+.droid-leg-a {
+  animation: droidLegA 0.78s ease-in-out infinite;
+}
+.droid-leg-b {
+  animation: droidLegB 0.78s ease-in-out infinite;
+}
+.droid-arm-a {
+  animation: droidArmA 0.78s ease-in-out infinite;
+}
+.droid-arm-b {
+  animation: droidArmB 0.78s ease-in-out infinite;
+}
+.droid-coffee-arm {
+  animation: droidCoffee 3.2s ease-in-out infinite;
+}
+.droid-type-l {
+  animation: droidTypeL 0.6s ease-in-out infinite;
+}
+.droid-type-r {
+  animation: droidTypeR 0.68s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -199,7 +366,20 @@ body {
   .anim-scan-sweep,
   .anim-orbit,
   .anim-circuit-trace,
-  .anim-portrait-breathe {
+  .anim-portrait-breathe,
+  .droid-breathe,
+  .droid-hair-back,
+  .droid-hair-front,
+  .droid-blink,
+  .droid-wave-arm,
+  .droid-walk-bob,
+  .droid-leg-a,
+  .droid-leg-b,
+  .droid-arm-a,
+  .droid-arm-b,
+  .droid-coffee-arm,
+  .droid-type-l,
+  .droid-type-r {
     animation: none !important;
   }
 }

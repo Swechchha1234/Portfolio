@@ -13,7 +13,7 @@ export function Contact() {
     <section id="contact" className="relative bg-bg py-24 sm:py-32">
       <div className="cyber-grid pointer-events-none absolute inset-0 opacity-45" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:pr-60">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
             <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-ember-bright">

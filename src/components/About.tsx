@@ -12,7 +12,7 @@ export function About() {
       id="about"
       className="relative border-y border-white/[0.06] bg-surface py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:pr-60">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <motion.div
             initial={{ opacity: 0, y: 22 }}
