@@ -18,10 +18,10 @@ export function Projects({ onSelectProject }: ProjectsProps) {
 
   return (
     <section id="projects" className="section-scrim relative z-20 px-6 py-28 sm:px-10 sm:py-36">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-6xl lg:pr-44">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-coral">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyber-green">
               04 · Featured Projects
             </p>
             <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.025em] text-white sm:text-5xl">
@@ -37,7 +37,7 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                 onClick={() => setFilter(cat)}
                 className={`text-sm font-semibold transition-colors ${
                   filter === cat
-                    ? "text-amber underline decoration-coral decoration-2 underline-offset-8"
+                    ? "text-cyber-yellow underline decoration-cyber-green decoration-2 underline-offset-8"
                     : "text-ink-muted hover:text-white"
                 }`}
               >
@@ -66,12 +66,12 @@ export function Projects({ onSelectProject }: ProjectsProps) {
               tabIndex={0}
               className="group grid cursor-pointer gap-5 py-9 transition-all duration-300 hover:pl-3 md:grid-cols-12 md:items-center"
             >
-              <span className="font-display text-3xl font-bold text-coral/90 md:col-span-1">
+              <span className="font-display text-3xl font-bold text-cyber-yellow md:col-span-1">
                 {project.index}
               </span>
 
               <div className="md:col-span-5">
-                <h3 className="font-display text-2xl font-bold text-white transition-colors group-hover:text-amber sm:text-3xl">
+                <h3 className="font-display text-2xl font-bold text-white transition-colors group-hover:text-cyber-green sm:text-3xl">
                   {project.title}
                 </h3>
                 <p className="mt-1 text-sm font-medium text-ink-muted">
@@ -83,20 +83,20 @@ export function Projects({ onSelectProject }: ProjectsProps) {
                 <p className="text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
                   {project.shortDescription}
                 </p>
-                <p className="mt-2 text-xs font-medium text-amber/90">
+                <p className="mt-2 text-xs font-semibold text-cyber-yellow/90">
                   {project.technologies.join(" · ")}
                 </p>
               </div>
 
               <div className="flex md:col-span-1 md:justify-end">
-                <ArrowUpRight className="h-6 w-6 text-white/60 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-coral" />
+                <ArrowUpRight className="h-6 w-6 text-white/65 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-cyber-green" />
               </div>
             </motion.article>
           ))}
         </div>
 
         <p className="mt-8 text-sm text-ink-secondary">
-          <span className="font-bold text-amber">+ {EXTRA_FREELANCE_NOTE.count}</span>{" "}
+          <span className="font-bold text-cyber-green">+ {EXTRA_FREELANCE_NOTE.count}</span>{" "}
           — {EXTRA_FREELANCE_NOTE.summary}
         </p>
       </div>

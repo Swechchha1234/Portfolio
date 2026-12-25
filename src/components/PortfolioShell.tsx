@@ -11,7 +11,7 @@ import { Projects } from "@/components/Projects";
 import { Education } from "@/components/Education";
 import { Certifications } from "@/components/Certifications";
 import { Contact } from "@/components/Contact";
-import { CyberFaceWebGL } from "@/components/CyberFaceWebGL";
+import { CyberRobot3D } from "@/components/CyberRobot3D";
 import {
   ProjectPreviewDrawer,
   type DrawerContent,
@@ -34,10 +34,11 @@ export function PortfolioShell() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#07070a] text-ink">
-      {/* Live Three.js GLSL shader animating the user's exact uploaded face:
-          3D depth parallax on cursor move + pulsing circuitry + close-up -> shoulder armor reveal on scroll */}
-      <CyberFaceWebGL dimmed={Boolean(drawerContent)} />
+    <div className="relative min-h-screen bg-[#060907] text-ink">
+      {/* Pure 3D procedural working robotic girl (ZERO static images!):
+          visor eyes track cursor -> pulls back to reveal neck pistons, spinning gyro reactor,
+          working robotic hand + holographic terminal, and full-body skating stride! */}
+      <CyberRobot3D dimmed={Boolean(drawerContent)} />
 
       <Navbar activeSection={activeSection} scrollProgress={scrollProgress} />
 
@@ -57,14 +58,14 @@ export function PortfolioShell() {
       </main>
 
       <footer className="section-scrim relative z-20 border-t border-white/15 px-6 py-8 sm:px-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row lg:pr-44">
           <p className="text-sm text-ink-secondary">
             © {new Date().getFullYear()} {PROFILE.name}
           </p>
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-amber"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-cyber-yellow"
           >
             Back to top <ArrowUp className="h-4 w-4" />
           </button>

@@ -38,11 +38,11 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-        scrolled ? "bg-[#07070a]/88 shadow-lg shadow-black/40 backdrop-blur-xl" : "bg-transparent"
+        scrolled ? "bg-[#060907]/90 shadow-lg shadow-black/50 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
       <div
-        className="h-[2px] origin-left bg-gradient-to-r from-amber via-coral to-crimson transition-transform duration-100"
+        className="h-[2px] origin-left bg-gradient-to-r from-cyber-yellow to-cyber-green transition-transform duration-100"
         style={{ transform: `scaleX(${scrollProgress})` }}
         aria-hidden="true"
       />
@@ -53,7 +53,7 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
           onClick={() => scrollTo("hero")}
           className="font-display text-base font-bold tracking-tight text-white transition-opacity hover:opacity-80"
         >
-          Swechchha<span className="text-coral">.</span>
+          Swechchha<span className="text-cyber-yellow">.</span>
         </button>
 
         <nav aria-label="Primary Navigation" className="hidden items-center gap-8 md:flex">
@@ -65,7 +65,7 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
                 type="button"
                 onClick={() => scrollTo(link.id)}
                 className={`text-sm font-medium transition-colors ${
-                  active ? "text-amber" : "text-ink-secondary hover:text-white"
+                  active ? "text-cyber-yellow" : "text-ink-secondary hover:text-white"
                 }`}
               >
                 {link.label}
@@ -74,11 +74,11 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4">
           <a
             href={PROFILE.resumePath}
             download
-            className="hidden rounded-full bg-coral px-5 py-2 text-xs font-semibold text-white shadow-lg shadow-coral/25 transition-all hover:bg-amber hover:text-[#07070a] lg:inline-flex"
+            className="hidden rounded-full bg-cyber-yellow px-5 py-2 text-xs font-bold text-[#060907] transition-all hover:bg-cyber-green lg:inline-flex"
           >
             Download Resume
           </a>
@@ -94,14 +94,14 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="bg-[#07070a]/98 px-6 pb-8 pt-3 backdrop-blur-xl md:hidden">
+        <div className="bg-[#060907]/98 px-6 pb-8 pt-3 backdrop-blur-xl md:hidden">
           <nav className="flex flex-col gap-4">
             {NAV_LINKS.map((link) => (
               <button
                 key={link.id}
                 type="button"
                 onClick={() => scrollTo(link.id)}
-                className="text-left font-display text-2xl font-semibold text-white hover:text-amber"
+                className="text-left font-display text-2xl font-semibold text-white hover:text-cyber-yellow"
               >
                 {link.label}
               </button>
@@ -109,7 +109,7 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
             <a
               href={PROFILE.resumePath}
               download
-              className="mt-2 w-fit rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-white"
+              className="mt-2 w-fit rounded-full bg-cyber-yellow px-5 py-2.5 text-sm font-bold text-[#060907]"
             >
               Download Resume
             </a>

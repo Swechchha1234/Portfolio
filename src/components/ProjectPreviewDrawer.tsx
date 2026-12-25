@@ -73,17 +73,13 @@ export function ProjectPreviewDrawer({
   return (
     <AnimatePresence>
       {content && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end"
-          role="dialog"
-          aria-modal="true"
-        >
+        <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/82 backdrop-blur-md"
+            className="absolute inset-0 bg-black/84 backdrop-blur-md"
           />
 
           <motion.aside
@@ -91,12 +87,12 @@ export function ProjectPreviewDrawer({
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 320, damping: 34 }}
-            className={`relative z-10 flex h-full w-full flex-col bg-[#0b0a0e] transition-[max-width] duration-300 ${
+            className={`relative z-10 flex h-full w-full flex-col bg-[#080d0a] transition-[max-width] duration-300 ${
               expanded ? "max-w-[100vw]" : "max-w-full sm:max-w-[680px] lg:max-w-[780px]"
             }`}
           >
             <div className="flex shrink-0 items-center justify-between border-b border-white/15 px-6 py-5 sm:px-9">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-amber">
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyber-yellow">
                 {content.kind === "project"
                   ? `${content.item.index} · ${content.item.category}`
                   : `Certificate · ${content.item.issuer}`}
@@ -117,7 +113,7 @@ export function ProjectPreviewDrawer({
                   type="button"
                   onClick={onClose}
                   aria-label="Close drawer"
-                  className="text-white transition-colors hover:text-coral"
+                  className="text-white transition-colors hover:text-cyber-yellow"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -143,7 +139,7 @@ export function ProjectPreviewDrawer({
                         type="button"
                         onClick={() => setViewMode("live")}
                         className={`inline-flex items-center gap-1.5 ${
-                          viewMode === "live" ? "text-amber" : "text-ink-muted hover:text-white"
+                          viewMode === "live" ? "text-cyber-green" : "text-ink-muted hover:text-white"
                         }`}
                       >
                         <Globe className="h-3.5 w-3.5" />
@@ -167,18 +163,18 @@ export function ProjectPreviewDrawer({
 
                   {content.item.iframeNote && (
                     <p className="flex items-start gap-2.5 text-sm leading-relaxed text-ink-secondary">
-                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber" />
+                      <Info className="mt-0.5 h-4 w-4 shrink-0 text-cyber-yellow" />
                       <span>{content.item.iframeNote}</span>
                     </p>
                   )}
 
-                  <div className="flex flex-wrap gap-6">
+                  <div className="flex flex-wrap gap-4">
                     {content.item.liveUrl && (
                       <a
                         href={content.item.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full bg-coral px-6 py-2.5 text-sm font-bold text-white hover:bg-amber hover:text-[#07070a]"
+                        className="inline-flex items-center gap-2 rounded-full bg-cyber-yellow px-6 py-2.5 text-sm font-bold text-[#060907] hover:bg-cyber-green"
                       >
                         Open Live Website
                         <ExternalLink className="h-4 w-4" />
@@ -189,7 +185,7 @@ export function ProjectPreviewDrawer({
                         href={content.item.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-2.5 text-sm font-semibold text-white hover:border-amber"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-2.5 text-sm font-semibold text-white hover:border-cyber-green"
                       >
                         Source Code
                         <Github className="h-4 w-4" />
@@ -199,7 +195,7 @@ export function ProjectPreviewDrawer({
 
                   <div className="grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-2">
                     <div>
-                      <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-coral">
+                      <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-cyber-green">
                         Business Problem
                       </h4>
                       <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
@@ -207,7 +203,7 @@ export function ProjectPreviewDrawer({
                       </p>
                     </div>
                     <div>
-                      <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-amber">
+                      <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-cyber-yellow">
                         Context
                       </h4>
                       <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
@@ -223,7 +219,7 @@ export function ProjectPreviewDrawer({
                     <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-ink-secondary">
                       {content.item.contribution.map((line) => (
                         <li key={line} className="flex gap-3">
-                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coral" />
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyber-yellow" />
                           <span>{line}</span>
                         </li>
                       ))}
@@ -232,7 +228,7 @@ export function ProjectPreviewDrawer({
                 </div>
               ) : (
                 <div className="space-y-6 py-10">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-coral">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyber-green">
                     {content.item.issuer} · {content.item.platform}
                   </p>
                   <h4 className="font-display text-4xl font-bold text-white">
@@ -241,7 +237,7 @@ export function ProjectPreviewDrawer({
                   <p className="text-base leading-relaxed text-ink-secondary">
                     {content.item.summary}
                   </p>
-                  <p className="text-sm font-semibold text-amber">
+                  <p className="text-sm font-semibold text-cyber-yellow">
                     {content.item.skills.join(" · ")}
                   </p>
                 </div>

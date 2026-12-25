@@ -11,8 +11,8 @@ export function Skills() {
 
   return (
     <section id="skills" className="section-scrim relative z-20 px-6 py-28 sm:px-10 sm:py-36">
-      <div className="mx-auto max-w-6xl">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-coral">
+      <div className="mx-auto max-w-6xl lg:pr-44">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyber-green">
           02 · Skills &amp; Technologies
         </p>
 
@@ -31,7 +31,7 @@ export function Skills() {
                 aria-selected={active}
                 onClick={() => setActiveId(category.id)}
                 className={`font-display text-2xl font-bold tracking-tight transition-colors sm:text-3xl ${
-                  active ? "text-amber" : "text-white/40 hover:text-white"
+                  active ? "text-cyber-yellow" : "text-white/40 hover:text-white"
                 }`}
               >
                 {category.label}
@@ -57,18 +57,18 @@ export function Skills() {
               {current.items.map((skill) => (
                 <div
                   key={skill.name}
-                  className="border-b border-white/15 pb-4 transition-colors hover:border-coral"
+                  className="border-b border-white/15 pb-4 transition-colors hover:border-cyber-yellow"
                 >
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="font-display text-lg font-semibold text-white">
                       {skill.name}
                     </span>
                     <span
-                      className={`text-xs font-semibold ${
+                      className={`text-xs font-bold ${
                         skill.tag === "Core"
-                          ? "text-coral"
+                          ? "text-cyber-yellow"
                           : skill.tag === "Production"
-                            ? "text-amber"
+                            ? "text-cyber-green"
                             : "text-ink-muted"
                       }`}
                     >

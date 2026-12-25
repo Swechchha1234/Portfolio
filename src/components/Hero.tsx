@@ -35,25 +35,23 @@ export function Hero() {
       ref={ref}
       className="relative flex min-h-screen items-center overflow-hidden px-6 pb-16 pt-28 sm:px-10"
     >
-      {/* Left readability fade so every single word is razor-sharp while her glowing face shines clearly on the right! */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(7,7,10,0.94)_0%,rgba(7,7,10,0.8)_42%,rgba(7,7,10,0.12)_76%,rgba(7,7,10,0.28)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(6,9,7,0.95)_0%,rgba(6,9,7,0.82)_44%,rgba(6,9,7,0.08)_78%,rgba(6,9,7,0.22)_100%)]"
       />
 
       <div className="relative z-20 mx-auto w-full max-w-7xl">
         <div className="max-w-2xl">
-          <p className="h-reveal inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-amber">
-            <span className="h-2 w-2 rounded-full bg-coral shadow-[0_0_10px_#ff5a36]" />
+          <p className="h-reveal inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-cyber-green">
+            <span className="h-2 w-2 rounded-full bg-cyber-yellow shadow-[0_0_12px_#e8ff3b]" />
             {PROFILE.availability}
           </p>
 
-          <h1 className="h-reveal mt-5 font-display text-[clamp(2.8rem,6.5vw,5.4rem)] font-bold leading-[1.03] tracking-[-0.03em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)]">
-            Hi, I&apos;m{" "}
-            <span className="text-ember-gradient">Swechchha.</span>
+          <h1 className="h-reveal mt-5 font-display text-[clamp(2.8rem,6.5vw,5.4rem)] font-bold leading-[1.03] tracking-[-0.03em] text-white">
+            Hi, I&apos;m <span className="text-yg-gradient">Swechchha.</span>
           </h1>
 
-          <p className="h-reveal mt-4 font-display text-lg font-medium text-ink-secondary sm:text-2xl">
+          <p className="h-reveal mt-4 font-display text-lg font-medium text-white/90 sm:text-2xl">
             Software Engineer · Full-Stack Developer · AI Enthusiast
           </p>
 
@@ -65,7 +63,7 @@ export function Hero() {
             <button
               type="button"
               onClick={() => scrollTo("projects")}
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber via-coral to-crimson px-7 py-3.5 text-sm font-bold text-white shadow-[0_12px_32px_-8px_rgba(255,90,54,0.65)] transition-transform hover:-translate-y-0.5"
+              className="group inline-flex items-center gap-2 rounded-full bg-cyber-yellow px-7 py-3.5 text-sm font-bold text-[#060907] shadow-[0_12px_32px_-8px_rgba(232,255,59,0.5)] transition-all hover:-translate-y-0.5 hover:bg-cyber-green"
             >
               Explore My Work
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -74,7 +72,7 @@ export function Hero() {
             <button
               type="button"
               onClick={() => scrollTo("contact")}
-              className="rounded-full border border-white/25 bg-white/[0.06] px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-amber hover:text-amber"
+              className="rounded-full border border-white/30 bg-white/[0.06] px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition-all hover:border-cyber-green hover:text-cyber-green"
             >
               Hire Me
             </button>
@@ -82,15 +80,15 @@ export function Hero() {
             <a
               href={PROFILE.resumePath}
               download
-              className="inline-flex items-center gap-2 px-3 py-3.5 text-sm font-semibold text-ink-secondary transition-colors hover:text-white"
+              className="inline-flex items-center gap-2 px-3 py-3.5 text-sm font-semibold text-ink-secondary transition-colors hover:text-cyber-yellow"
             >
-              <Download className="h-4 w-4 text-amber" />
+              <Download className="h-4 w-4 text-cyber-yellow" />
               Resume
             </a>
           </div>
 
           <p className="h-reveal mt-10 text-xs font-medium text-ink-muted">
-            Move your cursor around her face to interact · Scroll down to reveal more
+            Move your cursor to guide her visor eyes · Scroll to see her work &amp; glide
           </p>
         </div>
       </div>

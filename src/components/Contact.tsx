@@ -10,14 +10,13 @@ export function Contact() {
 
   return (
     <section id="contact" className="section-scrim relative z-20 px-6 py-28 sm:px-10 sm:py-36">
-      <div className="mx-auto max-w-6xl">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber">
+      <div className="mx-auto max-w-6xl lg:pr-44">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyber-yellow">
           07 · Contact
         </p>
 
         <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-6xl">
-          Let&apos;s build something{" "}
-          <span className="text-ember-gradient">remarkable</span>.
+          Let&apos;s build something <span className="text-yg-gradient">remarkable</span>.
         </h2>
 
         <div className="mt-14 grid gap-14 lg:grid-cols-12">
@@ -28,7 +27,7 @@ export function Contact() {
               </p>
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="mt-1.5 block font-display text-lg font-semibold text-white underline decoration-coral underline-offset-4 transition-colors hover:text-amber"
+                className="mt-1.5 block font-display text-lg font-semibold text-white underline decoration-cyber-yellow underline-offset-4 transition-colors hover:text-cyber-green"
               >
                 {PROFILE.email}
               </a>
@@ -48,7 +47,7 @@ export function Contact() {
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white transition-colors hover:text-amber"
+                className="text-white transition-colors hover:text-cyber-yellow"
               >
                 LinkedIn ↗
               </a>
@@ -56,14 +55,14 @@ export function Contact() {
                 href={PROFILE.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white transition-colors hover:text-amber"
+                className="text-white transition-colors hover:text-cyber-green"
               >
                 GitHub ↗
               </a>
               <a
                 href={PROFILE.resumePath}
                 download
-                className="text-coral transition-colors hover:text-amber"
+                className="text-cyber-yellow transition-colors hover:text-cyber-green"
               >
                 Resume ↓
               </a>
@@ -83,7 +82,7 @@ export function Contact() {
                 onClick={() => setActiveTab("hiring")}
                 className={`font-display text-2xl font-bold tracking-tight transition-colors ${
                   activeTab === "hiring"
-                    ? "text-amber"
+                    ? "text-cyber-yellow"
                     : "text-white/40 hover:text-white"
                 }`}
               >
@@ -96,7 +95,7 @@ export function Contact() {
                 onClick={() => setActiveTab("freelance")}
                 className={`font-display text-2xl font-bold tracking-tight transition-colors ${
                   activeTab === "freelance"
-                    ? "text-coral"
+                    ? "text-cyber-green"
                     : "text-white/40 hover:text-white"
                 }`}
               >
