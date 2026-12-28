@@ -203,51 +203,312 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
     );
     scene.add(sparks);
 
-    // Subtle orbiting developer glyphs framing the android portrait
-    const makeDevGlyph = (text: string, color: string, scale = 0.24) => {
-      const canvas = document.createElement("canvas");
-      canvas.width = 256;
-      canvas.height = 128;
-      const ctx = canvas.getContext("2d");
-      if (ctx) {
-        ctx.clearRect(0, 0, 256, 128);
-        ctx.fillStyle = "rgba(6, 9, 7, 0.72)";
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.roundRect(18, 20, 220, 88, 24);
-        ctx.fill();
-        ctx.stroke();
+    // Precision spatial HUD orbital rings + high-DPI architectural tech nodes
+    const orbitSystem = new THREE.Group();
+    scene.add(orbitSystem);
 
-        ctx.font = "700 44px monospace";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        ctx.fillStyle = color;
-        ctx.fillText(text, 128, 65);
+    const createOrbitRing = (
+      rx: number,
+      ry: number,
+      tiltX: number,
+      tiltZ: number,
+      color: number,
+      opacity: number,
+      dashed = false
+    ) => {
+      const segs = 128;
+      const pts: THREE.Vector3[] = [];
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        pts.push(new THREE.Vector3(Math.cos(a) * rx, Math.sin(a) * ry, 0));
       }
-      const tex = new THREE.CanvasTexture(canvas);
-      const sprite = new THREE.Sprite(
-        new THREE.SpriteMaterial({
-          map: tex,
-          transparent: true,
-          opacity: 0.9,
-          depthWrite: false,
-        })
-      );
-      sprite.scale.set(scale * 2, scale, 1);
-      return sprite;
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const mat = dashed
+        ? new THREE.LineDashedMaterial({
+            color,
+            transparent: true,
+            opacity,
+            dashSize: 0.08,
+            gapSize: 0.07,
+            depthWrite: false,
+          })
+        : new THREE.LineBasicMaterial({
+            color,
+            transparent: true,
+            opacity,
+            depthWrite: false,
+          });
+      const ring = new THREE.LineLoop(geo, mat);
+      if (dashed) ring.computeLineDistances();
+      ring.rotation.x = tiltX;
+      ring.rotation.z = tiltZ;
+      return { ring, geo, mat };
     };
 
-    const devGlyphs = [
-      { sprite: makeDevGlyph("</>", "#E8FF3B", 0.21), angle: 0.2, rx: 1.02, ry: 0.78, speed: 0.34, z: 0.22 },
-      { sprite: makeDevGlyph("{ }", "#10E88A", 0.2), angle: 1.45, rx: 1.12, ry: 0.85, speed: 0.34, z: -0.15 },
-      { sprite: makeDevGlyph("AI", "#FFFFFF", 0.19), angle: 2.6, rx: 1.06, ry: 0.88, speed: 0.34, z: 0.18 },
-      { sprite: makeDevGlyph("TS", "#E8FF3B", 0.18), angle: 3.7, rx: 1.14, ry: 0.72, speed: 0.34, z: -0.1 },
-      { sprite: makeDevGlyph("API", "#10E88A", 0.19), angle: 4.85, rx: 1.05, ry: 0.82, speed: 0.34, z: 0.2 },
+    const ringPrimary = createOrbitRing(0.84, 0.68, 0.42, -0.18, 0x10e88a, 0.16);
+    const ringSecondary = createOrbitRing(0.92, 0.56, -0.52, 0.24, 0xe8ff3b, 0.13, true);
+    orbitSystem.add(ringPrimary.ring, ringSecondary.ring);
+
+    type GlyphKind = "react" | "nextjs" | "typescript" | "node" | "fastapi" | "rag";
+
+    const drawVectorIcon = (
+      ctx: CanvasRenderingContext2D,
+      kind: GlyphKind,
+      cx: number,
+      cy: number,
+      accent: string
+    ) => {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.strokeStyle = accent;
+      ctx.fillStyle = accent;
+      ctx.lineWidth = 2.6;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      if (kind === "react") {
+        // 3 tilted atomic orbits + nucleus
+        for (let i = 0; i < 3; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI) / 3);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 22, 8.5, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.beginPath();
+        ctx.arc(0, 0, 3.6, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (kind === "nextjs") {
+        // Minimal monochrome N mark inside hairline circle
+        ctx.beginPath();
+        ctx.arc(0, 0, 19, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255,255,255,0.65)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(-7, 8.5);
+        ctx.lineTo(-7, -8.5);
+        ctx.lineTo(9.5, 11.5);
+        ctx.moveTo(7, -8.5);
+        ctx.lineTo(7, 2.5);
+        ctx.stroke();
+      } else if (kind === "typescript") {
+        // Precision chamfered frame + clean geometric TS monogram
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(-18, -11);
+        ctx.lineTo(-11, -18);
+        ctx.lineTo(18, -18);
+        ctx.lineTo(18, 11);
+        ctx.lineTo(11, 18);
+        ctx.lineTo(-18, 18);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.font = "700 18px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("TS", 0, 1.5);
+      } else if (kind === "node") {
+        // Isometric wireframe hexagon cube
+        const r = 19;
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = -Math.PI / 2 + (i * Math.PI) / 3;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.stroke();
+        ctx.lineWidth = 1.9;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.lineTo(0, 0);
+        ctx.lineTo(Math.cos(Math.PI / 6) * r, Math.sin(Math.PI / 6) * r);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(-Math.cos(Math.PI / 6) * r, Math.sin(Math.PI / 6) * r);
+        ctx.stroke();
+      } else if (kind === "fastapi") {
+        // Crisp circle + precision bolt vector
+        ctx.beginPath();
+        ctx.arc(0, 0, 18.5, 0, Math.PI * 2);
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(2.5, -10.5);
+        ctx.lineTo(-7, 1.5);
+        ctx.lineTo(0.5, 1.5);
+        ctx.lineTo(-2.5, 10.5);
+        ctx.lineTo(7, -1.5);
+        ctx.lineTo(-0.5, -1.5);
+        ctx.closePath();
+        ctx.fill();
+      } else if (kind === "rag") {
+        // Neural constellation graph (5 connected nodes)
+        const nodes: [number, number][] = [
+          [-15, -7],
+          [0, -15],
+          [15, -5],
+          [-9, 13],
+          [12, 12],
+        ];
+        const edges: [number, number][] = [
+          [0, 1],
+          [1, 2],
+          [0, 3],
+          [1, 3],
+          [1, 4],
+          [2, 4],
+          [3, 4],
+        ];
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = "rgba(16, 232, 138, 0.72)";
+        for (const [a, b] of edges) {
+          ctx.beginPath();
+          ctx.moveTo(nodes[a][0], nodes[a][1]);
+          ctx.lineTo(nodes[b][0], nodes[b][1]);
+          ctx.stroke();
+        }
+        for (let i = 0; i < nodes.length; i++) {
+          ctx.beginPath();
+          ctx.arc(nodes[i][0], nodes[i][1], i === 1 ? 3.8 : 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = i === 1 ? "#E8FF3B" : accent;
+          ctx.fill();
+        }
+      }
+
+      ctx.restore();
+    };
+
+    const makeDevNode = (
+      kind: GlyphKind,
+      label: string,
+      meta: string,
+      accent: string,
+      widthScale = 0.52
+    ) => {
+      const w = 512;
+      const h = 160;
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.clearRect(0, 0, w, h);
+
+        // Sleek chamfered dark glass HUD plate (no chunky cartoon pill border)
+        const x0 = 18;
+        const y0 = 24;
+        const bw = w - 36;
+        const bh = h - 48;
+        const cut = 18;
+
+        ctx.beginPath();
+        ctx.moveTo(x0 + cut, y0);
+        ctx.lineTo(x0 + bw, y0);
+        ctx.lineTo(x0 + bw, y0 + bh - cut);
+        ctx.lineTo(x0 + bw - cut, y0 + bh);
+        ctx.lineTo(x0, y0 + bh);
+        ctx.lineTo(x0, y0 + cut);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(x0, y0, x0 + bw, y0 + bh);
+        grad.addColorStop(0, "rgba(8, 13, 10, 0.84)");
+        grad.addColorStop(1, "rgba(6, 9, 7, 0.62)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Hairline precision perimeter
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        // Minimal L-bracket corner accents
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(x0, y0 + cut + 14);
+        ctx.lineTo(x0, y0 + cut);
+        ctx.lineTo(x0 + cut, y0);
+        ctx.lineTo(x0 + cut + 18, y0);
+        ctx.moveTo(x0 + bw, y0 + bh - cut - 14);
+        ctx.lineTo(x0 + bw, y0 + bh - cut);
+        ctx.lineTo(x0 + bw - cut, y0 + bh);
+        ctx.lineTo(x0 + bw - cut - 18, y0 + bh);
+        ctx.stroke();
+
+        // Subtle icon divider chamber
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x0 + 106, y0 + 20);
+        ctx.lineTo(x0 + 106, y0 + bh - 20);
+        ctx.stroke();
+
+        // Precision vector icon
+        drawVectorIcon(ctx, kind, x0 + 54, y0 + bh / 2, accent);
+
+        // Status telemetry micro-dot + tracked label + meta tag
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.arc(x0 + 134, y0 + 40, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = "600 18px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.fillStyle = "rgba(212, 223, 216, 0.65)";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(meta, x0 + 148, y0 + 41);
+
+        ctx.font = "700 38px system-ui, -apple-system, 'Segoe UI', sans-serif";
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillText(label, x0 + 130, y0 + 79);
+      }
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      tex.anisotropy = 4;
+
+      const mat = new THREE.SpriteMaterial({
+        map: tex,
+        transparent: true,
+        opacity: 0.9,
+        depthWrite: false,
+      });
+      const sprite = new THREE.Sprite(mat);
+      const heightScale = widthScale * (h / w);
+      sprite.scale.set(widthScale, heightScale, 1);
+      return { sprite, tex, mat, baseW: widthScale, baseH: heightScale };
+    };
+
+    const devNodes = [
+      { ...makeDevNode("react", "REACT", "UI · v19", "#10E88A", 0.48), angle: 0.15, rx: 0.82, ry: 0.66, speed: 0.14, zAmp: 0.34, tilt: 0.18 },
+      { ...makeDevNode("nextjs", "NEXT.JS", "SSR · APP", "#FFFFFF", 0.5), angle: 1.2, rx: 0.88, ry: 0.72, speed: 0.14, zAmp: 0.36, tilt: -0.14 },
+      { ...makeDevNode("typescript", "TYPESCRIPT", "STRICT", "#E8FF3B", 0.54), angle: 2.24, rx: 0.85, ry: 0.62, speed: 0.14, zAmp: 0.3, tilt: 0.1 },
+      { ...makeDevNode("node", "NODE · API", "REST / GQL", "#10E88A", 0.52), angle: 3.3, rx: 0.9, ry: 0.64, speed: 0.14, zAmp: 0.34, tilt: -0.16 },
+      { ...makeDevNode("fastapi", "FASTAPI", "PYTHON", "#E8FF3B", 0.5), angle: 4.35, rx: 0.84, ry: 0.7, speed: 0.14, zAmp: 0.32, tilt: 0.2 },
+      { ...makeDevNode("rag", "LLM · RAG", "GEN AI", "#FFFFFF", 0.5), angle: 5.4, rx: 0.87, ry: 0.6, speed: 0.14, zAmp: 0.34, tilt: -0.12 },
     ];
-    const glyphGroup = new THREE.Group();
-    devGlyphs.forEach((g) => glyphGroup.add(g.sprite));
-    scene.add(glyphGroup);
+    devNodes.forEach((n) => orbitSystem.add(n.sprite));
+
+    // Hairline dynamic radial tether connectors from inner ring to each orbiting HUD node
+    const tetherPositions = new Float32Array(devNodes.length * 2 * 3);
+    const tetherGeo = new THREE.BufferGeometry();
+    tetherGeo.setAttribute("position", new THREE.BufferAttribute(tetherPositions, 3));
+    const tetherMat = new THREE.LineBasicMaterial({
+      color: 0x10e88a,
+      transparent: true,
+      opacity: 0.22,
+      depthWrite: false,
+    });
+    const tethers = new THREE.LineSegments(tetherGeo, tetherMat);
+    orbitSystem.add(tethers);
 
     const targetMouse = { x: 0, y: 0 };
     const mouse = { x: 0, y: 0 };
@@ -337,20 +598,58 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
         sparks.position.y = mouse.y * 0.1;
       }
 
-      // Orbit developer glyphs smoothly around her current framed center
-      glyphGroup.position.set(mesh.position.x, mesh.position.y + 0.04, 0);
-      const gScale = mobile ? 0.62 : THREE.MathUtils.lerp(0.95, 0.8, revealT);
-      glyphGroup.scale.setScalar(gScale);
-      const gOpacity = mobile ? 0.55 : THREE.MathUtils.lerp(0.9, 0.35, THREE.MathUtils.smoothstep(scrollP, 0.04, 0.28));
-      devGlyphs.forEach((g, idx) => {
-        const a = g.angle + (prefersReduced ? 0 : t * g.speed);
-        g.sprite.position.set(
-          Math.cos(a) * g.rx,
-          Math.sin(a) * g.ry,
-          Math.sin(a * 1.1 + idx) * 0.22 + g.z * 0.4
-        );
-        (g.sprite.material as THREE.SpriteMaterial).opacity = gOpacity;
+      // Orbit precision spatial HUD nodes & rings cleanly inside the viewport perimeter
+      orbitSystem.position.set(mesh.position.x, mesh.position.y + 0.04, 0);
+      const maxFitScale = mobile
+        ? 0.62
+        : Math.max(0.68, Math.min(0.92, (halfWorldWidth - mesh.position.x) / 1.18));
+      const gScale = mobile
+        ? 0.6
+        : THREE.MathUtils.lerp(maxFitScale, maxFitScale * 0.86, revealT);
+      orbitSystem.scale.setScalar(gScale);
+      const baseOrbitOpacity = mobile
+        ? 0.44
+        : THREE.MathUtils.lerp(0.96, 0.22, THREE.MathUtils.smoothstep(scrollP, 0.04, 0.28));
+
+      if (!prefersReduced) {
+        ringPrimary.ring.rotation.z = -0.18 + t * 0.04;
+        ringSecondary.ring.rotation.z = 0.24 - t * 0.055;
+      }
+      ringPrimary.mat.opacity = baseOrbitOpacity * 0.2;
+      ringSecondary.mat.opacity = baseOrbitOpacity * 0.16;
+      tetherMat.opacity = baseOrbitOpacity * 0.24;
+
+      const tAttr = tetherGeo.getAttribute("position") as THREE.BufferAttribute;
+      const tArr = tAttr.array as Float32Array;
+
+      devNodes.forEach((n, idx) => {
+        const a = n.angle + (prefersReduced ? 0 : t * n.speed);
+        const x = Math.cos(a) * n.rx;
+        const y = Math.sin(a) * n.ry + Math.sin(a + n.tilt) * 0.05;
+        const z = Math.sin(a) * n.zAmp;
+
+        n.sprite.position.set(x, y, z);
+
+        // Depth-aware perspective fade & scale + soft clearance over center face
+        const depthNorm = (z / n.zAmp + 1) * 0.5; // 0 (back) -> 1 (front)
+        const faceClearance = THREE.MathUtils.smoothstep(Math.abs(x), 0.12, 0.52);
+        const centerFade = z > 0 ? THREE.MathUtils.lerp(0.32, 1.0, faceClearance) : 1.0;
+        const sFactor = THREE.MathUtils.lerp(0.84, 1.0, depthNorm);
+        n.sprite.scale.set(n.baseW * sFactor, n.baseH * sFactor, 1);
+        n.mat.opacity =
+          baseOrbitOpacity * THREE.MathUtils.lerp(0.4, 0.96, depthNorm) * centerFade;
+
+        // Connect subtle radial hairline tick from inner ring toward the orbiting node
+        const base = idx * 6;
+        const innerR = 0.66;
+        tArr[base] = x * innerR;
+        tArr[base + 1] = y * innerR;
+        tArr[base + 2] = z * innerR;
+        tArr[base + 3] = x * 0.9;
+        tArr[base + 4] = y * 0.9;
+        tArr[base + 5] = z * 0.9;
       });
+      tAttr.needsUpdate = true;
 
       uniforms.uTime.value = t;
       uniforms.uMouse.value.set(mouse.x, mouse.y);
@@ -370,10 +669,15 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
       texture.dispose();
       sGeo.dispose();
       sMatDispose(sparks);
-      devGlyphs.forEach((g) => {
-        const m = g.sprite.material as THREE.SpriteMaterial;
-        m.map?.dispose();
-        m.dispose();
+      ringPrimary.geo.dispose();
+      ringPrimary.mat.dispose();
+      ringSecondary.geo.dispose();
+      ringSecondary.mat.dispose();
+      tetherGeo.dispose();
+      tetherMat.dispose();
+      devNodes.forEach((n) => {
+        n.tex.dispose();
+        n.mat.dispose();
       });
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
