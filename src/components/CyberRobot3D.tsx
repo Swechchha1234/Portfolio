@@ -58,14 +58,15 @@ const FRAGMENT_SHADER = /* glsl */ `
   void main() {
     vec2 uv = (vUv - uFocus) / uZoom + uFocus;
 
-    // Crisp 3D parallax offset tracking visitor cursor (left / right / up / down)
-    uv -= uMouse * (vDepth * 0.11);
+    // Gentle, realistic 3D parallax offset (no warping/stretching!)
+    uv -= uMouse * (vDepth * 0.045);
 
-    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
-      discard;
-    }
+    // Smooth edge mask instead of harsh cut/discard
+    float inBounds = smoothstep(0.0, 0.03, uv.x) * smoothstep(1.0, 0.97, uv.x)
+                   * smoothstep(0.0, 0.03, uv.y) * smoothstep(1.0, 0.97, uv.y);
+    vec2 safeUv = clamp(uv, 0.001, 0.999);
 
-    vec4 tex = texture2D(uTexture, uv);
+    vec4 tex = texture2D(uTexture, safeUv);
     vec3 col = tex.rgb;
 
     // Detect luminous Acid Yellow (#E8FF3B) & Emerald Green (#10E88A) cybernetic circuitry veins!
@@ -73,20 +74,20 @@ const FRAGMENT_SHADER = /* glsl */ `
     float yellowGlow = max(0.0, min(col.r, col.g) - col.b * 1.15);
     float circuitMask = smoothstep(0.12, 0.42, greenDominance + yellowGlow * 0.85);
 
-    float pulse = 0.75 + 0.45 * sin(uTime * 2.8 - uv.y * 10.0);
-    float wave = smoothstep(0.84, 1.0, sin(uTime * 1.65 - uv.y * 14.0 + abs(uv.x - 0.5) * 6.0));
-    col += mix(vec3(0.06, 0.91, 0.54), vec3(0.91, 1.0, 0.23), 0.5 + 0.5 * sin(uTime + uv.y * 6.0))
+    float pulse = 0.75 + 0.45 * sin(uTime * 2.8 - safeUv.y * 10.0);
+    float wave = smoothstep(0.84, 1.0, sin(uTime * 1.65 - safeUv.y * 14.0 + abs(safeUv.x - 0.5) * 6.0));
+    col += mix(vec3(0.06, 0.91, 0.54), vec3(0.91, 1.0, 0.23), 0.5 + 0.5 * sin(uTime + safeUv.y * 6.0))
       * circuitMask * (pulse * 0.26 + wave * 0.52);
 
     // Subtle soft studio rim gleam following cursor direction
-    float sheen = smoothstep(0.6, 0.0, length(uv - (vec2(0.5, 0.58) + uMouse * 0.12)));
-    col += vec3(0.92, 1.0, 0.9) * sheen * 0.032;
+    float sheen = smoothstep(0.6, 0.0, length(safeUv - (vec2(0.5, 0.58) + uMouse * 0.08)));
+    col += vec3(0.92, 1.0, 0.9) * sheen * 0.028;
 
-    // Seamless edge vignette melting into deep obsidian-green #060907 (no borders or box!)
-    float vigX = smoothstep(0.0, 0.2, vUv.x) * smoothstep(1.0, 0.8, vUv.x);
-    float vigY = smoothstep(0.0, 0.16, vUv.y) * smoothstep(1.0, 0.84, vUv.y);
-    float radial = smoothstep(0.76, 0.3, length((vUv - vec2(0.5, 0.52)) * vec2(1.12, 1.04)));
-    float alpha = vigX * vigY * radial * uOpacity;
+    // Wide seamless vignette melting cleanly into deep obsidian-green #060907
+    float vigX = smoothstep(0.0, 0.14, vUv.x) * smoothstep(1.0, 0.86, vUv.x);
+    float vigY = smoothstep(0.0, 0.12, vUv.y) * smoothstep(1.0, 0.88, vUv.y);
+    float radial = smoothstep(0.82, 0.34, length((vUv - vec2(0.5, 0.52)) * vec2(1.04, 0.98)));
+    float alpha = inBounds * vigX * vigY * radial * uOpacity;
 
     gl_FragColor = vec4(col, alpha);
   }
@@ -146,14 +147,14 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
     texture.minFilter = THREE.LinearFilter;
     texture.magFilter = THREE.LinearFilter;
 
-    // Match 3:4 portrait aspect ratio
-    const planeGeo = new THREE.PlaneGeometry(2.52, 3.36, 96, 96);
+    // Match 3:4 portrait aspect ratio with comfortable framing margin
+    const planeGeo = new THREE.PlaneGeometry(2.34, 3.12, 96, 96);
     const uniforms = {
       uTexture: { value: texture },
       uTime: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
       uOpacity: { value: 0.98 },
-      uZoom: { value: 1.38 },
+      uZoom: { value: 1.08 },
       uFocus: { value: new THREE.Vector2(0.5, 0.56) },
     };
 
@@ -238,9 +239,9 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
       const mobile = window.innerWidth < 1024;
       const revealT = THREE.MathUtils.smoothstep(scrollP, 0.0, 0.55);
 
-      // Hero: dramatic close-up of Swechchha's robotic face -> scrolls back to reveal neck & shoulder armor!
-      const goalZoom = THREE.MathUtils.lerp(1.32, 0.98, revealT);
-      const goalFocusY = THREE.MathUtils.lerp(0.57, 0.48, revealT);
+      // Hero: clean well-framed face close-up on the right -> subtly reveals full ceramic shoulders on scroll
+      const goalZoom = THREE.MathUtils.lerp(1.08, 0.96, revealT);
+      const goalFocusY = THREE.MathUtils.lerp(0.56, 0.5, revealT);
 
       uniforms.uZoom.value = THREE.MathUtils.lerp(uniforms.uZoom.value, goalZoom, 0.06);
       uniforms.uFocus.value.set(
@@ -248,15 +249,24 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
         THREE.MathUtils.lerp(uniforms.uFocus.value.y, goalFocusY, 0.06)
       );
 
-      const goalX = mobile ? 0 : THREE.MathUtils.lerp(1.08, 1.56, revealT);
-      const goalY = mobile ? 0.18 : THREE.MathUtils.lerp(0.02, -0.08, revealT);
-      const goalScale = mobile ? 0.72 : THREE.MathUtils.lerp(1.04, 0.92, revealT);
-      const goalOpacity = mobile
-        ? THREE.MathUtils.lerp(0.45, 0.2, revealT)
-        : THREE.MathUtils.lerp(0.98, 0.42, THREE.MathUtils.smoothstep(scrollP, 0.04, 0.26));
+      // Compute responsive X position cleanly inside viewport right edge (zero cropping on any laptop width!)
+      const halfWorldWidth = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z * camera.aspect;
+      const heroX = Math.min(1.12, halfWorldWidth * 0.52);
+      const scrolledX = Math.min(1.3, halfWorldWidth * 0.6);
 
-      mesh.position.x = THREE.MathUtils.lerp(mesh.position.x, goalX, 0.06);
-      mesh.position.y = THREE.MathUtils.lerp(mesh.position.y, goalY, 0.06);
+      const goalX = mobile ? 0 : THREE.MathUtils.lerp(heroX, scrolledX, revealT);
+      const goalY = mobile ? 0.14 : THREE.MathUtils.lerp(0.0, -0.06, revealT);
+      const goalScale = mobile ? 0.66 : THREE.MathUtils.lerp(0.86, 0.8, revealT);
+      const goalOpacity = mobile
+        ? THREE.MathUtils.lerp(0.42, 0.18, revealT)
+        : THREE.MathUtils.lerp(0.98, 0.42, THREE.MathUtils.smoothstep(scrollP, 0.04, 0.28));
+
+      // Subtle damped horizontal/vertical cursor float (stays nicely anchored, never drifts off-screen!)
+      const driftX = mobile || prefersReduced ? 0 : mouse.x * 0.06;
+      const driftY = mobile || prefersReduced ? 0 : mouse.y * 0.04;
+
+      mesh.position.x = THREE.MathUtils.lerp(mesh.position.x, goalX + driftX, 0.07);
+      mesh.position.y = THREE.MathUtils.lerp(mesh.position.y, goalY + driftY, 0.07);
       mesh.scale.setScalar(THREE.MathUtils.lerp(mesh.scale.x, goalScale, 0.06));
       uniforms.uOpacity.value = THREE.MathUtils.lerp(
         uniforms.uOpacity.value,
@@ -264,21 +274,21 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
         0.07
       );
 
-      // Strong, unmistakable 3D head-turn tracking cursor left / right / up / down!
+      // Refined, distortion-free 3D tilt (never warps the face when cursor moves left/right!)
       if (!prefersReduced) {
         mesh.rotation.y = THREE.MathUtils.lerp(
           mesh.rotation.y,
-          mouse.x * 0.34,
-          0.1
+          mouse.x * 0.095,
+          0.08
         );
         mesh.rotation.x = THREE.MathUtils.lerp(
           mesh.rotation.x,
-          -mouse.y * 0.22,
-          0.1
+          -mouse.y * 0.06,
+          0.08
         );
-        sparks.rotation.y += 0.0007;
-        sparks.position.x = -mouse.x * 0.2;
-        sparks.position.y = mouse.y * 0.14;
+        sparks.rotation.y += 0.0006;
+        sparks.position.x = -mouse.x * 0.14;
+        sparks.position.y = mouse.y * 0.1;
       }
 
       uniforms.uTime.value = t;
