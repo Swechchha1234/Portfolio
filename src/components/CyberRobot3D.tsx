@@ -203,6 +203,52 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
     );
     scene.add(sparks);
 
+    // Subtle orbiting developer glyphs framing the android portrait
+    const makeDevGlyph = (text: string, color: string, scale = 0.24) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 256;
+      canvas.height = 128;
+      const ctx = canvas.getContext("2d");
+      if (ctx) {
+        ctx.clearRect(0, 0, 256, 128);
+        ctx.fillStyle = "rgba(6, 9, 7, 0.72)";
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(18, 20, 220, 88, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.font = "700 44px monospace";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = color;
+        ctx.fillText(text, 128, 65);
+      }
+      const tex = new THREE.CanvasTexture(canvas);
+      const sprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: tex,
+          transparent: true,
+          opacity: 0.9,
+          depthWrite: false,
+        })
+      );
+      sprite.scale.set(scale * 2, scale, 1);
+      return sprite;
+    };
+
+    const devGlyphs = [
+      { sprite: makeDevGlyph("</>", "#E8FF3B", 0.21), angle: 0.2, rx: 1.02, ry: 0.78, speed: 0.34, z: 0.22 },
+      { sprite: makeDevGlyph("{ }", "#10E88A", 0.2), angle: 1.45, rx: 1.12, ry: 0.85, speed: 0.34, z: -0.15 },
+      { sprite: makeDevGlyph("AI", "#FFFFFF", 0.19), angle: 2.6, rx: 1.06, ry: 0.88, speed: 0.34, z: 0.18 },
+      { sprite: makeDevGlyph("TS", "#E8FF3B", 0.18), angle: 3.7, rx: 1.14, ry: 0.72, speed: 0.34, z: -0.1 },
+      { sprite: makeDevGlyph("API", "#10E88A", 0.19), angle: 4.85, rx: 1.05, ry: 0.82, speed: 0.34, z: 0.2 },
+    ];
+    const glyphGroup = new THREE.Group();
+    devGlyphs.forEach((g) => glyphGroup.add(g.sprite));
+    scene.add(glyphGroup);
+
     const targetMouse = { x: 0, y: 0 };
     const mouse = { x: 0, y: 0 };
     let scrollP = 0;
@@ -291,6 +337,21 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
         sparks.position.y = mouse.y * 0.1;
       }
 
+      // Orbit developer glyphs smoothly around her current framed center
+      glyphGroup.position.set(mesh.position.x, mesh.position.y + 0.04, 0);
+      const gScale = mobile ? 0.62 : THREE.MathUtils.lerp(0.95, 0.8, revealT);
+      glyphGroup.scale.setScalar(gScale);
+      const gOpacity = mobile ? 0.55 : THREE.MathUtils.lerp(0.9, 0.35, THREE.MathUtils.smoothstep(scrollP, 0.04, 0.28));
+      devGlyphs.forEach((g, idx) => {
+        const a = g.angle + (prefersReduced ? 0 : t * g.speed);
+        g.sprite.position.set(
+          Math.cos(a) * g.rx,
+          Math.sin(a) * g.ry,
+          Math.sin(a * 1.1 + idx) * 0.22 + g.z * 0.4
+        );
+        (g.sprite.material as THREE.SpriteMaterial).opacity = gOpacity;
+      });
+
       uniforms.uTime.value = t;
       uniforms.uMouse.value.set(mouse.x, mouse.y);
 
@@ -309,6 +370,11 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
       texture.dispose();
       sGeo.dispose();
       sMatDispose(sparks);
+      devGlyphs.forEach((g) => {
+        const m = g.sprite.material as THREE.SpriteMaterial;
+        m.map?.dispose();
+        m.dispose();
+      });
       renderer.dispose();
       if (renderer.domElement.parentNode === container) {
         container.removeChild(renderer.domElement);

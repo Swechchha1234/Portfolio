@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { downloadResume } from "@/lib/downloadResume";
 import type { SectionId } from "@/hooks/useCharacterScroll";
 
 interface NavbarProps {
@@ -76,13 +77,13 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-4">
-          <a
-            href={PROFILE.resumePath}
-            download
+          <button
+            type="button"
+            onClick={() => downloadResume()}
             className="hidden rounded-full bg-cyber-yellow px-5 py-2 text-xs font-bold text-[#060907] transition-all hover:bg-cyber-green lg:inline-flex"
           >
             Download Resume
-          </a>
+          </button>
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
@@ -107,13 +108,16 @@ export function Navbar({ activeSection, scrollProgress }: NavbarProps) {
                 {link.label}
               </button>
             ))}
-            <a
-              href={PROFILE.resumePath}
-              download
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                downloadResume();
+              }}
               className="mt-2 w-fit rounded-full bg-cyber-yellow px-5 py-2.5 text-sm font-bold text-[#060907]"
             >
               Download Resume
-            </a>
+            </button>
           </nav>
         </div>
       )}

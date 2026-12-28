@@ -3,20 +3,22 @@ export const PROFILE = {
   shortName: "Swechchha",
   initials: "SS",
   greeting: "Hi, I'm Swechchha.",
-  tagline: "Software Engineer | Full Stack Developer | AI Enthusiast",
+  tagline: "Full Stack Developer | React.js, Next.js, Node.js, Python, FastAPI",
   description:
-    "I build scalable web applications, seamless digital experiences, and intelligent solutions that solve real-world problems.",
-  availability: "Open to Full-Time Opportunities & Freelance Projects",
+    "Full Stack Developer with 2+ years of experience building web applications, payment gateway portals, food delivery SaaS products, and GenAI features using LLMs and RAG.",
+  availability: "Immediate Joiner · Open to Full-Time & Freelance Projects",
   location: "Indore, India",
+  phone: "+91 74404 48022",
   email: "sahuswechchha482@gmail.com",
   linkedin: "https://linkedin.com/in/swechchha-sahu-65464620a",
   github: "https://github.com/Swechchha1234",
   leetcode: "https://leetcode.com/u/swechchha_03/",
+  portfolioUrl: "https://portfolio-swechchha.vercel.app",
   resumePath: "/resume.pdf",
   aboutIntro:
-    "I'm a full-stack software engineer with 2+ years of production experience turning ideas and specs into dependable web applications. From React and Next.js interfaces to Node.js, Express, REST and GraphQL backends, I enjoy owning features from database schema to final pixel.",
+    "I'm a Full Stack Developer with 2+ years of production experience shipping web applications using React.js, Next.js, TypeScript, Node.js, Express.js, Python, and FastAPI — owning features from database schema and API contracts to responsive UI.",
   aboutStory:
-    "Across both product-based fintech teams and fast-paced service environments, I've collaborated with teams in India and Australia — shipping payment-gateway admin portals, headless-CMS marketing platforms, Stripe-powered SaaS checkouts, and independent freelance builds. Today I'm expanding deeper into Python, FastAPI, LLMs, and RAG to bridge modern full-stack engineering with intelligent AI workflows.",
+    "I've worked across payment gateway portals, a food delivery SaaS product, headless-CMS platforms, and GenAI features powered by LLMs and RAG — collaborating with teams in India and Australia. Immediate joiner, open to both full-time roles and freelance projects.",
   highlights: [
     {
       label: "Experience",
@@ -29,32 +31,32 @@ export const PROFILE = {
       detail: "Across full-time roles & freelance",
     },
     {
-      label: "B.Tech CS (AI & ML)",
+      label: "B.Tech CS (AIML)",
       value: "8.17",
       detail: "CGPA · Acropolis Indore (2020–2024)",
     },
     {
-      label: "Client Projects",
-      value: "4+",
-      detail: "Independent freelance deliveries",
+      label: "Availability",
+      value: "Now",
+      detail: "Immediate joiner · India & Remote",
     },
   ],
   pillars: [
     {
-      title: "Product & Fintech Roots",
-      body: "Built onboarding, transaction monitoring, and reporting portals for production payment platforms.",
+      title: "Fintech & Payment Portals",
+      body: "Built merchant admin portals with RBAC, real-time SSE updates, and MongoDB/Excel reconciliation.",
     },
     {
-      title: "End-to-End Ownership",
-      body: "Comfortable moving between Figma-to-code UI systems, API architecture, databases, and cloud deploys.",
+      title: "Full-Stack Product Delivery",
+      body: "Shipped Next.js, React, Node.js, Express, Strapi CMS, GraphQL, and Stripe webhook flows end to end.",
     },
     {
-      title: "Product & Service Exposure",
-      body: "Proven adaptability shipping multi-client agency builds alongside dedicated in-house fintech products.",
+      title: "GenAI & RAG Systems",
+      body: "Built FastAPI AI content assistants and reconciliation modules using LLMs and RAG pipelines.",
     },
     {
-      title: "Modern AI Direction",
-      body: "Leveraging AI tools daily and actively building with Python, LLMs, embeddings, and RAG pipelines.",
+      title: "Quality & Testing",
+      body: "Wrote Jest and React Testing Library tests, automated AWS EC2 CI/CD, and contributed in Agile sprints.",
     },
   ],
 } as const;

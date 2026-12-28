@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ArrowRight, Download } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import { downloadResume } from "@/lib/downloadResume";
 
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -77,14 +78,14 @@ export function Hero() {
               Hire Me
             </button>
 
-            <a
-              href={PROFILE.resumePath}
-              download
+            <button
+              type="button"
+              onClick={() => downloadResume()}
               className="inline-flex items-center gap-2 px-3 py-3.5 text-sm font-semibold text-ink-secondary transition-colors hover:text-cyber-yellow"
             >
               <Download className="h-4 w-4 text-cyber-yellow" />
               Resume
-            </a>
+            </button>
 
             <a
               href={PROFILE.leetcode}

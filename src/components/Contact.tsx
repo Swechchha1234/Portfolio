@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { PROFILE } from "@/data/profile";
+import { downloadResume } from "@/lib/downloadResume";
 import { HiringForm } from "@/components/HiringForm";
 import { FreelanceForm } from "@/components/FreelanceForm";
 
@@ -30,6 +31,18 @@ export function Contact() {
                 className="mt-1.5 block font-display text-lg font-semibold text-white underline decoration-cyber-yellow underline-offset-4 transition-colors hover:text-cyber-green"
               >
                 {PROFILE.email}
+              </a>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink-muted">
+                Phone
+              </p>
+              <a
+                href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
+                className="mt-1.5 block text-base font-medium text-ink-secondary transition-colors hover:text-cyber-yellow"
+              >
+                {PROFILE.phone}
               </a>
             </div>
 
@@ -67,13 +80,13 @@ export function Contact() {
               >
                 LeetCode ↗
               </a>
-              <a
-                href={PROFILE.resumePath}
-                download
+              <button
+                type="button"
+                onClick={() => downloadResume()}
                 className="text-cyber-yellow transition-colors hover:text-cyber-green"
               >
                 Resume ↓
-              </a>
+              </button>
             </div>
           </div>
 
