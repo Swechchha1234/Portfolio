@@ -1,10 +1,27 @@
 import { z } from "zod";
+import { checkEmailSyntaxAndDomain } from "./emailCheck";
+
+const verifiedEmailField = (label: string) =>
+  z
+    .string()
+    .trim()
+    .min(1, `Please enter a valid ${label}`)
+    .max(150)
+    .superRefine((val, ctx) => {
+      const check = checkEmailSyntaxAndDomain(val);
+      if (!check.valid) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: check.error || `Please enter a valid ${label}`,
+        });
+      }
+    });
 
 export const hiringSchema = z.object({
   type: z.literal("hiring"),
   recruiterName: z.string().trim().min(2, "Please enter your name").max(100),
   companyName: z.string().trim().min(2, "Please enter the company name").max(120),
-  workEmail: z.string().trim().email("Please enter a valid work email").max(150),
+  workEmail: verifiedEmailField("work email"),
   jobTitle: z.string().trim().min(2, "Please enter the role title").max(120),
   employmentType: z.enum(["Full-Time", "Contract-to-Hire", "Internship / Graduate"]),
   workArrangement: z.enum(["Remote", "Hybrid", "On-site"]),
@@ -41,7 +58,7 @@ export const CURRENCIES = [
 export const freelanceSchema = z.object({
   type: z.literal("freelance"),
   clientName: z.string().trim().min(2, "Please enter your name").max(100),
-  email: z.string().trim().email("Please enter a valid email address").max(150),
+  email: verifiedEmailField("email address"),
   businessName: z.string().trim().max(120).optional().or(z.literal("")),
   projectType: z.enum(PROJECT_TYPES),
   requiredServices: z

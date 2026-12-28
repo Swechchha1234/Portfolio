@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { contactPayloadSchema } from "@/lib/validations";
 import { buildInquiryEmail, sendInquiryEmail } from "@/lib/email";
+import { verifyEmailDeliverable } from "@/lib/emailCheckServer";
 
 // Lightweight in-memory rate limit map (per runtime instance)
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
@@ -51,6 +52,20 @@ export async function POST(req: NextRequest) {
     // Silent drop if honeypot field was filled by a bot
     if (parsed.data.website && parsed.data.website.length > 0) {
       return NextResponse.json({ ok: true });
+    }
+
+    // Server-side DNS MX check so Swechchha only receives deliverable reply emails
+    const senderEmail =
+      parsed.data.type === "hiring" ? parsed.data.workEmail : parsed.data.email;
+    const emailCheck = await verifyEmailDeliverable(senderEmail);
+    if (!emailCheck.valid) {
+      return NextResponse.json(
+        {
+          error: emailCheck.error || "Please provide a valid, deliverable email address.",
+          suggestion: emailCheck.suggestion,
+        },
+        { status: 400 }
+      );
     }
 
     const toEmail = process.env.CONTACT_TO_EMAIL || "swechchhapersonal@gmail.com";

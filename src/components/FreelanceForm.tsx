@@ -16,11 +16,13 @@ import {
   type FreelanceFormValues,
 } from "@/lib/validations";
 import { sendViaDirectEmailRelay } from "@/lib/directEmail";
+import { checkEmailSyntaxAndDomain } from "@/lib/emailCheck";
 import { PROFILE } from "@/data/profile";
 
 export function FreelanceForm() {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
+  const [emailSuggestion, setEmailSuggestion] = useState<string | null>(null);
 
   const {
     register,
@@ -42,6 +44,10 @@ export function FreelanceForm() {
   });
 
   const selectedCurrency = watch("budgetCurrency");
+  const watchedEmail = watch("email") || "";
+  const liveEmailCheck = watchedEmail.trim()
+    ? checkEmailSyntaxAndDomain(watchedEmail)
+    : null;
   const placeholderByCurrency: Record<FreelanceFormValues["budgetCurrency"], string> = {
     INR: "e.g., 40,000 – 1,20,000",
     USD: "e.g., 1,000 – 3,500",
@@ -54,6 +60,7 @@ export function FreelanceForm() {
   const onSubmit = async (values: FreelanceFormValues) => {
     setStatus("idle");
     setFeedback("");
+    setEmailSuggestion(null);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -66,6 +73,7 @@ export function FreelanceForm() {
         setFeedback(
           data?.error || `Could not send right now. Please email ${PROFILE.email}.`
         );
+        setEmailSuggestion(data?.suggestion || null);
         return;
       }
 
@@ -165,7 +173,28 @@ export function FreelanceForm() {
             Email *
           </label>
           <input id="clientEmail" type="email" placeholder="priya@brand.com" className={inputClass} {...register("email")} />
-          {errors.email && <p className="mt-1 text-xs text-cyber-yellow">{errors.email.message}</p>}
+          {errors.email ? (
+            <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-cyber-yellow">
+              <span>{errors.email.message}</span>
+              {liveEmailCheck?.suggestion && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    setValue("email", liveEmailCheck.suggestion || "", {
+                      shouldValidate: true,
+                    })
+                  }
+                  className="underline decoration-cyber-yellow underline-offset-2 hover:text-white"
+                >
+                  Use {liveEmailCheck.suggestion}
+                </button>
+              )}
+            </div>
+          ) : liveEmailCheck?.valid ? (
+            <p className="mt-1 flex items-center gap-1 text-xs text-cyber-green">
+              <CheckCircle2 className="h-3 w-3" /> Email verified
+            </p>
+          ) : null}
         </div>
       </div>
 
@@ -281,9 +310,22 @@ export function FreelanceForm() {
       </div>
 
       {status === "error" && (
-        <div className="flex items-start gap-2 text-sm text-cyber-yellow">
+        <div className="flex flex-wrap items-start gap-2 text-sm text-cyber-yellow">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{feedback}</span>
+          {emailSuggestion && (
+            <button
+              type="button"
+              onClick={() => {
+                setValue("email", emailSuggestion, { shouldValidate: true });
+                setEmailSuggestion(null);
+                setStatus("idle");
+              }}
+              className="underline decoration-cyber-yellow underline-offset-2 hover:text-white"
+            >
+              Use {emailSuggestion}
+            </button>
+          )}
         </div>
       )}
 
