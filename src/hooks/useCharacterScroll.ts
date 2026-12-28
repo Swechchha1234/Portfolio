@@ -10,6 +10,7 @@ export type SectionId =
   | "projects"
   | "education"
   | "certifications"
+  | "community"
   | "contact";
 
 interface ScrollState {
@@ -25,6 +26,7 @@ const SECTION_ORDER: SectionId[] = [
   "projects",
   "education",
   "certifications",
+  "community",
   "contact",
 ];
 

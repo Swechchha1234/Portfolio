@@ -3,13 +3,29 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2, ArrowUpRight, AlertCircle } from "lucide-react";
+import {
+  CheckCircle2,
+  Loader2,
+  ArrowUpRight,
+  AlertCircle,
+  Mail,
+  Copy,
+  Check,
+} from "lucide-react";
 import { hiringSchema, type HiringFormValues } from "@/lib/validations";
 import { PROFILE } from "@/data/profile";
 
+interface FallbackData {
+  mailtoUrl: string;
+  text: string;
+  toEmail: string;
+}
+
 export function HiringForm() {
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "fallback" | "error">("idle");
   const [feedback, setFeedback] = useState("");
+  const [fallback, setFallback] = useState<FallbackData | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const {
     register,
@@ -29,6 +45,7 @@ export function HiringForm() {
   const onSubmit = async (values: HiringFormValues) => {
     setStatus("idle");
     setFeedback("");
+    setFallback(null);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -41,6 +58,18 @@ export function HiringForm() {
         setFeedback(data?.error || `Could not send right now. Please email ${PROFILE.email}.`);
         return;
       }
+
+      if (data.fallback === "mailto" && data.mailtoUrl) {
+        setStatus("fallback");
+        setFeedback(data.message);
+        setFallback({
+          mailtoUrl: data.mailtoUrl,
+          text: data.text,
+          toEmail: data.toEmail || PROFILE.email,
+        });
+        return;
+      }
+
       setStatus("success");
       setFeedback("Opportunity details sent to Swechchha. Expect a prompt reply.");
       reset({
@@ -61,6 +90,13 @@ export function HiringForm() {
     }
   };
 
+  const copyDetails = async () => {
+    if (!fallback) return;
+    await navigator.clipboard.writeText(fallback.text);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
+  };
+
   const inputClass =
     "w-full border-0 border-b border-white/25 bg-transparent px-0 py-3 text-base text-white placeholder:text-white/40 transition-colors focus:border-cyber-yellow focus:outline-none";
   const labelClass =
@@ -79,6 +115,59 @@ export function HiringForm() {
         >
           Send another inquiry
         </button>
+      </div>
+    );
+  }
+
+  if (status === "fallback" && fallback) {
+    return (
+      <div className="space-y-5 py-6">
+        <div className="flex items-start gap-3">
+          <CheckCircle2 className="mt-1 h-6 w-6 shrink-0 text-cyber-yellow" />
+          <div>
+            <h4 className="font-display text-2xl font-bold text-white">
+              Inquiry Ready to Send
+            </h4>
+            <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
+              {feedback}
+            </p>
+          </div>
+        </div>
+
+        <pre className="max-h-52 overflow-y-auto whitespace-pre-wrap rounded-xl border border-white/15 bg-black/50 p-4 text-xs leading-relaxed text-ink-secondary">
+          {fallback.text}
+        </pre>
+
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={fallback.mailtoUrl}
+            className="inline-flex items-center gap-2 rounded-full bg-cyber-yellow px-6 py-3 text-sm font-bold text-[#060907] hover:bg-cyber-green"
+          >
+            <Mail className="h-4 w-4" />
+            Open in Email App
+          </a>
+          <button
+            type="button"
+            onClick={copyDetails}
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:border-cyber-yellow"
+          >
+            {copied ? <Check className="h-4 w-4 text-cyber-green" /> : <Copy className="h-4 w-4" />}
+            {copied ? "Copied!" : "Copy Details"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setStatus("idle")}
+            className="px-4 py-3 text-sm font-medium text-ink-muted hover:text-white"
+          >
+            Edit Form
+          </button>
+        </div>
+
+        <p className="text-xs text-ink-muted">
+          To send automatically without opening an email app, add{" "}
+          <code className="text-cyber-yellow">RESEND_API_KEY</code> in{" "}
+          <code>.env.local</code> (or Vercel Environment Variables).
+        </p>
       </div>
     );
   }

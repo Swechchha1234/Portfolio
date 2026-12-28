@@ -20,6 +20,18 @@ export interface CertificationItem {
   skills: string[];
   verifyUrl?: string;
   image?: string;
+  pdfUrl?: string;
+  badgeLabel?: string;
+}
+
+export interface AchievementItem {
+  id: string;
+  title: string;
+  organization: string;
+  period: string;
+  issueDate: string;
+  summary: string;
+  certificateId: string;
 }
 
 export const EDUCATION: EducationItem[] = [
@@ -38,8 +50,10 @@ export const EDUCATION: EducationItem[] = [
     level: "12th",
     degree: "Senior Secondary (PCM)",
     institution: "Banasthali Vidyapith, Jaipur",
+    period: "2018 – 2020",
     scoreLabel: "Score",
     score: "84.5%",
+    note: "Active participant in Banasthali Seva Dal Parade (2018–2019 to 2019–2020).",
   },
   {
     id: "tenth",
@@ -69,5 +83,30 @@ export const CERTIFICATIONS: CertificationItem[] = [
     summary:
       "Focuses on component-based UI engineering, React state management, lifecycle hooks, and interactive frontend patterns.",
     skills: ["React.js", "Component Design", "State & Hooks", "Interactive UIs"],
+  },
+  {
+    id: "banasthali-seva-dal",
+    title: "Banasthali Seva Dal Parade — Certificate of Participation",
+    issuer: "Banasthali Vidyapith",
+    platform: "Banasthali Seva Dal",
+    issueDate: "07 March 2020",
+    summary:
+      "Awarded to Swechchha Sahu (Senior Secondary School Certificate) for participating in the Banasthali Seva Dal Parade organized by Banasthali Vidyapith during the 2018–2019 to 2019–2020 academic sessions.",
+    skills: ["Discipline", "Teamwork", "Leadership", "Civic Service"],
+    pdfUrl: "/certificates/banasthali-seva-dal-parade.pdf",
+    badgeLabel: "Achievement",
+  },
+];
+
+export const ACHIEVEMENTS: AchievementItem[] = [
+  {
+    id: "seva-dal-parade",
+    title: "Banasthali Seva Dal Parade",
+    organization: "Banasthali Vidyapith, Jaipur",
+    period: "2018–2019 to 2019–2020",
+    issueDate: "07 March 2020",
+    summary:
+      "Selected and participated in the annual Banasthali Seva Dal Parade during Senior Secondary School Certificate studies — demonstrating discipline, teamwork, and commitment.",
+    certificateId: "banasthali-seva-dal",
   },
 ];

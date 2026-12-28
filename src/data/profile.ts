@@ -11,6 +11,7 @@ export const PROFILE = {
   email: "sahuswechchha482@gmail.com",
   linkedin: "https://linkedin.com/in/swechchha-sahu-65464620a",
   github: "https://github.com/Swechchha1234",
+  leetcode: "https://leetcode.com/u/swechchha_03/",
   resumePath: "/resume.pdf",
   aboutIntro:
     "I'm a full-stack software engineer with 2+ years of production experience turning ideas and specs into dependable web applications. From React and Next.js interfaces to Node.js, Express, REST and GraphQL backends, I enjoy owning features from database schema to final pixel.",

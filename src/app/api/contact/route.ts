@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { contactPayloadSchema } from "@/lib/validations";
-import { sendInquiryEmail } from "@/lib/email";
+import { buildInquiryEmail, sendInquiryEmail } from "@/lib/email";
 
 // Lightweight in-memory rate limit map (per runtime instance)
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
@@ -53,15 +53,29 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
+    const toEmail = process.env.CONTACT_TO_EMAIL || "sahuswechchha482@gmail.com";
     const result = await sendInquiryEmail(parsed.data);
 
+    // Graceful fallback when RESEND_API_KEY isn't configured yet:
+    // return a structured mailto link & copyable summary so visitors are NEVER stuck on a dead-end error!
     if (!result.configured) {
+      const built = buildInquiryEmail(parsed.data);
+      const mailtoUrl = `mailto:${toEmail}?subject=${encodeURIComponent(
+        built.subject
+      )}&body=${encodeURIComponent(built.text)}`;
+
       return NextResponse.json(
         {
-          error:
-            "Email delivery isn't configured on this environment yet. Add RESEND_API_KEY in .env.local or email sahuswechchha482@gmail.com directly.",
+          ok: true,
+          fallback: "mailto",
+          toEmail,
+          subject: built.subject,
+          text: built.text,
+          mailtoUrl,
+          message:
+            "Your inquiry is validated and ready to send! Click below to open it in your email app or copy it to send directly.",
         },
-        { status: 503 }
+        { status: 200 }
       );
     }
 

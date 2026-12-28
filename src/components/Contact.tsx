@@ -12,7 +12,7 @@ export function Contact() {
     <section id="contact" className="section-scrim relative z-20 px-6 py-28 sm:px-10 sm:py-36">
       <div className="mx-auto max-w-6xl lg:pr-44">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-cyber-yellow">
-          07 · Contact
+          08 · Contact
         </p>
 
         <h2 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-6xl">
@@ -58,6 +58,14 @@ export function Contact() {
                 className="text-white transition-colors hover:text-cyber-green"
               >
                 GitHub ↗
+              </a>
+              <a
+                href={PROFILE.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-cyber-green transition-colors hover:text-cyber-yellow"
+              >
+                LeetCode ↗
               </a>
               <a
                 href={PROFILE.resumePath}

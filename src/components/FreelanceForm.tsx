@@ -3,7 +3,15 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2, ArrowUpRight, AlertCircle } from "lucide-react";
+import {
+  CheckCircle2,
+  Loader2,
+  ArrowUpRight,
+  AlertCircle,
+  Mail,
+  Copy,
+  Check,
+} from "lucide-react";
 import {
   CURRENCIES,
   PROJECT_TYPES,
@@ -12,9 +20,17 @@ import {
 } from "@/lib/validations";
 import { PROFILE } from "@/data/profile";
 
+interface FallbackData {
+  mailtoUrl: string;
+  text: string;
+  toEmail: string;
+}
+
 export function FreelanceForm() {
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "fallback" | "error">("idle");
   const [feedback, setFeedback] = useState("");
+  const [fallback, setFallback] = useState<FallbackData | null>(null);
+  const [copied, setCopied] = useState(false);
 
   const {
     register,
@@ -48,6 +64,7 @@ export function FreelanceForm() {
   const onSubmit = async (values: FreelanceFormValues) => {
     setStatus("idle");
     setFeedback("");
+    setFallback(null);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -62,6 +79,18 @@ export function FreelanceForm() {
         );
         return;
       }
+
+      if (data.fallback === "mailto" && data.mailtoUrl) {
+        setStatus("fallback");
+        setFeedback(data.message);
+        setFallback({
+          mailtoUrl: data.mailtoUrl,
+          text: data.text,
+          toEmail: data.toEmail || PROFILE.email,
+        });
+        return;
+      }
+
       setStatus("success");
       setFeedback("Project inquiry received. Swechchha will reply shortly.");
       reset({
@@ -83,6 +112,13 @@ export function FreelanceForm() {
       setStatus("error");
       setFeedback(`Network error. Reach out directly at ${PROFILE.email}.`);
     }
+  };
+
+  const copyDetails = async () => {
+    if (!fallback) return;
+    await navigator.clipboard.writeText(fallback.text);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 2000);
   };
 
   const inputClass =
@@ -109,6 +145,59 @@ export function FreelanceForm() {
     );
   }
 
+  if (status === "fallback" && fallback) {
+    return (
+      <div className="space-y-5 py-6">
+        <div className="flex items-start gap-3">
+          <CheckCircle2 className="mt-1 h-6 w-6 shrink-0 text-cyber-green" />
+          <div>
+            <h4 className="font-display text-2xl font-bold text-white">
+              Project Inquiry Ready to Send
+            </h4>
+            <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
+              {feedback}
+            </p>
+          </div>
+        </div>
+
+        <pre className="max-h-52 overflow-y-auto whitespace-pre-wrap rounded-xl border border-white/15 bg-black/50 p-4 text-xs leading-relaxed text-ink-secondary">
+          {fallback.text}
+        </pre>
+
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={fallback.mailtoUrl}
+            className="inline-flex items-center gap-2 rounded-full bg-cyber-green px-6 py-3 text-sm font-bold text-[#060907] hover:bg-cyber-yellow"
+          >
+            <Mail className="h-4 w-4" />
+            Open in Email App
+          </a>
+          <button
+            type="button"
+            onClick={copyDetails}
+            className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:border-cyber-green"
+          >
+            {copied ? <Check className="h-4 w-4 text-cyber-green" /> : <Copy className="h-4 w-4" />}
+            {copied ? "Copied!" : "Copy Details"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setStatus("idle")}
+            className="px-4 py-3 text-sm font-medium text-ink-muted hover:text-white"
+          >
+            Edit Form
+          </button>
+        </div>
+
+        <p className="text-xs text-ink-muted">
+          To send automatically without opening an email app, add{" "}
+          <code className="text-cyber-yellow">RESEND_API_KEY</code> in{" "}
+          <code>.env.local</code> (or Vercel Environment Variables).
+        </p>
+      </div>
+    );
+  }
+
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-7">
       <input type="hidden" {...register("type")} />
@@ -127,30 +216,15 @@ export function FreelanceForm() {
           <label htmlFor="clientName" className={labelClass}>
             Your Name *
           </label>
-          <input
-            id="clientName"
-            placeholder="Priya Mehta"
-            className={inputClass}
-            {...register("clientName")}
-          />
-          {errors.clientName && (
-            <p className="mt-1 text-xs text-cyber-yellow">{errors.clientName.message}</p>
-          )}
+          <input id="clientName" placeholder="Priya Mehta" className={inputClass} {...register("clientName")} />
+          {errors.clientName && <p className="mt-1 text-xs text-cyber-yellow">{errors.clientName.message}</p>}
         </div>
         <div>
           <label htmlFor="clientEmail" className={labelClass}>
             Email *
           </label>
-          <input
-            id="clientEmail"
-            type="email"
-            placeholder="priya@brand.com"
-            className={inputClass}
-            {...register("email")}
-          />
-          {errors.email && (
-            <p className="mt-1 text-xs text-cyber-yellow">{errors.email.message}</p>
-          )}
+          <input id="clientEmail" type="email" placeholder="priya@brand.com" className={inputClass} {...register("email")} />
+          {errors.email && <p className="mt-1 text-xs text-cyber-yellow">{errors.email.message}</p>}
         </div>
       </div>
 
@@ -159,26 +233,15 @@ export function FreelanceForm() {
           <label htmlFor="businessName" className={labelClass}>
             Company (Optional)
           </label>
-          <input
-            id="businessName"
-            placeholder="Startup / business"
-            className={inputClass}
-            {...register("businessName")}
-          />
+          <input id="businessName" placeholder="Startup / business" className={inputClass} {...register("businessName")} />
         </div>
         <div>
           <label htmlFor="projectType" className={labelClass}>
             Project Type *
           </label>
-          <select
-            id="projectType"
-            className={`${inputClass} bg-[#060907]`}
-            {...register("projectType")}
-          >
+          <select id="projectType" className={`${inputClass} bg-[#060907]`} {...register("projectType")}>
             {PROJECT_TYPES.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
+              <option key={t} value={t}>{t}</option>
             ))}
           </select>
         </div>
@@ -188,48 +251,24 @@ export function FreelanceForm() {
         <label htmlFor="requiredServices" className={labelClass}>
           Required Services *
         </label>
-        <input
-          id="requiredServices"
-          placeholder="Next.js frontend, REST APIs, AI chatbot, RAG..."
-          className={inputClass}
-          {...register("requiredServices")}
-        />
-        {errors.requiredServices && (
-          <p className="mt-1 text-xs text-cyber-yellow">
-            {errors.requiredServices.message}
-          </p>
-        )}
+        <input id="requiredServices" placeholder="Next.js frontend, REST APIs, AI chatbot, RAG..." className={inputClass} {...register("requiredServices")} />
+        {errors.requiredServices && <p className="mt-1 text-xs text-cyber-yellow">{errors.requiredServices.message}</p>}
       </div>
 
       <div>
         <label htmlFor="projectDescription" className={labelClass}>
           Project Description *
         </label>
-        <textarea
-          id="projectDescription"
-          rows={2}
-          placeholder="Goals, scope, and core features..."
-          className={inputClass}
-          {...register("projectDescription")}
-        />
-        {errors.projectDescription && (
-          <p className="mt-1 text-xs text-cyber-yellow">
-            {errors.projectDescription.message}
-          </p>
-        )}
+        <textarea id="projectDescription" rows={2} placeholder="Goals, scope, and core features..." className={inputClass} {...register("projectDescription")} />
+        {errors.projectDescription && <p className="mt-1 text-xs text-cyber-yellow">{errors.projectDescription.message}</p>}
       </div>
 
-      {/* Flexible Currency Selector + Free-Text Estimate Placeholder (No budget dropdown!) */}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <label htmlFor="estimatedBudget" className={labelClass}>
             Estimated Budget *
           </label>
-          <div
-            role="radiogroup"
-            aria-label="Select currency"
-            className="flex flex-wrap gap-2"
-          >
+          <div role="radiogroup" aria-label="Select currency" className="flex flex-wrap gap-2">
             {CURRENCIES.map((cur) => {
               const active = selectedCurrency === cur.code;
               return (
@@ -279,11 +318,7 @@ export function FreelanceForm() {
                 {...register("estimatedBudget")}
               />
             </div>
-            {errors.estimatedBudget && (
-              <p className="mt-1 text-xs text-cyber-yellow">
-                {errors.estimatedBudget.message}
-              </p>
-            )}
+            {errors.estimatedBudget && <p className="mt-1 text-xs text-cyber-yellow">{errors.estimatedBudget.message}</p>}
           </div>
         </div>
       </div>
@@ -293,29 +328,14 @@ export function FreelanceForm() {
           <label htmlFor="expectedTimeline" className={labelClass}>
             Expected Timeline *
           </label>
-          <input
-            id="expectedTimeline"
-            type="text"
-            placeholder="e.g., 4–6 weeks, 2 months, or flexible"
-            className={inputClass}
-            {...register("expectedTimeline")}
-          />
-          {errors.expectedTimeline && (
-            <p className="mt-1 text-xs text-cyber-yellow">
-              {errors.expectedTimeline.message}
-            </p>
-          )}
+          <input id="expectedTimeline" type="text" placeholder="e.g., 4–6 weeks, 2 months, or flexible" className={inputClass} {...register("expectedTimeline")} />
+          {errors.expectedTimeline && <p className="mt-1 text-xs text-cyber-yellow">{errors.expectedTimeline.message}</p>}
         </div>
         <div>
           <label htmlFor="additionalRequirements" className={labelClass}>
             Additional Notes
           </label>
-          <input
-            id="additionalRequirements"
-            placeholder="Reference links or requirements..."
-            className={inputClass}
-            {...register("additionalRequirements")}
-          />
+          <input id="additionalRequirements" placeholder="Reference links or requirements..." className={inputClass} {...register("additionalRequirements")} />
         </div>
       </div>
 

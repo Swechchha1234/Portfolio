@@ -41,6 +41,23 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Always show pointer cursor on interactive elements */
+a[href],
+button:not(:disabled),
+select:not(:disabled),
+summary,
+label[for],
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"],
+[role="radio"] {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 ::selection {
   background-color: rgba(232, 255, 59, 0.3);
   color: #ffffff;

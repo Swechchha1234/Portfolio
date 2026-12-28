@@ -85,6 +85,15 @@ export function Hero() {
               <Download className="h-4 w-4 text-cyber-yellow" />
               Resume
             </a>
+
+            <a
+              href={PROFILE.leetcode}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-2 py-3.5 text-sm font-semibold text-cyber-green transition-colors hover:text-cyber-yellow"
+            >
+              LeetCode ↗
+            </a>
           </div>
 
           <p className="h-reveal mt-10 text-xs font-medium text-ink-muted">

@@ -16,6 +16,7 @@ const NAV_LINKS: { id: SectionId; label: string }[] = [
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "education", label: "Education" },
+  { id: "community", label: "Q&A" },
   { id: "contact", label: "Contact" },
 ];
 

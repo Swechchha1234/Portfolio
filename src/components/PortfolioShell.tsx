@@ -10,6 +10,7 @@ import { Experience } from "@/components/Experience";
 import { Projects } from "@/components/Projects";
 import { Education } from "@/components/Education";
 import { Certifications } from "@/components/Certifications";
+import { CommunityQA } from "@/components/CommunityQA";
 import { Contact } from "@/components/Contact";
 import { CyberRobot3D } from "@/components/CyberRobot3D";
 import {
@@ -54,6 +55,7 @@ export function PortfolioShell() {
             setDrawerContent({ kind: "certificate", item: cert })
           }
         />
+        <CommunityQA />
         <Contact />
       </main>
 
