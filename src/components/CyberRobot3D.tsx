@@ -141,7 +141,7 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
     camera.position.set(0, 0, 3.25);
 
     const loader = new THREE.TextureLoader();
-    const texture = loader.load("/character/swechchha-robot.jpg");
+    const texture = loader.load("/character/android-face.jpg");
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.minFilter = THREE.LinearFilter;
     texture.magFilter = THREE.LinearFilter;
@@ -313,7 +313,7 @@ export function CyberRobot3D({ activeSection, dimmed = false }: CyberRobot3DProp
         className="pointer-events-none fixed inset-0 z-10 flex items-center justify-end opacity-40"
       >
         <img
-          src="/character/swechchha-robot.jpg"
+          src="/character/android-face.jpg"
           alt=""
           className="h-[85vh] w-auto object-cover mix-blend-lighten"
         />
