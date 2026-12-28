@@ -8,24 +8,14 @@ import {
   Loader2,
   ArrowUpRight,
   AlertCircle,
-  Mail,
-  Copy,
-  Check,
 } from "lucide-react";
 import { hiringSchema, type HiringFormValues } from "@/lib/validations";
+import { sendViaDirectEmailRelay } from "@/lib/directEmail";
 import { PROFILE } from "@/data/profile";
 
-interface FallbackData {
-  mailtoUrl: string;
-  text: string;
-  toEmail: string;
-}
-
 export function HiringForm() {
-  const [status, setStatus] = useState<"idle" | "success" | "fallback" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
-  const [fallback, setFallback] = useState<FallbackData | null>(null);
-  const [copied, setCopied] = useState(false);
 
   const {
     register,
@@ -45,7 +35,6 @@ export function HiringForm() {
   const onSubmit = async (values: HiringFormValues) => {
     setStatus("idle");
     setFeedback("");
-    setFallback(null);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -59,19 +48,29 @@ export function HiringForm() {
         return;
       }
 
-      if (data.fallback === "mailto" && data.mailtoUrl) {
-        setStatus("fallback");
-        setFeedback(data.message);
-        setFallback({
-          mailtoUrl: data.mailtoUrl,
-          text: data.text,
-          toEmail: data.toEmail || PROFILE.email,
+      let activationNote = "";
+      if (data.relay === "formsubmit" && data.toEmail) {
+        const relayed = await sendViaDirectEmailRelay({
+          toEmail: data.toEmail,
+          subject: data.subject || `New Hiring Opportunity from ${values.recruiterName}`,
+          replyTo: data.replyTo || values.workEmail,
+          message: data.text || "",
         });
-        return;
+        if (!relayed.ok) {
+          setStatus("error");
+          setFeedback(relayed.error || `Could not send right now. Please email ${PROFILE.email}.`);
+          return;
+        }
+        if (relayed.needsActivation) {
+          activationNote =
+            " One-time setup: please ask Swechchha to click 'Activate Form' in the confirmation email sent to swechchhapersonal@gmail.com so future messages arrive instantly.";
+        }
       }
 
       setStatus("success");
-      setFeedback("Opportunity details sent to Swechchha. Expect a prompt reply.");
+      setFeedback(
+        `Opportunity details sent straight to Swechchha. Expect a prompt reply.${activationNote}`
+      );
       reset({
         type: "hiring",
         employmentType: "Full-Time",
@@ -90,13 +89,6 @@ export function HiringForm() {
     }
   };
 
-  const copyDetails = async () => {
-    if (!fallback) return;
-    await navigator.clipboard.writeText(fallback.text);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
-  };
-
   const inputClass =
     "w-full border-0 border-b border-white/25 bg-transparent px-0 py-3 text-base text-white placeholder:text-white/40 transition-colors focus:border-cyber-yellow focus:outline-none";
   const labelClass =
@@ -106,7 +98,7 @@ export function HiringForm() {
     return (
       <div className="py-10">
         <CheckCircle2 className="h-8 w-8 text-cyber-green" />
-        <h4 className="mt-4 font-display text-3xl font-bold text-white">Opportunity received.</h4>
+        <h4 className="mt-4 font-display text-3xl font-bold text-white">Opportunity sent.</h4>
         <p className="mt-2 text-base text-ink-secondary">{feedback}</p>
         <button
           type="button"
@@ -115,59 +107,6 @@ export function HiringForm() {
         >
           Send another inquiry
         </button>
-      </div>
-    );
-  }
-
-  if (status === "fallback" && fallback) {
-    return (
-      <div className="space-y-5 py-6">
-        <div className="flex items-start gap-3">
-          <CheckCircle2 className="mt-1 h-6 w-6 shrink-0 text-cyber-yellow" />
-          <div>
-            <h4 className="font-display text-2xl font-bold text-white">
-              Inquiry Ready to Send
-            </h4>
-            <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
-              {feedback}
-            </p>
-          </div>
-        </div>
-
-        <pre className="max-h-52 overflow-y-auto whitespace-pre-wrap rounded-xl border border-white/15 bg-black/50 p-4 text-xs leading-relaxed text-ink-secondary">
-          {fallback.text}
-        </pre>
-
-        <div className="flex flex-wrap gap-3">
-          <a
-            href={fallback.mailtoUrl}
-            className="inline-flex items-center gap-2 rounded-full bg-cyber-yellow px-6 py-3 text-sm font-bold text-[#060907] hover:bg-cyber-green"
-          >
-            <Mail className="h-4 w-4" />
-            Open in Email App
-          </a>
-          <button
-            type="button"
-            onClick={copyDetails}
-            className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:border-cyber-yellow"
-          >
-            {copied ? <Check className="h-4 w-4 text-cyber-green" /> : <Copy className="h-4 w-4" />}
-            {copied ? "Copied!" : "Copy Details"}
-          </button>
-          <button
-            type="button"
-            onClick={() => setStatus("idle")}
-            className="px-4 py-3 text-sm font-medium text-ink-muted hover:text-white"
-          >
-            Edit Form
-          </button>
-        </div>
-
-        <p className="text-xs text-ink-muted">
-          To send automatically without opening an email app, add{" "}
-          <code className="text-cyber-yellow">RESEND_API_KEY</code> in{" "}
-          <code>.env.local</code> (or Vercel Environment Variables).
-        </p>
       </div>
     );
   }

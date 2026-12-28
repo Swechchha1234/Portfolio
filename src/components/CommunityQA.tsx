@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   CornerDownRight,
 } from "lucide-react";
+import { sendViaDirectEmailRelay } from "@/lib/directEmail";
 
 interface ReplyItem {
   id: string;
@@ -159,6 +160,26 @@ export function CommunityQA() {
         return;
       }
 
+      let activationNote = "";
+      let relayFailed = false;
+      if (data.relay === "formsubmit" && data.toEmail) {
+        const relayed = await sendViaDirectEmailRelay({
+          toEmail: data.toEmail,
+          subject:
+            data.subject ||
+            (mode === "question"
+              ? `New Portfolio Question from ${author.trim()}`
+              : `New Portfolio Feedback from ${author.trim()}`),
+          message: data.text || message.trim(),
+        });
+        if (!relayed.ok) {
+          relayFailed = true;
+        } else if (relayed.needsActivation) {
+          activationNote =
+            " One-time setup: ask Swechchha to click 'Activate Form' in the confirmation email sent to swechchhapersonal@gmail.com.";
+        }
+      }
+
       const newEntry: CommunityEntry = data.entry;
       const updated = [newEntry, ...entries];
       setEntries(updated);
@@ -168,11 +189,19 @@ export function CommunityQA() {
       setRole("");
       setMessage("");
       setRating(5);
-      setNotice(
-        mode === "question"
-          ? "Question posted below! You can also share it via email if urgent."
-          : "Thank you for your feedback! It has been saved and displayed below."
-      );
+      if (relayFailed) {
+        setNotice(
+          mode === "question"
+            ? "Question saved below, but direct email delivery failed. Please try again or use the Contact section."
+            : "Feedback saved below, but direct email delivery failed. Please try again or use the Contact section."
+        );
+      } else {
+        setNotice(
+          mode === "question"
+            ? `Question sent straight to Swechchha's inbox and posted below!${activationNote}`
+            : `Thank you! Your feedback was sent straight to Swechchha's inbox and posted below.${activationNote}`
+        );
+      }
     } catch {
       setError("Network error while submitting. Please try again.");
     } finally {

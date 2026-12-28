@@ -123,7 +123,7 @@ export async function sendInquiryEmail(payload: ContactPayload): Promise<{
   error?: string;
 }> {
   const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL || "sahuswechchha482@gmail.com";
+  const toEmail = process.env.CONTACT_TO_EMAIL || "swechchhapersonal@gmail.com";
   const fromEmail =
     process.env.CONTACT_FROM_EMAIL || "Swechchha Portfolio <onboarding@resend.dev>";
 

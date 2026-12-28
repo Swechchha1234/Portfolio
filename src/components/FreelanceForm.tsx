@@ -8,9 +8,6 @@ import {
   Loader2,
   ArrowUpRight,
   AlertCircle,
-  Mail,
-  Copy,
-  Check,
 } from "lucide-react";
 import {
   CURRENCIES,
@@ -18,19 +15,12 @@ import {
   freelanceSchema,
   type FreelanceFormValues,
 } from "@/lib/validations";
+import { sendViaDirectEmailRelay } from "@/lib/directEmail";
 import { PROFILE } from "@/data/profile";
 
-interface FallbackData {
-  mailtoUrl: string;
-  text: string;
-  toEmail: string;
-}
-
 export function FreelanceForm() {
-  const [status, setStatus] = useState<"idle" | "success" | "fallback" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
-  const [fallback, setFallback] = useState<FallbackData | null>(null);
-  const [copied, setCopied] = useState(false);
 
   const {
     register,
@@ -64,7 +54,6 @@ export function FreelanceForm() {
   const onSubmit = async (values: FreelanceFormValues) => {
     setStatus("idle");
     setFeedback("");
-    setFallback(null);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -80,19 +69,31 @@ export function FreelanceForm() {
         return;
       }
 
-      if (data.fallback === "mailto" && data.mailtoUrl) {
-        setStatus("fallback");
-        setFeedback(data.message);
-        setFallback({
-          mailtoUrl: data.mailtoUrl,
-          text: data.text,
-          toEmail: data.toEmail || PROFILE.email,
+      let activationNote = "";
+      if (data.relay === "formsubmit" && data.toEmail) {
+        const relayed = await sendViaDirectEmailRelay({
+          toEmail: data.toEmail,
+          subject: data.subject || `New Freelance Inquiry from ${values.clientName}`,
+          replyTo: data.replyTo || values.email,
+          message: data.text || "",
         });
-        return;
+        if (!relayed.ok) {
+          setStatus("error");
+          setFeedback(
+            relayed.error || `Could not send right now. Please email ${PROFILE.email}.`
+          );
+          return;
+        }
+        if (relayed.needsActivation) {
+          activationNote =
+            " One-time setup: please ask Swechchha to click 'Activate Form' in the confirmation email sent to swechchhapersonal@gmail.com so future messages arrive instantly.";
+        }
       }
 
       setStatus("success");
-      setFeedback("Project inquiry received. Swechchha will reply shortly.");
+      setFeedback(
+        `Project inquiry sent straight to Swechchha. She will reply shortly.${activationNote}`
+      );
       reset({
         type: "freelance",
         projectType: "Full-Stack Application",
@@ -112,13 +113,6 @@ export function FreelanceForm() {
       setStatus("error");
       setFeedback(`Network error. Reach out directly at ${PROFILE.email}.`);
     }
-  };
-
-  const copyDetails = async () => {
-    if (!fallback) return;
-    await navigator.clipboard.writeText(fallback.text);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
   };
 
   const inputClass =
@@ -141,59 +135,6 @@ export function FreelanceForm() {
         >
           Send another inquiry
         </button>
-      </div>
-    );
-  }
-
-  if (status === "fallback" && fallback) {
-    return (
-      <div className="space-y-5 py-6">
-        <div className="flex items-start gap-3">
-          <CheckCircle2 className="mt-1 h-6 w-6 shrink-0 text-cyber-green" />
-          <div>
-            <h4 className="font-display text-2xl font-bold text-white">
-              Project Inquiry Ready to Send
-            </h4>
-            <p className="mt-1 text-sm leading-relaxed text-ink-secondary">
-              {feedback}
-            </p>
-          </div>
-        </div>
-
-        <pre className="max-h-52 overflow-y-auto whitespace-pre-wrap rounded-xl border border-white/15 bg-black/50 p-4 text-xs leading-relaxed text-ink-secondary">
-          {fallback.text}
-        </pre>
-
-        <div className="flex flex-wrap gap-3">
-          <a
-            href={fallback.mailtoUrl}
-            className="inline-flex items-center gap-2 rounded-full bg-cyber-green px-6 py-3 text-sm font-bold text-[#060907] hover:bg-cyber-yellow"
-          >
-            <Mail className="h-4 w-4" />
-            Open in Email App
-          </a>
-          <button
-            type="button"
-            onClick={copyDetails}
-            className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:border-cyber-green"
-          >
-            {copied ? <Check className="h-4 w-4 text-cyber-green" /> : <Copy className="h-4 w-4" />}
-            {copied ? "Copied!" : "Copy Details"}
-          </button>
-          <button
-            type="button"
-            onClick={() => setStatus("idle")}
-            className="px-4 py-3 text-sm font-medium text-ink-muted hover:text-white"
-          >
-            Edit Form
-          </button>
-        </div>
-
-        <p className="text-xs text-ink-muted">
-          To send automatically without opening an email app, add{" "}
-          <code className="text-cyber-yellow">RESEND_API_KEY</code> in{" "}
-          <code>.env.local</code> (or Vercel Environment Variables).
-        </p>
       </div>
     );
   }

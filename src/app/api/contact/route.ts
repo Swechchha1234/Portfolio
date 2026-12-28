@@ -53,27 +53,21 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
-    const toEmail = process.env.CONTACT_TO_EMAIL || "sahuswechchha482@gmail.com";
+    const toEmail = process.env.CONTACT_TO_EMAIL || "swechchhapersonal@gmail.com";
     const result = await sendInquiryEmail(parsed.data);
 
-    // Graceful fallback when RESEND_API_KEY isn't configured yet:
-    // return a structured mailto link & copyable summary so visitors are NEVER stuck on a dead-end error!
+    // When RESEND_API_KEY isn't configured, return formatted fields so the client
+    // relays directly to swechchhapersonal@gmail.com via FormSubmit in the exact same click.
     if (!result.configured) {
       const built = buildInquiryEmail(parsed.data);
-      const mailtoUrl = `mailto:${toEmail}?subject=${encodeURIComponent(
-        built.subject
-      )}&body=${encodeURIComponent(built.text)}`;
-
       return NextResponse.json(
         {
           ok: true,
-          fallback: "mailto",
+          relay: "formsubmit",
           toEmail,
           subject: built.subject,
+          replyTo: built.replyTo,
           text: built.text,
-          mailtoUrl,
-          message:
-            "Your inquiry is validated and ready to send! Click below to open it in your email app or copy it to send directly.",
         },
         { status: 200 }
       );

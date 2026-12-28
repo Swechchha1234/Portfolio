@@ -35,28 +35,28 @@ export async function POST(req: NextRequest) {
     }
 
     const apiKey = process.env.RESEND_API_KEY;
-    const toEmail = process.env.CONTACT_TO_EMAIL || "sahuswechchha482@gmail.com";
+    const toEmail = process.env.CONTACT_TO_EMAIL || "swechchhapersonal@gmail.com";
     const fromEmail =
       process.env.CONTACT_FROM_EMAIL || "Swechchha Portfolio <onboarding@resend.dev>";
 
-    // Optional silent email notification when RESEND_API_KEY is configured
+    const subject =
+      parsed.data.kind === "question"
+        ? `New Portfolio Question from ${parsed.data.author}`
+        : `New Portfolio Feedback (${parsed.data.rating || 5}/5) from ${parsed.data.author}`;
+    const text = [
+      `Type: ${parsed.data.kind}`,
+      `From: ${parsed.data.author}${parsed.data.role ? ` (${parsed.data.role})` : ""}`,
+      parsed.data.rating ? `Rating: ${parsed.data.rating}/5` : "",
+      "",
+      parsed.data.message,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    // Send silently via Resend when RESEND_API_KEY is configured
     let emailed = false;
     if (apiKey && apiKey !== "re_your_api_key_here") {
       const resend = new Resend(apiKey);
-      const subject =
-        parsed.data.kind === "question"
-          ? `New Portfolio Question from ${parsed.data.author}`
-          : `New Portfolio Feedback (${parsed.data.rating || 5}/5) from ${parsed.data.author}`;
-      const text = [
-        `Type: ${parsed.data.kind}`,
-        `From: ${parsed.data.author}${parsed.data.role ? ` (${parsed.data.role})` : ""}`,
-        parsed.data.rating ? `Rating: ${parsed.data.rating}/5` : "",
-        "",
-        parsed.data.message,
-      ]
-        .filter(Boolean)
-        .join("\n");
-
       const { error } = await resend.emails.send({
         from: fromEmail,
         to: [toEmail],
@@ -69,6 +69,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       ok: true,
       emailed,
+      relay: emailed ? null : "formsubmit",
+      toEmail,
+      subject,
+      text,
       entry: {
         id: `entry_${Date.now()}`,
         kind: parsed.data.kind,
